@@ -1,3 +1,6 @@
+USER <- "user"
+ASSISSTANT <- "assisant"
+
 new_message <- function(role, content) {
   structure(
     list(role = role, content = content),
@@ -5,18 +8,30 @@ new_message <- function(role, content) {
   )
 }
 
-add_message <- new_generic("add_message", "x", function(x, message, ...) {
-  s7::s7_dispatch()
-})
-
-method(add_message, Client) <- function(x, message, ...) {
-  x@messages <- append(x@messages, list(message))
+new_message_user <- function(content) {
+  new_message(USER, content)
 }
 
-clear_messages <- new_generic("clear_messages", "x", function(x, ...) {
-  s7::s7_dispatch()
-})
+new_message_assisstant <- function(content) {
+  new_message(ASSISSTANT, content)
+}
 
-method(clear_message, Client) <- function(x, ...) {
+add_message <- S7::new_generic("add_message", "x")
+
+S7::method(add_message, Client) <- function(x, message, ...) {
+  x@messages <- append(x@messages, list(message))
+  x
+}
+
+clear_messages <- S7::new_generic("clear_messages", "x")
+
+S7::method(clear_messages, Client) <- function(x, ...) {
   x@messages <- list()
+  x
+}
+
+get_messages <- S7::new_generic("get_messages", "x")
+
+S7::method(get_messages, Client) <- function(x, ...) {
+  x@messages
 }

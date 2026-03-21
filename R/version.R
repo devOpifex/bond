@@ -1,7 +1,6 @@
-set_version <- new_generic("set_version", "x", function(x, version, ...) {
-  s7::s7_dispatch()
-})
+set_version <- S7::new_generic("set_version", "x")
 
-method(set_version, Client) <- function(x, version, ...) {
+S7::method(set_version, Client) <- function(x, version, ...) {
   x@version <- version
+  x
 }

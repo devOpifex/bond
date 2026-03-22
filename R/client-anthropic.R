@@ -8,16 +8,13 @@ new_anthropic <- function() {
     set_version("2023-06-01") |>
     set_model("claude-opus-4-6") |>
     set_base_url("https://api.anthropic.com") |>
-    set_api_key(Sys.getenv("ANTHROPIC_API_KEY"))
+    set_api_key(Sys.getenv("ANTHROPIC_API_KEY")) |>
+    set_max_tokens(1024L)
 }
 
 S7::method(stream, Anthropic) <- function(x) {
-  payload <- list(
-    model = x@model,
-    messages = x@messages,
-    max_tokens = 256L,
-    stream = TRUE
-  )
+  payload <- serialise(x)
+  payload$stream <- TRUE
 
   async_req <- coro::async_generator(\(req) {
     con <- httr2::req_perform_connection(req)

@@ -11,6 +11,7 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Collate: 
+  'serialise.R'
   'client.R'
   'stream.R'
   'client-anthropic.R'
@@ -19,4 +20,6 @@ Collate:
   'message.R'
   'model.R'
   'version.R'
+  'max-tokens.R'
+  'tools.R'
   'zzz.R'

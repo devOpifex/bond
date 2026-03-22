@@ -24,13 +24,13 @@ ResponseTextChunk <- S7::new_class(
 add_input <- S7::new_generic("add_input", "x")
 
 S7::method(add_input, ResponseToolUse) <- function(x, input) {
-  x@input <- x@input + input
+  x@input <- paste0(x@input, input)
   invisible(x)
 }
 
 add_text <- S7::new_generic("add_text", "x")
 
 S7::method(add_text, ResponseText) <- function(x, text) {
-  x@text <- x@text + text
+  x@text <- paste0(x@text, text)
   invisible(x)
 }

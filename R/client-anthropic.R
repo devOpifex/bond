@@ -25,15 +25,17 @@ S7::method(stream, Anthropic) <- function(x) {
 
     while (!httr2::resp_stream_is_complete(con)) {
       event <- httr2::resp_stream_sse(con)
-      if (!length(data) || !length(event$type)) {
+      if (!length(event$data) || !length(event$type)) {
         next
       }
 
+      data <- jsonlite::fromJSON(event$data)
+
       if (event$type == "content_block_start") {
-        if (event$content_block$type == "tool_use") {
+        if (data$content_block$type == "tool_use") {
           current_block <- ResponseToolUse(
-            id = event$content_block$id,
-            name = event$content_block$name
+            id = data$content_block$id,
+            name = data$content_block$name
           )
           next
         }
@@ -43,13 +45,13 @@ S7::method(stream, Anthropic) <- function(x) {
       }
 
       if (event$type == "content_block_delta") {
-        if (event$delta$type == "text_delta") {
-          current_block <- add_text(current_block, event$delta$text)
-          coro::yield(ResponseTextChunk(text = event$delta$text))
+        if (data$delta$type == "text_delta") {
+          current_block <- add_text(current_block, data$delta$text)
+          coro::yield(ResponseTextChunk(text = data$delta$text))
         }
 
-        if (event$delta$type == "input_json_delta") {
-          current_block <- add_input(current_block, event$delta$partial_json)
+        if (data$delta$type == "input_json_delta") {
+          current_block <- add_input(current_block, data$delta$partial_json)
         }
         next
       }

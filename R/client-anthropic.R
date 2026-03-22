@@ -11,13 +11,26 @@ new_anthropic <- function() {
     set_api_key(Sys.getenv("ANTHROPIC_API_KEY"))
 }
 
-S7::method(stream, Anthropic) <- function(x) {
+S7::method(stream, Anthropic) <- function(x, callback = NULL) {
   payload <- list(
     model = x@model,
     messages = x@messages,
     max_tokens = 256L,
     stream = TRUE
   )
+
+  async_req <- coro::async_generator(\(req) {
+    con <- httr2::req_perform_connection(req)
+    on.exit(close(con))
+
+    while (!httr2::resp_stream_is_complete(con)) {
+      data <- httr2::resp_stream_sse(con)
+      if (!length(data) || !length(data$type)) {
+        next
+      }
+      coro::yield(data)
+    }
+  })
 
   req <- httr2::request(file.path(x@base_url, "v1", "messages")) |>
     httr2::req_headers(
@@ -28,16 +41,26 @@ S7::method(stream, Anthropic) <- function(x) {
     httr2::req_method("POST") |>
     httr2::req_body_json(payload)
 
-  con <- httr2::req_perform_connection(req, blocking = FALSE)
+  if (!length(callback)) {
+    return(async_req(req))
+  }
+
+  if (!is.function(callback)) {
+    stop("callback must be a function")
+  }
+
+  if (!length(formalArgs(callback)) < 1L) {
+    stop("callback must take at least one argument")
+  }
+
+  con <- httr2::req_perform_connection(req)
+  on.exit(close(con))
 
   while (!httr2::resp_stream_is_complete(con)) {
     data <- httr2::resp_stream_sse(con)
-    if (!length(data$type)) {
+    if (!length(data) || !length(data$type)) {
       next
     }
-    cat("--------------------\n")
-    print(data$id)
-    print(data$type)
-    print(data$data)
+    callback(data)
   }
 }

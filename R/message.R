@@ -1,25 +1,49 @@
 USER <- "user"
 ASSISSTANT <- "assisant"
 
-new_message <- function(role, content) {
-  structure(
-    list(role = role, content = content),
-    class = c("message", "list")
+Message <- S7::new_class(
+  "Message",
+  properties = list(
+    role = S7::class_character,
+    content = S7::class_any
   )
-}
+)
 
-new_message_user <- function(content) {
-  new_message(USER, content)
-}
+MessageUser <- S7::new_class(
+  "MessageUser",
+  parent = Message,
+  constructor = function(content = NULL) {
+    S7::new_object(
+      Message,
+      role = USER,
+      content = content
+    )
+  }
+)
 
-new_message_assisstant <- function(content) {
-  new_message(ASSISSTANT, content)
+MessageAssisstant <- S7::new_class(
+  "MessageAssisstant",
+  parent = Message,
+  constructor = function(content = NULL) {
+    S7::new_object(
+      Message,
+      role = ASSISSTANT,
+      content = content
+    )
+  }
+)
+
+S7::method(serialise, Message) <- function(x) {
+  list(
+    role = x@role,
+    content = x@content
+  )
 }
 
 add_message <- S7::new_generic("add_message", "x")
 
 S7::method(add_message, Client) <- function(x, message, ...) {
-  x@messages <- append(x@messages, list(message))
+  x@messages <- append(x@messages, message)
   x
 }
 

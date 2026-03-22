@@ -15,7 +15,7 @@ S7::method(serialise, Client) <- function(x, ...) {
   list(
     model = x@model,
     tools = serialise(x@tools),
-    messages = x@messages,
+    messages = serialise(x@messages),
     max_tokens = x@max_tokens
   )
 }

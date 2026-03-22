@@ -1,0 +1,36 @@
+ResponseToolUse <- S7::new_class(
+  "ToolUse",
+  properties = list(
+    id = S7::class_character,
+    name = S7::class_character,
+    input = S7::class_character
+  )
+)
+
+ResponseText <- S7::new_class(
+  "ToolUse",
+  properties = list(
+    text = S7::class_character
+  )
+)
+
+ResponseTextChunk <- S7::new_class(
+  "ToolUse",
+  properties = list(
+    text = S7::class_character
+  )
+)
+
+add_input <- S7::new_generic("add_input", "x")
+
+S7::method(add_input, ResponseToolUse) <- function(x, input) {
+  x@input <- x@input + input
+  invisible(x)
+}
+
+add_text <- S7::new_generic("add_text", "x")
+
+S7::method(add_text, ResponseText) <- function(x, text) {
+  x@text <- x@text + text
+  invisible(x)
+}

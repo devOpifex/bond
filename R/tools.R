@@ -33,6 +33,11 @@ Tool <- S7::new_class(
 
 add_tool <- S7::new_generic("add_tool", "x")
 
+S7::method(add_tool, Client) <- function(x, tool, ...) {
+  x@tools <- append(x@tools, tool)
+  invisible(x)
+}
+
 S7::method(serialise, Tool) <- function(x) {
   properties <- x@schema@properties |>
     lapply(\(p) {
@@ -59,7 +64,6 @@ S7::method(serialise, Tool) <- function(x) {
   invisible(tool)
 }
 
-S7::method(add_tool, Client) <- function(x, tool, ...) {
-  x@tools <- append(x@tools, tool)
-  invisible(x)
-}
+tool_call <- S7::new_generic("tool_call", "x")
+
+S7::method(tool_call, Client) <- function(x, tool, arguments) {}

@@ -20,12 +20,56 @@ S7::method(stream, Anthropic) <- function(x) {
     con <- httr2::req_perform_connection(req)
     on.exit(close(con))
 
+    current_block <- NULL
+    message <- ""
+
     while (!httr2::resp_stream_is_complete(con)) {
-      data <- httr2::resp_stream_sse(con)
-      if (!length(data) || !length(data$type)) {
+      event <- httr2::resp_stream_sse(con)
+      if (!length(data) || !length(event$type)) {
         next
       }
-      coro::yield(data)
+
+      if (event$type == "content_block_start") {
+        if (event$content_block$type == "tool_use") {
+          current_block <- ResponseToolUse(
+            id = event$content_block$id,
+            name = event$content_block$name
+          )
+          next
+        }
+
+        current_block <- ResponseText(text = "")
+        next
+      }
+
+      if (event$type == "content_block_delta") {
+        if (event$delta$type == "text_delta") {
+          current_block <- add_text(current_block, event$delta$text)
+          coro::yield(ResponseTextChunk(text = event$delta$text))
+        }
+
+        if (event$delta$type == "input_json_delta") {
+          current_block <- add_input(current_block, event$delta$partial_json)
+        }
+        next
+      }
+
+      if (event$type == "content_block_stop") {
+        if (inherits(current_block, "ResponseToolUse")) {
+          coro::yield(current_block)
+          next
+        }
+
+        message <- append(message, current_block)
+        current_block <- NULL
+        next
+      }
+
+      if (event$type == "message_delta") {
+        # TODO
+      }
+
+      coro::yield(event)
     }
   })
 

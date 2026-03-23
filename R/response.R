@@ -1,9 +1,17 @@
-ResponseToolUse <- S7::new_class(
-  "ResponseToolUse",
+ResponseToolCall <- S7::new_class(
+  "ResponseToolCall",
   properties = list(
     id = S7::class_character,
     name = S7::class_character,
     input = S7::class_any
+  )
+)
+
+ResponseToolCalled <- S7::new_class(
+  "ResponseToolCalled",
+  properties = list(
+    call = ResponseToolCall,
+    result = S7::class_any
   )
 )
 
@@ -29,8 +37,12 @@ ResponseDone <- S7::new_class(
   )
 )
 
-is_reponse_tool_use <- function(x) {
-  S7::S7_inherits(x, ResponseToolUse)
+is_reponse_tool_call <- function(x) {
+  S7::S7_inherits(x, ResponseToolCall)
+}
+
+is_reponse_tool_called <- function(x) {
+  S7::S7_inherits(x, ResponseToolCalled)
 }
 
 is_reponse_text <- function(x) {
@@ -47,7 +59,7 @@ is_reponse_done <- function(x) {
 
 add_input <- S7::new_generic("add_input", "x")
 
-S7::method(add_input, ResponseToolUse) <- function(x, input) {
+S7::method(add_input, ResponseToolCall) <- function(x, input) {
   x@input <- paste0(x@input, input)
   invisible(x)
 }

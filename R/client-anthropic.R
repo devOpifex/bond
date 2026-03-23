@@ -22,7 +22,7 @@ S7::method(stream, Anthropic) <- function(x) {
 
     current_block <- NULL
     stop_reason <- ""
-    message <- MessageAssisstant(list())
+    message <- MessageAssisstant(content = list())
 
     while (!httr2::resp_stream_is_complete(con)) {
       event <- httr2::resp_stream_sse(con)
@@ -38,7 +38,7 @@ S7::method(stream, Anthropic) <- function(x) {
 
       if (event$type == "content_block_start") {
         if (data$content_block$type == "tool_use") {
-          current_block <- ResponseToolUse(
+          current_block <- ResponseToolCall(
             id = data$content_block$id,
             name = data$content_block$name,
             input = data$content_block$input
@@ -62,10 +62,16 @@ S7::method(stream, Anthropic) <- function(x) {
       }
 
       if (event$type == "content_block_stop") {
-        if (S7::S7_inherits(current_block, ResponseToolUse)) {
+        if (is_reponse_tool_call(current_block)) {
           current_block@input <- yyjsonr::read_json_str(
             current_block@input %||% "{}"
           )
+          coro::yield(current_block)
+          current_block <- NULL
+          next
+        }
+
+        if (is_reponse_text(current_block)) {
           coro::yield(current_block)
           current_block <- NULL
           next
@@ -81,6 +87,7 @@ S7::method(stream, Anthropic) <- function(x) {
         next
       }
     }
+
     coro::yield(ResponseDone(message, stop_reason))
   })
 

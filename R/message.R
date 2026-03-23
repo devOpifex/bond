@@ -1,5 +1,5 @@
 USER <- "user"
-ASSISSTANT <- "assisant"
+ASSISSTANT <- "assistant"
 
 Message <- S7::new_class(
   "Message",
@@ -34,13 +34,6 @@ S7::method(serialise, Message) <- function(x) {
     role = x@role,
     content = x@content
   )
-}
-
-add_message <- S7::new_generic("add_message", "x")
-
-S7::method(add_message, Client) <- function(x, message, ...) {
-  x@messages <- append(x@messages, message)
-  x
 }
 
 clear_messages <- S7::new_generic("clear_messages", "x")

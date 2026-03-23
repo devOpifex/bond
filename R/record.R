@@ -1,0 +1,108 @@
+record <- S7::new_generic("record", c("x", "object"))
+
+S7::method(record, list(MessageAssisstant, ResponseText)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- MessageAssisstant(
+    list(
+      type = "text",
+      text = object@text
+    )
+  )
+
+  x <- add(x, m)
+
+  invisible(x)
+}
+
+S7::method(record, list(Client, ResponseText)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- list(
+    type = "text",
+    text = object@text
+  )
+
+  x <- ensure_empty_last_assisstant(x)
+  x@messages[[length(x@messages)]]@content <- append(
+    x@messages[[length(x@messages)]]@content,
+    list(m)
+  )
+
+  invisible(x)
+}
+
+S7::method(record, list(MessageAssisstant, ResponseToolCall)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- MessageAssisstant(
+    list(
+      type = "tool_use",
+      id = object@id,
+      name = object@name,
+      input = object@input
+    )
+  )
+
+  x <- add(x, m)
+
+  invisible(x)
+}
+
+S7::method(record, list(Client, ResponseToolCall)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- list(
+    type = "tool_use",
+    id = object@id,
+    name = object@name,
+    input = object@input
+  )
+
+  x <- ensure_empty_last_assisstant(x)
+  x@messages[[length(x@messages)]]@content <- append(
+    x@messages[[length(x@messages)]]@content,
+    list(m)
+  )
+
+  invisible(x)
+}
+
+S7::method(record, list(Client, ResponseToolCalled)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- MessageUser(
+    list(
+      list(
+        type = "tool_result",
+        tool_use_id = object@call@id,
+        content = yyjsonr::write_json_str(object@result)
+      )
+    )
+  )
+
+  x <- add(x, m)
+
+  invisible(x)
+}
+
+ensure_empty_last_assisstant <- function(x) {
+  lm <- x@messages[[length(x@messages)]]
+
+  if (lm@role == ASSISSTANT) {
+    return(x)
+  }
+
+  x <- add(x, MessageAssisstant(list()))
+  return(x)
+}

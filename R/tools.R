@@ -66,4 +66,11 @@ S7::method(serialise, Tool) <- function(x) {
 
 tool_call <- S7::new_generic("tool_call", "x")
 
-S7::method(tool_call, Client) <- function(x, tool, arguments) {}
+S7::method(tool_call, Client) <- function(x, name, arguments) {
+  for (tool in x@tools) {
+    if (tool@name != name) {
+      next
+    }
+    return(tryCatch(do.call(tool@handler, arguments), error = \(e) e))
+  }
+}

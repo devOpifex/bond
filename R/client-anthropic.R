@@ -32,6 +32,10 @@ S7::method(stream, Anthropic) <- function(x) {
 
       data <- jsonlite::fromJSON(event$data)
 
+      if (event$type == "ping") {
+        next
+      }
+
       if (event$type == "content_block_start") {
         if (data$content_block$type == "tool_use") {
           current_block <- ResponseToolUse(

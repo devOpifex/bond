@@ -29,6 +29,22 @@ ResponseDone <- S7::new_class(
   )
 )
 
+is_reponse_tool_use <- function(x) {
+  S7::S7_inherits(x, ResponseToolUse)
+}
+
+is_reponse_text <- function(x) {
+  S7::S7_inherits(x, ResponseText)
+}
+
+is_reponse_text_chunk <- function(x) {
+  S7::S7_inherits(x, ResponseTextChunk)
+}
+
+is_reponse_done <- function(x) {
+  S7::S7_inherits(x, ResponseDone)
+}
+
 add_input <- S7::new_generic("add_input", "x")
 
 S7::method(add_input, ResponseToolUse) <- function(x, input) {

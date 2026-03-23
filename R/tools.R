@@ -66,11 +66,20 @@ S7::method(serialise, Tool) <- function(x) {
 
 tool_call <- S7::new_generic("tool_call", "x")
 
-S7::method(tool_call, Client) <- function(x, name, arguments) {
-  for (tool in x@tools) {
-    if (tool@name != name) {
+S7::method(tool_call, S7::class_character) <- function(x, tool, arguments) {
+  for (t in x@tools) {
+    if (t@name != tool) {
       next
     }
-    return(tryCatch(do.call(tool@handler, arguments), error = \(e) e))
+    return(tryCatch(do.call(t@handler, arguments), error = \(e) e))
+  }
+}
+
+S7::method(tool_call, ResponseToolUse) <- function(x, tool) {
+  for (t in x@tools) {
+    if (t@name != tool@name) {
+      next
+    }
+    return(tryCatch(do.call(t@handler, tool@input), error = \(e) e))
   }
 }

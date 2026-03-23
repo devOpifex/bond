@@ -21,7 +21,8 @@ S7::method(stream, Anthropic) <- function(x) {
     on.exit(close(con))
 
     current_block <- NULL
-    message <- ""
+    stop_reason <- ""
+    message <- MessageAssisstant(list())
 
     while (!httr2::resp_stream_is_complete(con)) {
       event <- httr2::resp_stream_sse(con)
@@ -35,12 +36,12 @@ S7::method(stream, Anthropic) <- function(x) {
         if (data$content_block$type == "tool_use") {
           current_block <- ResponseToolUse(
             id = data$content_block$id,
-            name = data$content_block$name
+            name = data$content_block$name,
+            input = data$content_block$input
           )
-          next
+        } else {
+          current_block <- ResponseText()
         }
-
-        current_block <- ResponseText(text = "")
         next
       }
 
@@ -57,22 +58,26 @@ S7::method(stream, Anthropic) <- function(x) {
       }
 
       if (event$type == "content_block_stop") {
-        if (inherits(current_block, "ResponseToolUse")) {
+        if (S7::S7_inherits(current_block, ResponseToolUse)) {
+          current_block@input <- yyjsonr::read_json_str(
+            current_block@input %||% "{}"
+          )
           coro::yield(current_block)
+          current_block <- NULL
           next
         }
 
-        message <- append(message, current_block)
+        message@content <- append(message@content, current_block)
         current_block <- NULL
         next
       }
 
       if (event$type == "message_delta") {
-        # TODO
+        stop_reason <- data$delta$stop_reason %||% ""
+        next
       }
-
-      coro::yield(event)
     }
+    coro::yield(ResponseDone(message, stop_reason))
   })
 
   req <- httr2::request(file.path(x@base_url, "v1", "messages")) |>

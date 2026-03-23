@@ -14,9 +14,7 @@ MessageUser <- S7::new_class(
   parent = Message,
   constructor = function(content = NULL) {
     S7::new_object(
-      Message,
-      role = USER,
-      content = content
+      Message(USER, content)
     )
   }
 )
@@ -26,9 +24,7 @@ MessageAssisstant <- S7::new_class(
   parent = Message,
   constructor = function(content = NULL) {
     S7::new_object(
-      Message,
-      role = ASSISSTANT,
-      content = content
+      Message(ASSISSTANT, content)
     )
   }
 )

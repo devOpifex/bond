@@ -1,23 +1,31 @@
 ResponseToolUse <- S7::new_class(
-  "ToolUse",
+  "ResponseToolUse",
   properties = list(
     id = S7::class_character,
     name = S7::class_character,
-    input = S7::class_character
+    input = S7::class_any
   )
 )
 
 ResponseText <- S7::new_class(
-  "ToolUse",
+  "ResponseText",
   properties = list(
     text = S7::class_character
   )
 )
 
 ResponseTextChunk <- S7::new_class(
-  "ToolUse",
+  "ResponseTextChunk",
   properties = list(
     text = S7::class_character
+  )
+)
+
+ResponseDone <- S7::new_class(
+  "ResponseDone",
+  properties = list(
+    message = Message,
+    stop_reason = S7::class_character
   )
 )
 

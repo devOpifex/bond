@@ -81,12 +81,15 @@ S7::method(record, list(Client, ResponseToolCalled)) <- function(
   object,
   ...
 ) {
+  resp <- object@result
+
   m <- MessageUser(
     list(
       list(
         type = "tool_result",
         tool_use_id = object@call@id,
-        content = yyjsonr::write_json_str(object@result)
+        content = serialise(resp@content),
+        is_error = resp@is_error
       )
     )
   )

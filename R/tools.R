@@ -91,5 +91,6 @@ S7::method(tool_call, list(Client, ResponseToolCall)) <- function(x, tool) {
 }
 
 .tool_call <- function(handler, arguments = list()) {
-  tryCatch(do.call(handler, arguments), error = \(e) e)
+  result <- tryCatch(do.call(handler, arguments), error = \(e) e)
+  response_force(result)
 }

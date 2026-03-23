@@ -64,9 +64,13 @@ S7::method(serialise, Tool) <- function(x) {
   invisible(tool)
 }
 
-tool_call <- S7::new_generic("tool_call", "x")
+tool_call <- S7::new_generic("tool_call", c("x", "tool"))
 
-S7::method(tool_call, S7::class_character) <- function(x, tool, arguments) {
+S7::method(tool_call, list(Client, S7::class_character)) <- function(
+  x,
+  tool,
+  arguments
+) {
   for (t in x@tools) {
     if (t@name != tool) {
       next
@@ -75,7 +79,7 @@ S7::method(tool_call, S7::class_character) <- function(x, tool, arguments) {
   }
 }
 
-S7::method(tool_call, ResponseToolUse) <- function(x, tool) {
+S7::method(tool_call, list(Client, ResponseToolUse)) <- function(x, tool) {
   for (t in x@tools) {
     if (t@name != tool@name) {
       next

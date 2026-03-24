@@ -79,18 +79,6 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
   }
 }
 
-S7::method(tool_call, list(Client, ResponseToolCall)) <- function(x, tool) {
-  for (t in x@tools) {
-    if (t@name != tool@name) {
-      next
-    }
-    called <- .tool_call(t@handler, tool@input)
-    res <- ResponseToolCalled(tool, called)
-    record(x, res)
-    return(res)
-  }
-}
-
 .tool_call <- function(handler, arguments = list()) {
   result <- tryCatch(do.call(handler, arguments), error = \(e) e)
   response_force(result)

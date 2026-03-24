@@ -1,4 +1,4 @@
-Anthropic <- S7::new_class(cl
+Anthropic <- S7::new_class(
   "Anthropic",
   parent = Client
 )
@@ -38,13 +38,13 @@ S7::method(stream, Anthropic) <- function(x) {
 
       if (event$type == "content_block_start") {
         if (data$content_block$type == "tool_use") {
-          current_block <- ResponseToolCall(
+          current_block <- AnthropicResponseToolCall(
             id = data$content_block$id,
             name = data$content_block$name,
             input = data$content_block$input
           )
         } else {
-          current_block <- ResponseText()
+          current_block <- AnthropicResponseText()
         }
         next
       }
@@ -52,7 +52,7 @@ S7::method(stream, Anthropic) <- function(x) {
       if (event$type == "content_block_delta") {
         if (data$delta$type == "text_delta") {
           current_block <- add_text(current_block, data$delta$text)
-          coro::yield(ResponseTextChunk(text = data$delta$text))
+          coro::yield(AnthropicResponseTextChunk(text = data$delta$text))
         }
 
         if (data$delta$type == "input_json_delta") {
@@ -62,7 +62,7 @@ S7::method(stream, Anthropic) <- function(x) {
       }
 
       if (event$type == "content_block_stop") {
-        if (is_reponse_tool_call(current_block)) {
+        if (is_anthropic_response_tool_call(current_block)) {
           current_block@input <- yyjsonr::read_json_str(
             current_block@input %||% "{}"
           )
@@ -72,7 +72,7 @@ S7::method(stream, Anthropic) <- function(x) {
           next
         }
 
-        if (is_reponse_text(current_block)) {
+        if (is_anthropic_response_text(current_block)) {
           record(x, current_block)
           coro::yield(current_block)
           current_block <- NULL
@@ -90,7 +90,7 @@ S7::method(stream, Anthropic) <- function(x) {
       }
     }
 
-    coro::yield(ResponseDone(message, stop_reason))
+    coro::yield(AnthropicResponseDone(message, stop_reason))
   })
 
   req <- httr2::request(file.path(x@base_url, "v1", "messages")) |>

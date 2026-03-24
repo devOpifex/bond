@@ -1,6 +1,10 @@
 Anthropic <- S7::new_class(
   "Anthropic",
-  parent = Client
+  parent = Client,
+  properties = list(
+    thinking = S7::class_list,
+    output_config = S7::class_list
+  )
 )
 
 new_anthropic <- function() {
@@ -12,95 +16,12 @@ new_anthropic <- function() {
     set_max_tokens(1024L)
 }
 
-S7::method(stream, Anthropic) <- function(x) {
-  payload <- serialise(x)
-  payload$stream <- TRUE
-
-  async_req <- coro::async_generator(\(req) {
-    con <- httr2::req_perform_connection(req)
-    on.exit(close(con))
-
-    current_block <- NULL
-    stop_reason <- ""
-    message <- MessageAssisstant(content = list())
-
-    while (!httr2::resp_stream_is_complete(con)) {
-      event <- httr2::resp_stream_sse(con)
-      if (!length(event$data) || !length(event$type)) {
-        next
-      }
-
-      data <- jsonlite::fromJSON(event$data)
-
-      if (event$type == "ping") {
-        next
-      }
-
-      if (event$type == "content_block_start") {
-        if (data$content_block$type == "tool_use") {
-          current_block <- AnthropicResponseToolCall(
-            id = data$content_block$id,
-            name = data$content_block$name,
-            input = data$content_block$input
-          )
-        } else {
-          current_block <- AnthropicResponseText()
-        }
-        next
-      }
-
-      if (event$type == "content_block_delta") {
-        if (data$delta$type == "text_delta") {
-          current_block <- add_text(current_block, data$delta$text)
-          coro::yield(AnthropicResponseTextChunk(text = data$delta$text))
-        }
-
-        if (data$delta$type == "input_json_delta") {
-          current_block <- add_input(current_block, data$delta$partial_json)
-        }
-        next
-      }
-
-      if (event$type == "content_block_stop") {
-        if (is_anthropic_response_tool_call(current_block)) {
-          current_block@input <- yyjsonr::read_json_str(
-            current_block@input %||% "{}"
-          )
-          record(x, current_block)
-          coro::yield(current_block)
-          current_block <- NULL
-          next
-        }
-
-        if (is_anthropic_response_text(current_block)) {
-          record(x, current_block)
-          coro::yield(current_block)
-          current_block <- NULL
-          next
-        }
-
-        message@content <- append(message@content, current_block)
-        current_block <- NULL
-        next
-      }
-
-      if (event$type == "message_delta") {
-        stop_reason <- data$delta$stop_reason %||% ""
-        next
-      }
-    }
-
-    coro::yield(AnthropicResponseDone(message, stop_reason))
-  })
-
-  req <- httr2::request(file.path(x@base_url, "v1", "messages")) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "x-api-key" = x@api_key
-    ) |>
-    httr2::req_method("POST") |>
-    httr2::req_body_json(payload)
-
-  async_req(req)
+S7::method(serialise, Anthropic) <- function(x, ...) {
+  list(
+    model = x@model,
+    tools = serialise(x@tools),
+    messages = serialise(x@.env$messages),
+    max_tokens = x@max_tokens,
+    thinking = x@thinking
+  )
 }

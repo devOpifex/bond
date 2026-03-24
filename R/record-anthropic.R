@@ -36,6 +36,47 @@ S7::method(record, list(Anthropic, AnthropicResponseText)) <- function(
 
 S7::method(
   record,
+  list(MessageAssisstant, AnthropicResponseThinking)
+) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- MessageAssisstant(
+    list(
+      type = "thinking",
+      thinking = object@thinking,
+      signature = object@signature
+    )
+  )
+
+  x <- add(x, m)
+
+  invisible(x)
+}
+
+S7::method(record, list(Anthropic, AnthropicResponseThinking)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- list(
+    type = "thinking",
+    thinking = object@thinking,
+    signature = object@signature
+  )
+
+  ensure_empty_last_assisstant(x)
+  x@.env$messages[[length(x@.env$messages)]]@content <- append(
+    x@.env$messages[[length(x@.env$messages)]]@content,
+    list(m)
+  )
+
+  invisible(x)
+}
+
+S7::method(
+  record,
   list(MessageAssisstant, AnthropicResponseToolCall)
 ) <- function(
   x,

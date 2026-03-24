@@ -20,6 +20,7 @@ Collate:
   'response-anthropic.R'
   'add.R'
   'client-anthropic.R'
+  'stream-anthropic.R'
   'api-key.R'
   'base-url.R' 
   'model.R'
@@ -29,3 +30,4 @@ Collate:
   'zzz.R'
   'record.R'
   'record-anthropic.R'
+  'options-anthropic.R'

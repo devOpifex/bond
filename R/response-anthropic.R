@@ -33,6 +33,23 @@ AnthropicResponseTextChunk <- S7::new_class(
   )
 )
 
+AnthropicResponseThinking <- S7::new_class(
+  "AnthropicResponseThinking",
+  parent = StreamResponse,
+  properties = list(
+    thinking = S7::class_character,
+    signature = S7::class_character
+  )
+)
+
+AnthropicResponseThinkingChunk <- S7::new_class(
+  "AnthropicResponseThinkingChunk",
+  parent = StreamResponse,
+  properties = list(
+    thinking = S7::class_character
+  )
+)
+
 AnthropicResponseDone <- S7::new_class(
   "AnthropicResponseDone",
   parent = StreamResponse,
@@ -62,6 +79,14 @@ is_anthropic_response_done <- function(x) {
   S7::S7_inherits(x, AnthropicResponseDone)
 }
 
+is_anthropic_response_thinking <- function(x) {
+  S7::S7_inherits(x, AnthropicResponseThinking)
+}
+
+is_anthropic_response_thinking_chunk <- function(x) {
+  S7::S7_inherits(x, AnthropicResponseThinkingChunk)
+}
+
 add_input <- S7::new_generic("add_input", "x")
 
 S7::method(add_input, AnthropicResponseToolCall) <- function(x, input) {
@@ -73,6 +98,13 @@ add_text <- S7::new_generic("add_text", "x")
 
 S7::method(add_text, AnthropicResponseText) <- function(x, text) {
   x@text <- paste0(x@text, text)
+  invisible(x)
+}
+
+add_thinking <- S7::new_generic("add_thinking", "x")
+
+S7::method(add_thinking, AnthropicResponseThinking) <- function(x, thinking) {
+  x@thinking <- paste0(x@thinking, thinking)
   invisible(x)
 }
 

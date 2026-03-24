@@ -59,6 +59,15 @@ AnthropicResponseDone <- S7::new_class(
   )
 )
 
+AnthropicResponseError <- S7::new_class(
+  "AnthropicResponseDone",
+  parent = StreamResponse,
+  properties = list(
+    type = S7::class_character,
+    message = S7::class_character
+  )
+)
+
 is_anthropic_response_tool_call <- function(x) {
   S7::S7_inherits(x, AnthropicResponseToolCall)
 }

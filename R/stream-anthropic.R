@@ -69,6 +69,15 @@ S7::method(stream, Anthropic) <- function(x) {
         next
       }
 
+      if (event$type == "error") {
+        err <- AnthropicResponseError(
+          type = event$error$type,
+          message = event$error$message
+        )
+        coro::yield(err)
+        next
+      }
+
       if (event$type == "content_block_stop") {
         if (is_anthropic_response_tool_call(current_block)) {
           current_block@input <- yyjsonr::read_json_str(

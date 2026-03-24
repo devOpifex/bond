@@ -39,12 +39,12 @@ S7::method(serialise, Message) <- function(x) {
 clear_messages <- S7::new_generic("clear_messages", "x")
 
 S7::method(clear_messages, Client) <- function(x, ...) {
-  x@messages <- list()
-  x
+  x@.env$messages <- list()
+  invisible(x)
 }
 
 get_messages <- S7::new_generic("get_messages", "x")
 
 S7::method(get_messages, Client) <- function(x, ...) {
-  x@messages
+  x@.env$messages
 }

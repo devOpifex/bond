@@ -1,7 +1,7 @@
 add <- S7::new_generic("add", c("x", "object"))
 
 S7::method(add, list(Client, Message)) <- function(x, object, ...) {
-  x@messages <- append(x@messages, object)
+  x@.env$messages <- append(x@.env$messages, object)
   invisible(x)
 }
 

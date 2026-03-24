@@ -1,4 +1,4 @@
-Anthropic <- S7::new_class(
+Anthropic <- S7::new_class(cl
   "Anthropic",
   parent = Client
 )
@@ -66,12 +66,14 @@ S7::method(stream, Anthropic) <- function(x) {
           current_block@input <- yyjsonr::read_json_str(
             current_block@input %||% "{}"
           )
+          record(x, current_block)
           coro::yield(current_block)
           current_block <- NULL
           next
         }
 
         if (is_reponse_text(current_block)) {
+          record(x, current_block)
           coro::yield(current_block)
           current_block <- NULL
           next

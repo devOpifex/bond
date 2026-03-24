@@ -86,6 +86,7 @@ S7::method(tool_call, list(Client, ResponseToolCall)) <- function(x, tool) {
     }
     called <- .tool_call(t@handler, tool@input)
     res <- ResponseToolCalled(tool, called)
+    record(x, res)
     return(res)
   }
 }

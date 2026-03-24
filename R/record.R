@@ -27,9 +27,9 @@ S7::method(record, list(Client, ResponseText)) <- function(
     text = object@text
   )
 
-  x <- ensure_empty_last_assisstant(x)
-  x@messages[[length(x@messages)]]@content <- append(
-    x@messages[[length(x@messages)]]@content,
+  ensure_empty_last_assisstant(x)
+  x@.env$messages[[length(x@.env$messages)]]@content <- append(
+    x@.env$messages[[length(x@.env$messages)]]@content,
     list(m)
   )
 
@@ -67,9 +67,9 @@ S7::method(record, list(Client, ResponseToolCall)) <- function(
     input = object@input
   )
 
-  x <- ensure_empty_last_assisstant(x)
-  x@messages[[length(x@messages)]]@content <- append(
-    x@messages[[length(x@messages)]]@content,
+  ensure_empty_last_assisstant(x)
+  x@.env$messages[[length(x@.env$messages)]]@content <- append(
+    x@.env$messages[[length(x@.env$messages)]]@content,
     list(m)
   )
 
@@ -100,12 +100,12 @@ S7::method(record, list(Client, ResponseToolCalled)) <- function(
 }
 
 ensure_empty_last_assisstant <- function(x) {
-  lm <- x@messages[[length(x@messages)]]
+  lm <- x@.env$messages[[length(x@.env$messages)]]
 
   if (lm@role == ASSISSTANT) {
-    return(x)
+    return(invisible(x))
   }
 
-  x <- add(x, MessageAssisstant(list()))
-  return(x)
+  add(x, MessageAssisstant(list()))
+  invisible(x)
 }

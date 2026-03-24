@@ -2,20 +2,42 @@ Client <- S7::new_class(
   "Client",
   properties = list(
     base_url = S7::class_character,
-    messages = S7::class_list,
     version = S7::class_character,
     api_key = S7::class_character,
     model = S7::class_character,
     tools = S7::class_list,
-    max_tokens = S7::class_integer
-  )
+    max_tokens = S7::class_integer,
+    .env = S7::class_environment
+  ),
+  constructor = function(
+    base_url = character(),
+    version = character(),
+    api_key = character(),
+    model = character(),
+    tools = list(),
+    max_tokens = 2056L
+  ) {
+    e <- new.env(parent = emptyenv())
+    e$messages <- list()
+
+    S7::new_object(
+      S7::S7_object(),
+      base_url = base_url,
+      version = version,
+      api_key = api_key,
+      model = model,
+      tools = tools,
+      max_tokens = max_tokens,
+      .env = e
+    )
+  }
 )
 
 S7::method(serialise, Client) <- function(x, ...) {
   list(
     model = x@model,
     tools = serialise(x@tools),
-    messages = serialise(x@messages),
+    messages = serialise(x@.env$messages),
     max_tokens = x@max_tokens
   )
 }

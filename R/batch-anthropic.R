@@ -1,0 +1,134 @@
+AnthropicBatchResponse <- S7::new_class(
+  "AnthropicBatchResponse",
+  properties = list(
+    id = S7::class_character,
+    archived_at = S7::class_character,
+    cancel_initiated_at = S7::class_character,
+    created_at = S7::class_character,
+    ended_at = S7::class_character,
+    expires_at = S7::class_character,
+    processing_status = S7::class_character,
+    request_counts = S7::class_list,
+    results_url = S7::class_character,
+    type = S7::class_character
+  )
+)
+
+S7::method(batch, Anthropic) <- function(x, ...) {
+  requests <- lapply(list(x, ...), \(client) {
+    list(
+      custom_id = client@custom_id,
+      params = serialise(client)
+    )
+  })
+  payload <- list(requests = requests)
+
+  resp <- httr2::request(file.path(x@base_url, "v1", "messages", "batches")) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "x-api-key" = x@api_key
+    ) |>
+    httr2::req_method("POST") |>
+    httr2::req_body_json(payload) |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+
+  AnthropicBatchResponse(
+    id = parsed$id %||% character(),
+    archived_at = parsed$archived_at %||% character(),
+    cancel_initiated_at = parsed$cancel_initiated_at %||% character(),
+    created_at = parsed$created_at %||% character(),
+    ended_at = parsed$ended_at %||% character(),
+    expires_at = parsed$expires_at %||% character(),
+    processing_status = parsed$processing_status %||% character(),
+    request_counts = parsed$request_counts %||% list(),
+    results_url = parsed$results_url %||% character(),
+    type = parsed$type %||% character()
+  )
+}
+
+S7::method(batch_get, list(Anthropic, S7::class_character)) <- function(
+  x,
+  batch,
+  ...
+) {
+  resp <- httr2::request(file.path(
+    x@base_url,
+    "v1",
+    "messages",
+    "batches",
+    x
+  )) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "x-api-key" = x@api_key
+    ) |>
+    httr2::req_method("GET") |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+
+  AnthropicBatchResponse(
+    id = parsed$id %||% character(),
+    archived_at = parsed$archived_at %||% character(),
+    cancel_initiated_at = parsed$cancel_initiated_at %||% character(),
+    created_at = parsed$created_at %||% character(),
+    ended_at = parsed$ended_at %||% character(),
+    expires_at = parsed$expires_at %||% character(),
+    processing_status = parsed$processing_status %||% character(),
+    request_counts = parsed$request_counts %||% list(),
+    results_url = parsed$results_url %||% character(),
+    type = parsed$type %||% character()
+  )
+}
+
+S7::method(batch_get, list(Anthropic, AnthropicBatchResponse)) <- function(
+  x,
+  batch,
+  ...
+) {
+  resp <- httr2::request(file.path(
+    x@base_url,
+    "v1",
+    "messages",
+    "batches",
+    batch@id
+  )) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "x-api-key" = x@api_key
+    ) |>
+    httr2::req_method("GET") |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+
+  AnthropicBatchResponse(
+    id = parsed$id %||% character(),
+    archived_at = parsed$archived_at %||% character(),
+    cancel_initiated_at = parsed$cancel_initiated_at %||% character(),
+    created_at = parsed$created_at %||% character(),
+    ended_at = parsed$ended_at %||% character(),
+    expires_at = parsed$expires_at %||% character(),
+    processing_status = parsed$processing_status %||% character(),
+    request_counts = parsed$request_counts %||% list(),
+    results_url = parsed$results_url %||% character(),
+    type = parsed$type %||% character()
+  )
+}

@@ -33,3 +33,4 @@ Collate:
   'record.R'
   'record-anthropic.R'
   'options-anthropic.R'
+  'id.R'

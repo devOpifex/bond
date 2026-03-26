@@ -7,7 +7,7 @@ Property <- S7::new_class(
   )
 )
 
-ToolSchema <- S7::new_class(
+Schema <- S7::new_class(
   "Schema",
   properties = list(
     type = S7::class_character,
@@ -21,7 +21,7 @@ Tool <- S7::new_class(
   properties = list(
     name = S7::class_character,
     description = S7::class_character,
-    schema = ToolSchema,
+    schema = Schema,
     handler = S7::class_any
   ),
   validator = function(self) {

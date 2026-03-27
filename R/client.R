@@ -7,6 +7,7 @@ Client <- S7::new_class(
     model = S7::class_character,
     tools = S7::class_list,
     max_tokens = S7::class_integer,
+    tool_choice = S7::class_character,
     .env = S7::class_environment
   ),
   constructor = function(
@@ -15,6 +16,7 @@ Client <- S7::new_class(
     api_key = character(),
     model = character(),
     tools = list(),
+    tool_choice = character(),
     max_tokens = 2056L
   ) {
     e <- new.env(parent = emptyenv())
@@ -28,6 +30,7 @@ Client <- S7::new_class(
       model = model,
       tools = tools,
       max_tokens = max_tokens,
+      tool_choice = tool_choice,
       .env = e
     )
   }

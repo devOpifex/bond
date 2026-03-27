@@ -132,3 +132,40 @@ S7::method(batch_get, list(Anthropic, AnthropicBatchResponse)) <- function(
     type = parsed$type %||% character()
   )
 }
+
+S7::method(batch_list, Anthropic) <- function(x) {
+  resp <- httr2::request(file.path(
+    x@base_url,
+    "v1",
+    "messages",
+    "batches"
+  )) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "x-api-key" = x@api_key
+    ) |>
+    httr2::req_method("GET") |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+  parsed$data <- parsed$data |>
+    lapply(function(x) {
+      AnthropicBatchResponse(
+        id = x$id %||% character(),
+        archived_at = x$archived_at %||% character(),
+        cancel_initiated_at = x$cancel_initiated_at %||% character(),
+        created_at = x$created_at %||% character(),
+        ended_at = x$ended_at %||% character(),
+        expires_at = x$expires_at %||% character(),
+        processing_status = x$processing_status %||% character(),
+        request_counts = x$request_counts %||% list(),
+        results_url = x$results_url %||% character(),
+        type = x$type %||% character()
+      )
+    })
+}

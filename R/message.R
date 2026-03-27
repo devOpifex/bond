@@ -1,5 +1,6 @@
 USER <- "user"
 ASSISSTANT <- "assistant"
+MODEL <- "model"
 
 Message <- S7::new_class(
   "Message",

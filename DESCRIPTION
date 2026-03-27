@@ -18,6 +18,7 @@ Collate:
   'tools.R'
   'add.R'
   'client-anthropic.R'
+  'tools-anthropic.R'
   'stream-anthropic.R'
   'response.R'
   'response-anthropic.R'
@@ -38,3 +39,4 @@ Collate:
   'record-anthropic.R'
   'options-anthropic.R'
   'id.R'
+  'options.R'

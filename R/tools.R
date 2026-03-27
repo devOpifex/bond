@@ -33,14 +33,6 @@ Tool <- S7::new_class(
 
 tool_choice <- S7::new_generic("tool_choice", "x")
 
-S7::method(tool_choice, Client) <- function(x, method) {
-  if (missing(method)) {
-    stop("Missing method")
-  }
-  x@tool_choice <- method
-  invisible(x)
-}
-
 add_tool <- S7::new_generic("add_tool", "x")
 
 S7::method(add_tool, Client) <- function(x, tool, ...) {

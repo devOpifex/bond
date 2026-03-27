@@ -8,7 +8,8 @@ Client <- S7::new_class(
     tools = S7::class_list,
     max_tokens = S7::class_integer,
     tool_choice = S7::class_character,
-    .env = S7::class_environment
+    .env = S7::class_environment,
+    options = S7::class_list
   ),
   constructor = function(
     base_url = character(),
@@ -17,7 +18,8 @@ Client <- S7::new_class(
     model = character(),
     tools = list(),
     tool_choice = character(),
-    max_tokens = 2056L
+    max_tokens = 2056L,
+    ...
   ) {
     e <- new.env(parent = emptyenv())
     e$messages <- list()
@@ -31,7 +33,8 @@ Client <- S7::new_class(
       tools = tools,
       max_tokens = max_tokens,
       tool_choice = tool_choice,
-      .env = e
+      .env = e,
+      options = list(...)
     )
   }
 )

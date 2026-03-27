@@ -21,6 +21,8 @@ Collate:
   'add.R'
   'client-anthropic.R'
   'stream-anthropic.R'
+  'structured.R'
+  'structured-anthropic.R'
   'batch.R'
   'batch-anthropic.R'
   'api-key.R'

@@ -25,11 +25,9 @@ set_output_config <- S7::new_generic("set_output_config", "x")
 
 S7::method(set_output_config, Anthropic) <- function(
   x,
-  effort = c("low", "medium", "high", "max"),
   ...
 ) {
   opts <- list(
-    effort = effort[1],
     ...
   )
 

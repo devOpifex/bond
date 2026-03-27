@@ -9,6 +9,6 @@ S7::method(serialise, S7::class_list) <- function(x, ...) {
     lapply(serialise)
 }
 
-S7::method(serialise, S7::class_character) <- function(x, ...) {
+S7::method(serialise, S7::class_any) <- function(x, ...) {
   x
 }

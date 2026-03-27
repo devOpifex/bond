@@ -4,7 +4,8 @@ Anthropic <- S7::new_class(
   properties = list(
     custom_id = S7::class_character,
     thinking = S7::class_list,
-    output_config = S7::class_any
+    output_config = S7::class_any,
+    system = S7::class_character
   ),
   constructor = function(
     version = "2023-06-01",
@@ -14,6 +15,7 @@ Anthropic <- S7::new_class(
     max_tokens = 2056L,
     id = character(),
     thinking = list(),
+    system = character(),
     ...
   ) {
     S7::new_object(
@@ -25,6 +27,7 @@ Anthropic <- S7::new_class(
       max_tokens = max_tokens,
       custom_id = id,
       thinking = thinking,
+      system = system,
       ...
     )
   }
@@ -50,4 +53,18 @@ S7::method(serialise, Anthropic) <- function(x, ...) {
   }
 
   obj
+}
+
+#' @export
+print.Anthropic <- function(x, ...) {
+  cat("Anthropic\n")
+  cat("  Model: ", x@model, "\n", sep = "")
+  cat("  Version: ", x@version, "\n", sep = "")
+  cat("  Base URL: ", x@base_url, "\n", sep = "")
+  cat("  API Key: ", x@api_key, "\n", sep = "")
+  cat("  Max Tokens: ", x@max_tokens, "\n", sep = "")
+  cat("  Custom ID: ", x@custom_id, "\n", sep = "")
+  cat("  Thinking: ", length(x@thinking), "\n", sep = "")
+  cat("  System Prompt: ", x@system, "\n", sep = "")
+  invisible(x)
 }

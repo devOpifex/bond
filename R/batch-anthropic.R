@@ -169,3 +169,85 @@ S7::method(batch_list, Anthropic) <- function(x) {
       )
     })
 }
+
+S7::method(batch_cancel, list(Anthropic, AnthropicBatchResponse)) <- function(
+  x,
+  batch,
+  ...
+) {
+  resp <- httr2::request(file.path(
+    x@base_url,
+    "v1",
+    "messages",
+    "batches",
+    batch@id,
+    "cancel"
+  )) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "x-api-key" = x@api_key
+    ) |>
+    httr2::req_method("POST") |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+
+  AnthropicBatchResponse(
+    id = parsed$id %||% character(),
+    archived_at = parsed$archived_at %||% character(),
+    cancel_initiated_at = parsed$cancel_initiated_at %||% character(),
+    created_at = parsed$created_at %||% character(),
+    ended_at = parsed$ended_at %||% character(),
+    expires_at = parsed$expires_at %||% character(),
+    processing_status = parsed$processing_status %||% character(),
+    request_counts = parsed$request_counts %||% list(),
+    results_url = parsed$results_url %||% character(),
+    type = parsed$type %||% character()
+  )
+}
+
+S7::method(batch_cancel, list(Anthropic, S7::class_character)) <- function(
+  x,
+  batch,
+  ...
+) {
+  resp <- httr2::request(file.path(
+    x@base_url,
+    "v1",
+    "messages",
+    "batches",
+    batch,
+    "cancel"
+  )) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "x-api-key" = x@api_key
+    ) |>
+    httr2::req_method("POST") |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+
+  AnthropicBatchResponse(
+    id = parsed$id %||% character(),
+    archived_at = parsed$archived_at %||% character(),
+    cancel_initiated_at = parsed$cancel_initiated_at %||% character(),
+    created_at = parsed$created_at %||% character(),
+    ended_at = parsed$ended_at %||% character(),
+    expires_at = parsed$expires_at %||% character(),
+    processing_status = parsed$processing_status %||% character(),
+    request_counts = parsed$request_counts %||% list(),
+    results_url = parsed$results_url %||% character(),
+    type = parsed$type %||% character()
+  )
+}

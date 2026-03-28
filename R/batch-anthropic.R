@@ -387,7 +387,7 @@ S7::method(
       }
 
       obj <- NULL
-      parsed <- jsonlite::fromJSON(line, simplifyDataFrame = FALSE)
+      parsed <- yyjsonr::read_json_str(line)
 
       if (parsed$result$type == "succeeded") {
         obj <- AnthropicBatchStreamSucceeded(

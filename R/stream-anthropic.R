@@ -16,7 +16,7 @@ S7::method(stream, Anthropic) <- function(x) {
         next
       }
 
-      data <- jsonlite::fromJSON(event$data)
+      data <- yyjsonr::read_json_str(event$data)
 
       if (event$type == "ping") {
         next

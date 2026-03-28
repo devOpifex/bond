@@ -1,5 +1,6 @@
 AnthropicBatchResponse <- S7::new_class(
   "AnthropicBatchResponse",
+  parent = BatchResponse,
   properties = list(
     id = S7::class_character,
     archived_at = S7::class_character,
@@ -13,6 +14,56 @@ AnthropicBatchResponse <- S7::new_class(
     type = S7::class_character
   )
 )
+
+AnthropicBatchStreamSucceeded <- S7::new_class(
+  "AnthropicBatchStreamSucceeded",
+  parent = BatchStreamResponse,
+  properties = list(
+    custom_id = S7::class_character,
+    message = S7::class_list
+  )
+)
+
+AnthropicBatchStreamErrored <- S7::new_class(
+  "AnthropicBatchStreamErrored",
+  parent = BatchStreamResponse,
+  properties = list(
+    custom_id = S7::class_character,
+    message = S7::class_list
+  )
+)
+
+AnthropicBatchStreamCancelled <- S7::new_class(
+  "AnthropicBatchStreamCancelled",
+  parent = BatchStreamResponse,
+  properties = list(
+    custom_id = S7::class_character
+  )
+)
+
+AnthropicBatchStreamExpired <- S7::new_class(
+  "AnthropicBatchStreamExpired",
+  parent = BatchStreamResponse,
+  properties = list(
+    custom_id = S7::class_character
+  )
+)
+
+is_anthropic_batch_succeeded <- function(x) {
+  S7::S7_inherits(x, "AnthropicBatchStreamSucceeded")
+}
+
+is_anthropic_batch_errored <- function(x) {
+  S7::S7_inherits(x, "AnthropicBatchStreamErrored")
+}
+
+is_anthropic_batch_cancelled <- function(x) {
+  S7::S7_inherits(x, "AnthropicBatchStreamCancelled")
+}
+
+is_anthropic_batch_expired <- function(x) {
+  S7::S7_inherits(x, "AnthropicBatchStreamExpired")
+}
 
 S7::method(batch, Anthropic) <- function(x, ...) {
   requests <- lapply(list(x, ...), \(client) {
@@ -335,14 +386,47 @@ S7::method(
         next
       }
 
-      parsed <- jsonlite::fromJSON(line)
-      coro::yield(parsed)
+      obj <- NULL
+      parsed <- jsonlite::fromJSON(line, simplifyDataFrame = FALSE)
+
+      if (parsed$result$type == "succeeded") {
+        obj <- AnthropicBatchStreamSucceeded(
+          custom_id = parsed$custom_id,
+          message = parsed$result$message
+        )
+      }
+
+      if (parsed$result$type == "errored") {
+        obj <- AnthropicBatchStreamErrored(
+          custom_id = parsed$custom_id,
+          message = parsed$result$message
+        )
+      }
+
+      if (parsed$result$type == "cancelled") {
+        obj <- AnthropicBatchStreamCancelled(
+          custom_id = parsed$custom_id
+        )
+      }
+
+      if (parsed$result$type == "expired") {
+        obj <- AnthropicBatchStreamExpired(
+          custom_id = parsed$custom_id
+        )
+      }
+
+      coro::yield(obj)
     }
   })
 
-  req <- httr2::request(
-    batch@results_url
-  ) |>
+  req <- httr2::request(file.path(
+    x@base_url,
+    "v1",
+    "messages",
+    "batches",
+    batch@id,
+    "results"
+  )) |>
     httr2::req_headers(
       "anthropic-version" = x@version,
       "X-api-key" = x@api_key

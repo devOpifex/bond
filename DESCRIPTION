@@ -4,7 +4,11 @@ Version: 0.0.0.9000
 Authors@R: 
     person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
 Description: What the package does (one paragraph).
-Imports: S7
+Imports:
+  S7,
+  httr2,
+  coro,
+  yyjsonr
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
 Encoding: UTF-8
@@ -28,6 +32,8 @@ Collate:
   'structured-anthropic.R'
   'batch.R'
   'batch-anthropic.R'
+  'send.R'
+  'send-anthropic.R'
   'api-key.R'
   'base-url.R' 
   'model.R'

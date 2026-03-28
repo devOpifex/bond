@@ -315,3 +315,33 @@ S7::method(batch_delete, list(Anthropic, S7::class_character)) <- function(
     type = parsed$type %||% character()
   )
 }
+
+S7::method(
+  batch_results_stream,
+  list(Anthropic, AnthropicBatchResponse)
+) <- function(
+  x,
+  batch,
+  ...
+) {
+  async_req <- coro::async_generator(\(req) {
+    con <- httr2::req_perform_connection(req)
+    on.exit(close(con))
+
+    while (!httr2::resp_stream_is_complete(con)) {
+      event <- httr2::resp_stream_sse(con)
+      print(event)
+    }
+  })
+
+  req <- httr2::request(
+    batch@results_url
+  ) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "X-api-key" = x@api_key
+    ) |>
+    httr2::req_method("GET")
+
+  async_req(req)
+}

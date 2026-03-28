@@ -329,8 +329,14 @@ S7::method(
     on.exit(close(con))
 
     while (!httr2::resp_stream_is_complete(con)) {
-      event <- httr2::resp_stream_sse(con)
-      print(event)
+      line <- httr2::resp_stream_lines(con, lines = 1, warn = FALSE)
+
+      if (!length(line) || !nzchar(line)) {
+        next
+      }
+
+      parsed <- jsonlite::fromJSON(line)
+      coro::yield(parsed)
     }
   })
 

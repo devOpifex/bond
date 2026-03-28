@@ -10,6 +10,38 @@ S7::method(add, list(Client, Tool)) <- function(x, object, ...) {
   invisible(x)
 }
 
+S7::method(add, list(Client, Client)) <- function(x, object, ...) {
+  t <- Tool(
+    name = object@name,
+    description = object@description,
+    schema = Schema(
+      type = "object",
+      properties = list(
+        Property(
+          name = "message",
+          type = "string",
+          description = "The message to send to the agent."
+        )
+      ),
+      required = list("message")
+    ),
+    handler = \(message) {
+      add(x, MessageUser(message))
+
+      resp <- tryCatch(send(x), error = \(e) e)
+
+      if (inherits(resp, "error")) {
+        return(ResponseItemText(resp$message))
+      }
+
+      yyjsonr::write_json_str(resp$content)
+    }
+  )
+
+  x@tools <- append(x@tools, t)
+  invisible(x)
+}
+
 S7::method(add, list(Message, Message)) <- function(x, object, ...) {
   x@content <- append(
     x@content,

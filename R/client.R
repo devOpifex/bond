@@ -1,6 +1,8 @@
 Client <- S7::new_class(
   "Client",
   properties = list(
+    name = S7::class_character,
+    description = S7::class_character,
     base_url = S7::class_character,
     version = S7::class_character,
     api_key = S7::class_character,
@@ -12,6 +14,8 @@ Client <- S7::new_class(
     options = S7::class_list
   ),
   constructor = function(
+    name = character(),
+    description = character(),
     base_url = character(),
     version = character(),
     api_key = character(),
@@ -26,6 +30,8 @@ Client <- S7::new_class(
 
     S7::new_object(
       S7::S7_object(),
+      name = name,
+      description = description,
       base_url = base_url,
       version = version,
       api_key = api_key,

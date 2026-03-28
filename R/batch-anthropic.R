@@ -63,7 +63,7 @@ S7::method(batch_get, list(Anthropic, S7::class_character)) <- function(
     "v1",
     "messages",
     "batches",
-    x
+    batch
   )) |>
     httr2::req_headers(
       "anthropic-version" = x@version,
@@ -248,6 +248,70 @@ S7::method(batch_cancel, list(Anthropic, S7::class_character)) <- function(
     processing_status = parsed$processing_status %||% character(),
     request_counts = parsed$request_counts %||% list(),
     results_url = parsed$results_url %||% character(),
+    type = parsed$type %||% character()
+  )
+}
+
+S7::method(batch_delete, list(Anthropic, AnthropicBatchResponse)) <- function(
+  x,
+  batch,
+  ...
+) {
+  resp <- httr2::request(
+    file.path(
+      x@base_url,
+      "v1",
+      "messages",
+      "batches",
+      batch@id
+    )
+  ) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "X-api-key" = x@api_key
+    ) |>
+    httr2::req_method("DELETE") |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+
+  AnthropicBatchResponse(
+    id = parsed$id %||% character(),
+    type = parsed$type %||% character()
+  )
+}
+
+S7::method(batch_delete, list(Anthropic, S7::class_character)) <- function(
+  x,
+  batch,
+  ...
+) {
+  resp <- httr2::request(file.path(
+    x@base_url,
+    "v1",
+    "messages",
+    "batches",
+    batch
+  )) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "X-api-key" = x@api_key
+    ) |>
+    httr2::req_method("DELETE") |>
+    httr2::req_perform()
+
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+
+  parsed <- httr2::resp_body_json(resp)
+
+  AnthropicBatchResponse(
+    id = parsed$id %||% character(),
     type = parsed$type %||% character()
   )
 }

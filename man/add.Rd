@@ -2,7 +2,7 @@
 % Please edit documentation in R/add.R
 \name{add}
 \alias{add}
-\title{Add to te Client}
+\title{Add to the Client}
 \usage{
 add(x, object, ...)
 }

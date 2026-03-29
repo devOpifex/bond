@@ -1,4 +1,4 @@
-#' Add to te Client
+#' Add to the Client
 #'
 #' Add an object to the client.
 #'

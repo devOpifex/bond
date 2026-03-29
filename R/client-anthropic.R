@@ -53,16 +53,29 @@ S7::method(serialise, Anthropic) <- function(x, ...) {
     obj$tools <- serialise(x@tools)
   }
 
+  if (length(x@system)) {
+    obj$system <- x@system
+  }
+
+  if (length(x@options)) {
+    obj <- append(obj, x@options)
+  }
+
   obj
 }
 
 #' @export
-print.Anthropic <- function(x, ...) {
+S7::method(print, Anthropic) <- function(x, ...) {
   cat("Anthropic\n")
   cat("  Model: ", x@model, "\n", sep = "")
   cat("  Version: ", x@version, "\n", sep = "")
   cat("  Base URL: ", x@base_url, "\n", sep = "")
-  cat("  API Key: ", x@api_key, "\n", sep = "")
+  cat(
+    "  API Key: ",
+    ifelse(length(x@api_key), "********", "None"),
+    "\n",
+    sep = ""
+  )
   cat("  Max Tokens: ", x@max_tokens, "\n", sep = "")
   cat("  Custom ID: ", x@custom_id, "\n", sep = "")
   cat("  Thinking: ", length(x@thinking), "\n", sep = "")

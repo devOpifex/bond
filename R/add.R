@@ -1,3 +1,14 @@
+#' Add to te Client
+#'
+#' Add an object to the client.
+#'
+#' @param x A [Client] object or an object that inherits from [Client].
+#' @param object An object to add to the client.
+#' @param ... Ignored.
+#'
+#' @name add
+#'
+#' @export
 add <- S7::new_generic("add", c("x", "object"))
 
 S7::method(add, list(Client, Message)) <- function(x, object, ...) {

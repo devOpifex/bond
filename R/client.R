@@ -1,5 +1,22 @@
+#' Client
+#'
+#' A S7 client holds the configuration for a specific API.
+#'
+#' @param name The name of the client.
+#' @param description A description of the client.
+#' @param base_url The base URL of the API.
+#' @param version The version of the API.
+#' @param api_key The API key for the API.
+#' @param model The model to use for the API.
+#' @param tools A list of [Tool] to use for the API.
+#' @param tool_choice The tool to use for the API.
+#' @param max_tokens The maximum number of tokens to use for the API.
+#' @param ... Additional arguments to pass to `options` (internal list).
+#'
+#' @export
 Client <- S7::new_class(
   "Client",
+  package = "bond",
   properties = list(
     name = S7::class_character,
     description = S7::class_character,

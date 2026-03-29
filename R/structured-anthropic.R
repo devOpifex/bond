@@ -9,9 +9,9 @@ get_anthropic_type <- function(val) {
     "raw" = "string",
     "NULL" = "null",
     "list" = {
-      if (is.data.frame(r_val)) {
+      if (is.data.frame(val)) {
         "array"
-      } else if (!is.null(names(r_val))) {
+      } else if (!is.null(names(val))) {
         "object"
       } else {
         "array"
@@ -28,7 +28,7 @@ get_anthropic_type <- function(val) {
     "externalptr" = stop("External pointers are not serializable to JSON"),
     "weakref" = stop("Weak references are not serializable to JSON"),
     "bytecode" = stop("Bytecode objects are not serializable to JSON"),
-    stop(sprintf("Unknown typeof: '%s'", typeof(r_val)))
+    stop(sprintf("Unknown typeof: '%s'", typeof(val)))
   )
 }
 

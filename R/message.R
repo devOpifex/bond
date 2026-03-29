@@ -1,9 +1,9 @@
 USER <- "user"
 ASSISSTANT <- "assistant"
-MODEL <- "model"
 
 Message <- S7::new_class(
   "Message",
+  package = "bond",
   properties = list(
     role = S7::class_character,
     content = S7::class_any
@@ -12,6 +12,7 @@ Message <- S7::new_class(
 
 MessageUser <- S7::new_class(
   "MessageUser",
+  package = "bond",
   parent = Message,
   constructor = function(content = NULL) {
     S7::new_object(
@@ -22,6 +23,7 @@ MessageUser <- S7::new_class(
 
 MessageAssisstant <- S7::new_class(
   "MessageAssisstant",
+  package = "bond",
   parent = Message,
   constructor = function(content = NULL) {
     S7::new_object(

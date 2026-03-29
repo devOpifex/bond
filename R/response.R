@@ -1,5 +1,6 @@
 ResponseItem <- S7::new_class(
   "ResponseItem",
+  package = "bond",
   properties = list(
     type = S7::class_character
   )
@@ -7,6 +8,7 @@ ResponseItem <- S7::new_class(
 
 ResponseItemText <- S7::new_class(
   "ResponseItemText",
+  package = "bond",
   parent = ResponseItem,
   constructor = function(text) {
     S7::new_object(
@@ -21,6 +23,7 @@ ResponseItemText <- S7::new_class(
 
 ToolResponse <- S7::new_class(
   "ToolResponse",
+  package = "bond",
   properties = list(
     content = S7::class_list,
     is_error = S7::class_logical

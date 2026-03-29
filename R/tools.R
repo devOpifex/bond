@@ -1,5 +1,17 @@
+#' Property
+#'
+#' An S7 class representing a property of a schema.
+#'
+#' @param name The name of the property.
+#' @param type The type of the property.
+#' @param description The description of the property.
+#'
+#' @name Property
+#'
+#' @export
 Property <- S7::new_class(
   "Property",
+  package = "bond",
   properties = list(
     name = S7::class_character,
     type = S7::class_character,
@@ -7,8 +19,20 @@ Property <- S7::new_class(
   )
 )
 
+#' Schema
+#'
+#' An S7 class representing a schema.
+#'
+#' @param type The type of the schema.
+#' @param properties The properties of the schema.
+#' @param required The required properties of the schema.
+#'
+#' @name Schema
+#'
+#' @export
 Schema <- S7::new_class(
   "Schema",
+  package = "bond",
   properties = list(
     type = S7::class_character,
     properties = S7::class_list,
@@ -16,8 +40,21 @@ Schema <- S7::new_class(
   )
 )
 
+#' Tool
+#'
+#' An S7 class representing a tool.
+#'
+#' @param name The name of the tool.
+#' @param description The description of the tool.
+#' @param schema The schema of the tool.
+#' @param handler The handler of the tool.
+#'
+#' @name Tool
+#'
+#' @export
 Tool <- S7::new_class(
   "Tool",
+  package = "bond",
   properties = list(
     name = S7::class_character,
     description = S7::class_character,
@@ -31,6 +68,14 @@ Tool <- S7::new_class(
   }
 )
 
+#' Tool Choice
+#'
+#' A S7 generic for setting the tool choice.
+#'
+#' @param x A [Client] object or an object that inherits from [Client].
+#' @param ... Additional arguments.
+#'
+#' @export
 tool_choice <- S7::new_generic("tool_choice", "x")
 
 S7::method(serialise, Tool) <- function(x) {
@@ -59,6 +104,15 @@ S7::method(serialise, Tool) <- function(x) {
   invisible(tool)
 }
 
+#' Tool Call
+#'
+#' A S7 generic for calling a tool.
+#'
+#' @param x A [Client] object or an object that inherits from [Client].
+#' @param tool The name of the tool to call.
+#' @param ... Additional arguments.
+#'
+#' @export
 tool_call <- S7::new_generic("tool_call", c("x", "tool"))
 
 S7::method(tool_call, list(Client, S7::class_character)) <- function(

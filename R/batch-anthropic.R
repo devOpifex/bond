@@ -1,5 +1,27 @@
+#' Anthropic Batch Response
+#'
+#' An S7 class representing a batch response from the Anthropic API,
+#' inheriting from [BatchResponse].
+#'
+#' @param id The ID of the batch.
+#' @param custom_id The custom ID of the batch.
+#' @param message The message of the batch.
+#' @param archived_at The archived at date of the batch.
+#' @param cancel_initiated_at The cancel initiated at date of the batch.
+#' @param created_at The created at date of the batch.
+#' @param ended_at The ended at date of the batch.
+#' @param expires_at The expires at date of the batch.
+#' @param processing_status The processing status of the batch.
+#' @param request_counts The request counts of the batch.
+#' @param results_url The results URL of the batch.
+#' @param type The type of the batch.
+#'
+#' @name AnthropicBatchResponse
+#'
+#' @export
 AnthropicBatchResponse <- S7::new_class(
   "AnthropicBatchResponse",
+  package = "bond",
   parent = BatchResponse,
   properties = list(
     id = S7::class_character,
@@ -15,8 +37,11 @@ AnthropicBatchResponse <- S7::new_class(
   )
 )
 
+#' @rdname AnthropicBatchResponse
+#' @export
 AnthropicBatchStreamSucceeded <- S7::new_class(
   "AnthropicBatchStreamSucceeded",
+  package = "bond",
   parent = BatchStreamResponse,
   properties = list(
     custom_id = S7::class_character,
@@ -24,8 +49,11 @@ AnthropicBatchStreamSucceeded <- S7::new_class(
   )
 )
 
+#' @rdname AnthropicBatchResponse
+#' @export
 AnthropicBatchStreamErrored <- S7::new_class(
   "AnthropicBatchStreamErrored",
+  package = "bond",
   parent = BatchStreamResponse,
   properties = list(
     custom_id = S7::class_character,
@@ -33,16 +61,22 @@ AnthropicBatchStreamErrored <- S7::new_class(
   )
 )
 
+#' @rdname AnthropicBatchResponse
+#' @export
 AnthropicBatchStreamCancelled <- S7::new_class(
   "AnthropicBatchStreamCancelled",
+  package = "bond",
   parent = BatchStreamResponse,
   properties = list(
     custom_id = S7::class_character
   )
 )
 
+#' @rdname AnthropicBatchResponse
+#' @export
 AnthropicBatchStreamExpired <- S7::new_class(
   "AnthropicBatchStreamExpired",
+  package = "bond",
   parent = BatchStreamResponse,
   properties = list(
     custom_id = S7::class_character
@@ -65,7 +99,7 @@ is_anthropic_batch_expired <- function(x) {
   S7::S7_inherits(x, "AnthropicBatchStreamExpired")
 }
 
-S7::method(batch, Anthropic) <- function(x, ...) {
+S7::method(batch_send, Anthropic) <- function(x, ...) {
   requests <- lapply(list(x, ...), \(client) {
     list(
       custom_id = client@custom_id,

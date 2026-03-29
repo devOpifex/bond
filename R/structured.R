@@ -1,5 +1,6 @@
 StructuredOutput <- S7::new_class(
   "StructuredOutput",
+  package = "bond",
   properties = list()
 )
 

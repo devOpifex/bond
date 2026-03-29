@@ -1,5 +1,6 @@
 Anthropic <- S7::new_class(
   "Anthropic",
+  package = "bond",
   parent = Client,
   properties = list(
     custom_id = S7::class_character,

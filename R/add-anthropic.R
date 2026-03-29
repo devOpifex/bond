@@ -1,4 +1,4 @@
-S7::method(record, list(MessageAssisstant, AnthropicResponseText)) <- function(
+S7::method(add, list(MessageAssisstant, AnthropicResponseText)) <- function(
   x,
   object,
   ...
@@ -15,7 +15,7 @@ S7::method(record, list(MessageAssisstant, AnthropicResponseText)) <- function(
   invisible(x)
 }
 
-S7::method(record, list(Anthropic, AnthropicResponseText)) <- function(
+S7::method(add, list(Anthropic, AnthropicResponseText)) <- function(
   x,
   object,
   ...
@@ -35,7 +35,7 @@ S7::method(record, list(Anthropic, AnthropicResponseText)) <- function(
 }
 
 S7::method(
-  record,
+  add,
   list(MessageAssisstant, AnthropicResponseThinking)
 ) <- function(
   x,
@@ -55,7 +55,7 @@ S7::method(
   invisible(x)
 }
 
-S7::method(record, list(Anthropic, AnthropicResponseThinking)) <- function(
+S7::method(add, list(Anthropic, AnthropicResponseThinking)) <- function(
   x,
   object,
   ...
@@ -76,7 +76,7 @@ S7::method(record, list(Anthropic, AnthropicResponseThinking)) <- function(
 }
 
 S7::method(
-  record,
+  add,
   list(MessageAssisstant, AnthropicResponseToolCall)
 ) <- function(
   x,
@@ -97,7 +97,7 @@ S7::method(
   invisible(x)
 }
 
-S7::method(record, list(Anthropic, AnthropicResponseToolCall)) <- function(
+S7::method(add, list(Anthropic, AnthropicResponseToolCall)) <- function(
   x,
   object,
   ...
@@ -118,7 +118,7 @@ S7::method(record, list(Anthropic, AnthropicResponseToolCall)) <- function(
   invisible(x)
 }
 
-S7::method(record, list(Anthropic, AnthropicResponseToolCalled)) <- function(
+S7::method(add, list(Anthropic, AnthropicResponseToolCalled)) <- function(
   x,
   object,
   ...

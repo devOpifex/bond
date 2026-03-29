@@ -26,15 +26,18 @@ S7::method(add, list(Client, Client)) <- function(x, object, ...) {
       required = list("message")
     ),
     handler = \(message) {
-      add(x, MessageUser(message))
+      add(object, MessageUser(message))
 
-      resp <- tryCatch(send(x), error = \(e) e)
+      resp <- tryCatch(send(object), error = \(e) e)
 
       if (inherits(resp, "error")) {
         return(ResponseItemText(resp$message))
       }
 
-      yyjsonr::write_json_str(resp$content)
+      resp@content |>
+        serialise() |>
+        yyjsonr::write_json_str() |>
+        ResponseItemText()
     }
   )
 

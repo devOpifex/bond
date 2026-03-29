@@ -33,7 +33,7 @@ MessageAssisstant <- S7::new_class(
 S7::method(serialise, Message) <- function(x) {
   list(
     role = x@role,
-    content = x@content
+    content = serialise(x@content)
   )
 }
 

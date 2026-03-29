@@ -83,21 +83,21 @@ S7::method(stream, Anthropic) <- function(x) {
           current_block@input <- yyjsonr::read_json_str(
             current_block@input %||% "{}"
           )
-          record(x, current_block)
+          add(x, current_block)
           coro::yield(current_block)
           current_block <- NULL
           next
         }
 
         if (is_anthropic_response_text(current_block)) {
-          record(x, current_block)
+          add(x, current_block)
           coro::yield(current_block)
           current_block <- NULL
           next
         }
 
         if (is_anthropic_response_thinking(current_block)) {
-          record(x, current_block)
+          add(x, current_block)
           coro::yield(current_block)
           current_block <- NULL
           next

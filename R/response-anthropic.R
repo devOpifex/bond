@@ -127,7 +127,19 @@ S7::method(tool_call, list(Client, AnthropicResponseToolCall)) <- function(
     }
     called <- .tool_call(t@handler, tool@input)
     res <- AnthropicResponseToolCalled(tool, called)
-    record(x, res)
+    add(x, res)
     return(res)
   }
+}
+
+S7::method(serialise, AnthropicResponseText) <- function(x) {
+  list(type = "text", text = x@text)
+}
+
+S7::method(serialise, AnthropicResponseToolCall) <- function(x) {
+  list(type = "tool_use", id = x@id, name = x@name, input = x@input)
+}
+
+S7::method(serialise, AnthropicResponseThinking) <- function(x) {
+  list(type = "thinking", thinking = x@thinking, signature = x@signature)
 }

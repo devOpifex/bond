@@ -1,5 +1,6 @@
 S7::method(send, Anthropic) <- function(x, message, ...) {
   payload <- serialise(x)
+  print(jsonlite::toJSON(payload, auto_unbox = TRUE, pretty = TRUE))
 
   req <- httr2::request(
     file.path(
@@ -22,6 +23,35 @@ S7::method(send, Anthropic) <- function(x, message, ...) {
     stop(httr2::resp_status(resp))
   }
 
-  resp |>
+  parsed <- resp |>
     httr2::resp_body_json()
+
+  content <- parsed$content |>
+    lapply(\(content) {
+      r <- content
+      if (content$type == "text") {
+        r <- AnthropicResponseText(content$text)
+      }
+
+      if (content$type == "tool_use") {
+        r <- AnthropicResponseToolCall(
+          id = content$id,
+          name = content$name,
+          input = content$input
+        )
+      }
+
+      if (content$type == "thinking") {
+        r <- AnthropicResponseThinking(
+          thinking = content$thinking,
+          signature = content$signature
+        )
+      }
+
+      r
+    })
+
+  m <- MessageAssisstant(content)
+  add(x, m)
+  m
 }

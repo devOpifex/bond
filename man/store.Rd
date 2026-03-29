@@ -2,17 +2,17 @@
 % Please edit documentation in R/store.R
 \name{store}
 \alias{store}
-\alias{load}
+\alias{restore}
 \title{Store and load a Client}
 \usage{
 store(x, ...)
 
-load(x, ...)
+restore(x, ...)
 }
 \arguments{
 \item{x}{A Client object.}
 
-\item{file}{A file path.}
+\item{...}{Additional arguments.}
 }
 \description{
 Store and load a Client object to a file.

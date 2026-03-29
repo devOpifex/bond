@@ -16,9 +16,9 @@ S7::method(store, Client) <- function(x, file) {
 
 #' @rdname store
 #' @export
-load <- S7::new_generic("load", "x")
+restore <- S7::new_generic("restore", "x")
 
-S7::method(load, Client) <- function(x, file) {
+S7::method(restore, Client) <- function(x, file) {
   x <- readRDS(file)
   invisible(x)
 }

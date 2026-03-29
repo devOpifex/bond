@@ -53,3 +53,4 @@ Collate:
   'options-anthropic.R'
   'id.R'
   'options.R'
+  'store.R'

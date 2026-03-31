@@ -54,3 +54,4 @@ Collate:
   'id.R'
   'options.R'
   'store.R'
+  'graph.R'

@@ -104,6 +104,28 @@ S7::method(serialise, Tool) <- function(x) {
   invisible(tool)
 }
 
+#' Tool Get
+#'
+#' A S7 generic for getting a tool.
+#'
+#' @param x A [Client] object or an object that inherits from [Client].
+#' @param tool The name of the tool to get.
+#'
+#' @export
+tool_get <- S7::new_generic("tool_get", c("x", "tool"))
+
+S7::method(tool_get, list(Client, S7::class_character)) <- function(
+  x,
+  tool
+) {
+  for (t in x@tools) {
+    if (t@name != tool) {
+      next
+    }
+    return(t)
+  }
+}
+
 #' Tool Call
 #'
 #' A S7 generic for calling a tool.
@@ -111,6 +133,10 @@ S7::method(serialise, Tool) <- function(x) {
 #' @param x A [Client] object or an object that inherits from [Client].
 #' @param tool The name of the tool to call.
 #' @param ... Additional arguments.
+#'
+#' @details It does not add the tool call to the client, but returns the
+#'   response from the tool call. You can use [add] to add the response to
+#'   the client. This is to allow human-in-the-loop interactions.
 #'
 #' @export
 tool_call <- S7::new_generic("tool_call", c("x", "tool"))
@@ -131,4 +157,21 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
 .tool_call <- function(handler, arguments = list()) {
   result <- tryCatch(do.call(handler, arguments), error = \(e) e)
   response_force(result)
+}
+
+handle_tool_call <- S7::new_generic(
+  "handle_tool_call",
+  c("x", "object")
+)
+
+S7::method(handle_tool_call, list(Client, Message)) <- function(x, object) {
+  if (!x@call_tools) {
+    return()
+  }
+
+  if (inherits(x, "list")) {
+    for (i in seq_along(x)) {
+      handle_tool_call(x, i)
+    }
+  }
 }

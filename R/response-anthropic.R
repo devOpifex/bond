@@ -223,21 +223,6 @@ S7::method(add_thinking, AnthropicResponseThinking) <- function(x, thinking) {
   invisible(x)
 }
 
-S7::method(tool_call, list(Client, AnthropicResponseToolCall)) <- function(
-  x,
-  tool
-) {
-  for (t in x@tools) {
-    if (t@name != tool@name) {
-      next
-    }
-    called <- .tool_call(t@handler, tool@input)
-    res <- AnthropicResponseToolCalled(tool, called)
-    add(x, res)
-    return(res)
-  }
-}
-
 S7::method(serialise, AnthropicResponseText) <- function(x) {
   list(type = "text", text = x@text)
 }
@@ -248,4 +233,31 @@ S7::method(serialise, AnthropicResponseToolCall) <- function(x) {
 
 S7::method(serialise, AnthropicResponseThinking) <- function(x) {
   list(type = "thinking", thinking = x@thinking, signature = x@signature)
+}
+
+S7::method(tool_call, list(Client, AnthropicResponseToolCall)) <- function(
+  x,
+  tool
+) {
+  t <- tool_get(x, tool)
+  called <- .tool_call(t@handler, tool@input)
+  res <- AnthropicResponseToolCalled(tool, called)
+  add(x, res)
+  return(res)
+}
+
+S7::method(tool_get, list(Client, AnthropicResponseToolCall)) <- function(
+  x,
+  tool
+) {
+  tool_get(x, tool@name)
+}
+
+# fmt: skip
+S7::method(handle_tool_call, list(Client, AnthropicResponseToolCall)) <- function(x, object) {
+  if (!x@call_tools) {
+    return()
+  }
+
+  tool_call(x, object)
 }

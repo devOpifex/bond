@@ -28,6 +28,14 @@ g <- g |>
       condition = \(message) {
         message@content != "<DONE>"
       }
+    ) |>
+    add(
+      Edge(
+        from = Node(name = "Doer", client = doer),
+        to = NULL
+      )
     )
 
 g <- add(g, MessageUser("Hey what's 4 + 1231231232?"))
+
+res <- send(g)

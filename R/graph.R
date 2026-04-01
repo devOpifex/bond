@@ -38,7 +38,7 @@ Node <- S7::new_class(
   "Node",
   properties = list(
     name = S7::class_character,
-    client = Client
+    client = Client | S7::class_function
   ),
 
   constructor = function(client, name = character()) {
@@ -70,8 +70,8 @@ Node <- S7::new_class(
 Edge <- S7::new_class(
   "Edge",
   properties = list(
-    from = Node,
-    to = Node
+    from = S7::new_union(Node, NULL),
+    to = S7::new_union(Node, NULL)
   ),
   validator = function(self) {
     problems <- NULL

@@ -1,0 +1,52 @@
+devtools::load_all()
+
+orchestrator <- Anthropic()
+orchestrator <- system(
+  orchestrator,
+  "You orchestrate and manage different agents, your job is to correct dispatch input messages to the correct agent using your tools."
+)
+orchestrator <- tool_choice(orchestrator, "auto")
+
+computer <- Anthropic()
+computer <- system(
+  computer,
+  "You are a computer: you can compute anything!!!"
+)
+computer <- set_name(computer, "Computer")
+computer <- set_description(computer, "I'm a computer, I can compute anything")
+
+planner <- Anthropic()
+planner <- system(
+  planner,
+  "You are a holiday planner: you give great holiday recommendations"
+)
+
+planner <- set_name(computer, "Planner")
+planner <- set_description(
+  planner,
+  "You are a holiday planner: you give great holiday recommendations"
+)
+
+orchestrator <- add(orchestrator, computer)
+orchestrator <- add(orchestrator, planner)
+
+orchestrator <- add(
+  orchestrator,
+  MessageUser(
+    "I'm going on holiday to Egypt: what's a great thing to visit in Cairo, Egypt?"
+  )
+)
+
+r <- send(orchestrator)
+
+bin <- r@content |>
+  lapply(\(content) {
+    print(content)
+    if (is_anthropic_response_tool_call(content)) {
+      res <- tool_call(orchestrator, content)
+      print(res)
+      cat("Sending back to orchestrator\n")
+      response <- send(orchestrator)
+      print(response)
+    }
+  })

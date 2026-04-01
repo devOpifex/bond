@@ -1,0 +1,48 @@
+devtools::load_all()
+
+# Create requests
+req1 <- Anthropic() |>
+  set_id("req-1") |>
+  add(MessageUser("What is the capital of France?"))
+
+req2 <- Anthropic() |>
+  set_id("req-2") |>
+  add(MessageUser("What is the capital of Germany?"))
+
+# Submit batch
+response <- batch(req1, req2)
+
+cat("Response:\n")
+print(response)
+
+# Check status
+status <- batch_get(req1, response)
+
+cat("Status:\n")
+print(status)
+
+canceled <- batch_get(req1, response)
+
+cat("Cancelled:\n")
+print(canceled)
+
+lst <- batch_list(req1)
+
+s <- batch_results_stream(req1, lst[[3]])
+
+p <- coro::async(function(stream) {
+  repeat {
+    msg <- await(stream())
+    if (coro::is_exhausted(msg)) {
+      break
+    }
+
+    print(msg)
+  }
+})
+
+p(s)
+
+while (!later::loop_empty()) {
+  later::run_now()
+}

@@ -252,12 +252,3 @@ S7::method(tool_get, list(Client, AnthropicResponseToolCall)) <- function(
 ) {
   tool_get(x, tool@name)
 }
-
-# fmt: skip
-S7::method(handle_tool_call, list(Client, AnthropicResponseToolCall)) <- function(x, object) {
-  if (!x@call_tools) {
-    return()
-  }
-
-  tool_call(x, object)
-}

@@ -158,20 +158,3 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
   result <- tryCatch(do.call(handler, arguments), error = \(e) e)
   response_force(result)
 }
-
-handle_tool_call <- S7::new_generic(
-  "handle_tool_call",
-  c("x", "object")
-)
-
-S7::method(handle_tool_call, list(Client, Message)) <- function(x, object) {
-  if (!x@call_tools) {
-    return()
-  }
-
-  if (inherits(x, "list")) {
-    for (i in seq_along(x)) {
-      handle_tool_call(x, i)
-    }
-  }
-}

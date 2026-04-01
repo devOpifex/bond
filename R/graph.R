@@ -2,8 +2,18 @@ Graph <- S7::new_class(
   "Graph",
   properties = list(
     nodes = S7::class_list,
-    edges = S7::class_list
+    edges = S7::class_list,
+    messages = S7::class_environment
   ),
+  constructor = function(nodes = list(), edges = list()) {
+    S7::new_object(
+      S7::S7_object(),
+      nodes = nodes,
+      edges = edges,
+      messages = new.env(parent = emptyenv())
+    )
+    invisible(self)
+  },
   validator = function(self) {
     node_ids <- c()
     for (node in self@nodes) {
@@ -11,7 +21,7 @@ Graph <- S7::new_class(
         return("Node `id` must be a single string")
       }
 
-      node_ids <- c(node_ids, node@id)
+      node_names <- c(node_names, node@name)
     }
 
     f <- Filter(Negate(is.null), c(ns, es))
@@ -27,14 +37,26 @@ Graph <- S7::new_class(
 Node <- S7::new_class(
   "Node",
   properties = list(
-    id = S7::class_character,
+    name = S7::class_character,
     client = Client
   ),
+
+  constructor = function(client, name = character()) {
+    if (!length(name)) {
+      name <- client@name
+    }
+
+    S7::new_object(
+      S7::S7_object(),
+      name = name,
+      client = client
+    )
+  },
   validator = function(self) {
     problems <- NULL
 
-    if (length(self@id) != 1) {
-      problems <- c(problems, "Node `id` must be a single string")
+    if (length(self@name) != 1) {
+      problems <- c(problems, "Node `name` must be a single string")
     }
 
     if (length(self@client) != 1) {
@@ -46,7 +68,7 @@ Node <- S7::new_class(
 )
 
 Edge <- S7::new_class(
-  "Node",
+  "Edge",
   properties = list(
     from = Node,
     to = Node
@@ -62,6 +84,27 @@ Edge <- S7::new_class(
   }
 )
 
+EdgeConditional <- S7::new_class(
+  "EdgeConditional",
+  parent = Edge,
+  properties = list(
+    condition = S7::class_function
+  ),
+  validator = function(self) {
+    problems <- NULL
+
+    if (length(self@from) != 1 || length(self@to) != 1) {
+      problems <- c(problems, "Edge `from` and `to` must be single Nodes")
+    }
+
+    if (!length(self@condition)) {
+      problems <- c(problems, "Edge `condition` must be a function")
+    }
+
+    problems
+  }
+)
+
 add_node <- S7::new_generic("add_node", c("graph", "node"))
 
 S7::method(add_node, list(Graph, Node)) <- function(graph, node) {
@@ -69,23 +112,41 @@ S7::method(add_node, list(Graph, Node)) <- function(graph, node) {
   invisible(graph)
 }
 
-S7::method(add_node, list(Graph, Client)) <- function(graph, node, id = NULL) {
-  if (is.null(id)) {
-    id <- node@name
+get_node <- S7::new_generic("get_node", c("graph", "name"))
+
+S7::method(get_node, list(Graph, S7::class_character)) <- function(
+  graph,
+  name
+) {
+  n <- graph@nodes |>
+    Filter(\(node) node@name == name, x = _)
+
+  if (!length(n)) {
+    return()
   }
 
-  if (is.null(id)) {
-    id <- deparse(substitute(node))
-  }
-
-  node <- Node(id = id, client = node)
-  graph@nodes <- append(graph@nodes, node)
-  invisible(graph)
+  n[[1]]
 }
 
-add_edge <- S7::new_generic("add_edge", c("graph", "edge"))
+has_node <- S7::new_generic("has_node", c("graph", "name"))
 
-S7::method(add_edge, list(Graph, Edge)) <- function(graph, edge) {
-  graph@edges <- append(graph@edges, edge)
+S7::method(has_node, list(Graph, S7::class_character)) <- function(
+  graph,
+  name
+) {
+  get_node(graph, name) |> length() |> as.logical()
+}
+
+S7::method(add, list(Graph, Edge)) <- function(x, object) {
+  if (!has_node(x, object@from@name)) {
+    x <- add_node(x, object@from)
+  }
+
+  if (!has_node(x, object@to@name)) {
+    x <- add_node(object@to)
+  }
+
+  graph@edges <- append(x@edges, object)
+
   invisible(graph)
 }

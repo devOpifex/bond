@@ -1,6 +1,5 @@
 S7::method(send, Anthropic) <- function(x, message, ...) {
   payload <- serialise(x)
-  print(jsonlite::toJSON(payload, auto_unbox = TRUE, pretty = TRUE))
 
   req <- httr2::request(
     file.path(

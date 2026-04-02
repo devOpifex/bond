@@ -12,25 +12,6 @@ Graph <- S7::new_class(
       edges = edges,
       messages = new.env(parent = emptyenv())
     )
-    invisible(self)
-  },
-  validator = function(self) {
-    node_ids <- c()
-    for (node in self@nodes) {
-      if (length(node@id) != 1) {
-        return("Node `id` must be a single string")
-      }
-
-      node_names <- c(node_names, node@name)
-    }
-
-    f <- Filter(Negate(is.null), c(ns, es))
-
-    if (length(f) > 0) {
-      return(f)
-    }
-
-    NULL
   }
 )
 
@@ -72,16 +53,7 @@ Edge <- S7::new_class(
   properties = list(
     from = S7::new_union(Node, NULL),
     to = S7::new_union(Node, NULL)
-  ),
-  validator = function(self) {
-    problems <- NULL
-
-    if (length(self@from) != 1 || length(self@to) != 1) {
-      problems <- c(problems, "Edge `from` and `to` must be single Nodes")
-    }
-
-    problems
-  }
+  )
 )
 
 EdgeConditional <- S7::new_class(
@@ -107,7 +79,7 @@ EdgeConditional <- S7::new_class(
 
 add_node <- S7::new_generic("add_node", c("graph", "node"))
 
-S7::method(add_node, list(Graph, Node)) <- function(graph, node) {
+S7::method(add_node, list(Graph, S7::class_any)) <- function(graph, node) {
   graph@nodes <- append(graph@nodes, node)
   invisible(graph)
 }
@@ -138,15 +110,42 @@ S7::method(has_node, list(Graph, S7::class_character)) <- function(
 }
 
 S7::method(add, list(Graph, Edge)) <- function(x, object) {
-  if (!has_node(x, object@from@name)) {
+  if (!is.null(object@from) && !has_node(x, object@from@name)) {
     x <- add_node(x, object@from)
   }
 
-  if (!has_node(x, object@to@name)) {
-    x <- add_node(object@to)
+  if (!is.null(object@to) && !has_node(x, object@to@name)) {
+    x <- add_node(x, object@to)
   }
 
-  graph@edges <- append(x@edges, object)
+  x@edges <- append(x@edges, object)
 
-  invisible(graph)
+  invisible(x)
+}
+
+S7::method(add, list(Graph, Message)) <- function(x, object) {
+  cat("TODO: add message\n")
+  entry_point <- get_entry_point(x)
+  add(entry_point@client, object)
+  invisible(x)
+}
+
+S7::method(send, Graph) <- function(x) {
+  cat("TODO: send messages\n")
+  entry_point <- get_entry_point(x)
+  send(entry_point@client)
+}
+
+get_entry_point <- S7::new_generic("get_entry_point", "x")
+
+S7::method(get_entry_point, Graph) <- function(x) {
+  e <- x@edges |>
+    Filter(\(edge) is.null(edge@from), x = _) |>
+    unlist()
+
+  if (!length(e)) {
+    stop("No entry point found")
+  }
+
+  e[[1]]@to
 }

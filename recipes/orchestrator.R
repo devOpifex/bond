@@ -3,7 +3,6 @@ devtools::load_all()
 o <- Orchestrator()
 
 add_one <- function(msgs) {
-  print(msgs)
   x <- msgs[[length(msgs)]]@content
   MessageAssisstant(x + 1L)
 }
@@ -13,7 +12,6 @@ add_one_f <- Function(
 )
 
 add_two <- function(msgs) {
-  print(msgs)
   x <- msgs[[length(msgs)]]@content
   MessageAssisstant(x + 2L)
 }
@@ -42,8 +40,6 @@ o <- set_entry_point(o, add_one_f)
 o <- set_orchestrator(o, orchestrator)
 
 add(o, MessageUser(1L))
-
-print(add_one_f)
 
 r <- send(o)
 

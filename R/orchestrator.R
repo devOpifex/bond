@@ -70,22 +70,12 @@ S7::method(send, Orchestrator) <- function(x) {
   x@buffer <- send(x@entry_point)
   orchestrator_response <- x@orchestrator(x@buffer)
 
-  if (is.null(orchestrator_response)) {
-    return(orchestrator@buffer)
-  }
-
   while (
-    is.function(orchestrator_response) ||
+    S7::S7_inherits(orchestrator_response, Function) ||
       S7::S7_inherits(orchestrator_response, Client)
   ) {
-    if (is.function(orchestrator_response)) {
-      orchestrator_response <- orchestrator_response(x@buffer)
-    }
-
-    if (S7::S7_inherits(orchestrator_response, Client)) {
-      x@buffer <- send(orchestrator_response, x@buffer)
-    }
-
+    add(orchestrator_response, x@buffer)
+    x@buffer <- send(orchestrator_response)
     orchestrator_response <- x@orchestrator(x@buffer)
   }
 
@@ -95,4 +85,3 @@ S7::method(send, Orchestrator) <- function(x) {
 S7::method(send, Function) <- function(x) {
   x@fn(x@.env$messages)
 }
-

@@ -110,6 +110,7 @@ S7::method(serialise, Tool) <- function(x) {
 #'
 #' @param x A [Client] object or an object that inherits from [Client].
 #' @param tool The name of the tool to get.
+#' @param ... ignored
 #'
 #' @export
 tool_get <- S7::new_generic("tool_get", c("x", "tool"))

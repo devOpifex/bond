@@ -11,13 +11,13 @@ add_one_f <- Function(
   fn = add_one
 )
 
-add_two <- function(msgs) {
+add_ten <- function(msgs) {
   x <- msgs[[length(msgs)]]@content
-  MessageAssisstant(x + 2L)
+  MessageAssisstant(x + 10L)
 }
 
-add_two_f <- Function(
-  fn = add_two
+add_ten_f <- Function(
+  fn = add_ten
 )
 
 orchestrator <- function(msg) {
@@ -25,12 +25,14 @@ orchestrator <- function(msg) {
 
   diff <- target - msg@content
 
+  cat("Diff: ", diff, "\n")
+
   if (diff == 0) {
     return(NULL)
   }
 
-  if (diff > 80) {
-    return(add_two_f)
+  if (diff > 10) {
+    return(add_ten_f)
   }
 
   add_one_f

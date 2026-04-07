@@ -16,3 +16,8 @@ tool_call(x, tool, ...)
 \description{
 A S7 generic for calling a tool.
 }
+\details{
+It does not add the tool call to the client, but returns the
+response from the tool call. You can use \link{add} to add the response to
+the client. This is to allow human-in-the-loop interactions.
+}

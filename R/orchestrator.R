@@ -1,3 +1,12 @@
+#' Function
+#'
+#' A Function class to use with the Orchestrator class.
+#'
+#' @param fn function
+#'
+#' @return Function
+#'
+#' @export
 Function <- S7::new_class(
   "Function",
   properties = list(
@@ -16,6 +25,17 @@ Function <- S7::new_class(
   }
 )
 
+#' Orchestrator
+#'
+#' A Orchestrator class to build DAG-like workflows.
+#'
+#' @param entry_point Client | Function
+#' @param orchestrator function
+#' @param buffer Message
+#'
+#' @return Orchestrator
+#'
+#' @export
 Orchestrator <- S7::new_class(
   "Orchestrator",
   properties = list(
@@ -25,6 +45,15 @@ Orchestrator <- S7::new_class(
   )
 )
 
+#' Set the orchestrator function
+#'
+#' @param x Orchestrator
+#' @param object Function
+#' @param ... ignored
+#'
+#' @return Orchestrator
+#'
+#' @export
 set_orchestrator <- S7::new_generic("set_orchestrator", c("x", "object"))
 
 S7::method(
@@ -38,6 +67,15 @@ S7::method(
   invisible(x)
 }
 
+#' Set the orchestrator entry point
+#'
+#' @param x Orchestrator
+#' @param object Client | Function
+#' @param ... ignored
+#'
+#' @return Orchestrator
+#'
+#' @export
 set_entry_point <- S7::new_generic("set_entry_point", c("x", "object"))
 
 S7::method(set_entry_point, list(Orchestrator, Client)) <- function(

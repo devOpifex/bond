@@ -36,7 +36,6 @@ Collate:
   'response-anthropic.R'
   'add-anthropic.R'
   'system.R'
-  'system-anthropic.R'
   'structured.R'
   'structured-anthropic.R'
   'batch.R'

@@ -9,7 +9,7 @@ set_version(x, ...)
 \arguments{
 \item{x}{A \link{Client} object or an object that inherits from \link{Client}.}
 
-\item{...}{Additional arguments.}
+\item{...}{Passed to methods.}
 }
 \description{
 Set the version of the API.

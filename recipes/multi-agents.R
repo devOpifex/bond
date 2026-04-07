@@ -1,14 +1,14 @@
 devtools::load_all()
 
 orchestrator <- Anthropic()
-orchestrator <- system(
+orchestrator <- set_system(
   orchestrator,
   "You orchestrate and manage different agents, your job is to correct dispatch input messages to the correct agent using your tools."
 )
 orchestrator <- tool_choice(orchestrator, "auto")
 
 computer <- Anthropic()
-computer <- system(
+computer <- set_system(
   computer,
   "You are a computer: you can compute anything!!!"
 )
@@ -16,7 +16,7 @@ computer <- set_name(computer, "Computer")
 computer <- set_description(computer, "I'm a computer, I can compute anything")
 
 planner <- Anthropic()
-planner <- system(
+planner <- set_system(
   planner,
   "You are a holiday planner: you give great holiday recommendations"
 )

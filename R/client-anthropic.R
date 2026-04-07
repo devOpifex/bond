@@ -1,3 +1,20 @@
+#' Anthropic Client
+#'
+#' An S7 class representing an Anthropic client.
+#'
+#' @param version The version of the API.
+#' @param model The model to use.
+#' @param base_url The base URL of the API.
+#' @param api_key The API key.
+#' @param max_tokens The maximum number of tokens to use.
+#' @param id The custom ID of the client.
+#' @param thinking The thinking messages.
+#' @param system The system prompt.
+#' @param ... Additional arguments.
+#'
+#' @name Anthropic
+#'
+#' @export
 Anthropic <- S7::new_class(
   "Anthropic",
   package = "bond",

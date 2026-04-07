@@ -1,3 +1,13 @@
+#' Response Item
+#'
+#' A S7 class representing a response item.
+#' Intended for Tool Responses.
+#'
+#' @param type The type of the response item.
+#'
+#' @name ResponseItem
+#'
+#' @export
 ResponseItem <- S7::new_class(
   "ResponseItem",
   package = "bond",
@@ -6,6 +16,16 @@ ResponseItem <- S7::new_class(
   )
 )
 
+#' Response Item Text
+#'
+#' A S7 class representing a text response item.
+#' Intended for Tool Responses.
+#'
+#' @param text The text of the response item.
+#'
+#' @name ResponseItemText
+#'
+#' @export
 ResponseItemText <- S7::new_class(
   "ResponseItemText",
   package = "bond",
@@ -21,6 +41,17 @@ ResponseItemText <- S7::new_class(
   )
 )
 
+#' Tool Response
+#'
+#' A S7 class representing a tool response.
+#' Intended for Tool Responses.
+#'
+#' @param content The content of the response.
+#' @param is_error Whether the response is an error.
+#'
+#' @name ToolResponse
+#'
+#' @export
 ToolResponse <- S7::new_class(
   "ToolResponse",
   package = "bond",

@@ -33,3 +33,11 @@ o <- OpenAI() |>
 r <- send(o)
 
 print(r)
+
+res <- tool_call(o, r)
+
+print(res)
+
+rr <- send(o)
+
+print(rr)

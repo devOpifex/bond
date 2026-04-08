@@ -2,6 +2,8 @@
 % Please edit documentation in R/response-openai.R
 \name{OpenAIResponseToolCall}
 \alias{OpenAIResponseToolCall}
+\alias{OpenAIResponseToolCalls}
+\alias{OpenAIResponseToolCalled}
 \title{OpenAI Response Tool Call}
 \usage{
 OpenAIResponseToolCall(
@@ -9,6 +11,10 @@ OpenAIResponseToolCall(
   name = character(0),
   arguments = NULL
 )
+
+OpenAIResponseToolCalls(calls = list())
+
+OpenAIResponseToolCalled(call = OpenAIResponseToolCall(), result = NULL)
 }
 \arguments{
 \item{id}{The ID of the tool call.}
@@ -16,6 +22,12 @@ OpenAIResponseToolCall(
 \item{name}{The name of the tool call.}
 
 \item{arguments}{The arguments of the tool call.}
+
+\item{calls}{List of \code{OpenAIResponseToolCall} objects.}
+
+\item{call}{The \code{OpenAIResponseToolCall} object.}
+
+\item{result}{The result of the tool call.}
 }
 \description{
 An S7 class representing a tool call response from the Anthropic API,

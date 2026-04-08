@@ -3,6 +3,7 @@
 \name{Message}
 \alias{Message}
 \alias{MessageUser}
+\alias{MessageTool}
 \alias{MessageAssisstant}
 \alias{MessageDeveloper}
 \title{Message}
@@ -10,6 +11,8 @@
 Message(role = character(0), content = NULL)
 
 MessageUser(content = NULL)
+
+MessageTool(content = NULL, tool_call_id = NULL)
 
 MessageAssisstant(content = NULL)
 
@@ -19,6 +22,8 @@ MessageDeveloper(content = NULL)
 \item{role}{The role of the message.}
 
 \item{content}{The content of the message.}
+
+\item{tool_call_id}{The ID of the tool call.}
 }
 \description{
 An S7 class representing a message.

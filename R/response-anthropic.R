@@ -30,8 +30,6 @@ AnthropicResponseToolCall <- S7::new_class(
 #' @param result The result of the tool call.
 #'
 #' @name AnthropicResponseToolCalled
-#'
-#' @export
 AnthropicResponseToolCalled <- S7::new_class(
   "AnthropicResponseToolCalled",
   parent = StreamResponse,
@@ -235,7 +233,7 @@ S7::method(serialise, AnthropicResponseThinking) <- function(x) {
   list(type = "thinking", thinking = x@thinking, signature = x@signature)
 }
 
-S7::method(tool_call, list(Client, AnthropicResponseToolCall)) <- function(
+S7::method(tool_call, list(Anthropic, AnthropicResponseToolCall)) <- function(
   x,
   tool
 ) {
@@ -246,7 +244,7 @@ S7::method(tool_call, list(Client, AnthropicResponseToolCall)) <- function(
   return(res)
 }
 
-S7::method(tool_get, list(Client, AnthropicResponseToolCall)) <- function(
+S7::method(tool_get, list(Anthropic, AnthropicResponseToolCall)) <- function(
   x,
   tool
 ) {

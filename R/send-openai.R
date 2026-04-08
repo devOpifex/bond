@@ -43,7 +43,7 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
   }
 
   if (length((choice$tool_calls))) {
-    add(x, choice)
+    add(x, list(choice))
 
     r <- choice$tool_calls |>
       lapply(\(tool_call) {
@@ -54,7 +54,7 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
         )
       })
 
-    return(r)
+    return(OpenAIResponseToolCalls(calls = r))
   }
 
   choice

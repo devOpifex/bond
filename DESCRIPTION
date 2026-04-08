@@ -37,6 +37,7 @@ Collate:
   'response-anthropic.R'
   'response-openai.R'
   'add-anthropic.R'
+  'add-openai.R'
   'system.R'
   'structured.R'
   'structured-anthropic.R'

@@ -27,10 +27,11 @@ OpenAIResponseText <- S7::new_class(
 #' @param id The ID of the tool call.
 #' @param name The name of the tool call.
 #' @param arguments The arguments of the tool call.
+#' @param call The `OpenAIResponseToolCall` object.
+#' @param result The result of the tool call.
+#' @param calls List of `OpenAIResponseToolCall` objects.
 #'
 #' @name OpenAIResponseToolCall
-#'
-#' @export
 OpenAIResponseToolCall <- S7::new_class(
   "OpenAIResponseToolCall",
   parent = StreamResponse,
@@ -41,3 +42,51 @@ OpenAIResponseToolCall <- S7::new_class(
     arguments = S7::class_any
   )
 )
+
+#' @rdname OpenAIResponseToolCall
+OpenAIResponseToolCalls <- S7::new_class(
+  "OpenAIResponseToolCalls",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    calls = S7::class_list
+  )
+)
+
+#' @rdname OpenAIResponseToolCall
+OpenAIResponseToolCalled <- S7::new_class(
+  "OpenAIResponseToolCalled",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    call = OpenAIResponseToolCall,
+    result = S7::class_any
+  )
+)
+
+S7::method(tool_call, list(OpenAI, OpenAIResponseToolCall)) <- function(
+  x,
+  tool
+) {
+  t <- tool_get(x, tool)
+  called <- .tool_call(t@handler, tool@arguments)
+  res <- OpenAIResponseToolCalled(tool, called)
+  add(x, res)
+  return(res)
+}
+
+S7::method(tool_call, list(OpenAI, OpenAIResponseToolCalls)) <- function(
+  x,
+  tool
+) {
+  lapply(tool@calls, \(t) {
+    tool_call(x, t)
+  })
+}
+
+S7::method(tool_get, list(OpenAI, OpenAIResponseToolCall)) <- function(
+  x,
+  tool
+) {
+  tool_get(x, tool@name)
+}

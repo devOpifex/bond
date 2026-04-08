@@ -2,6 +2,7 @@ USER <- "user"
 ASSISSTANT <- "assistant"
 DEVELOPER <- "developer"
 SYSTEM <- "system"
+TOOL <- "tool"
 
 #' Message
 #'
@@ -9,6 +10,7 @@ SYSTEM <- "system"
 #'
 #' @param role The role of the message.
 #' @param content The content of the message.
+#' @param tool_call_id The ID of the tool call.
 #'
 #' @name Message
 #'
@@ -31,6 +33,23 @@ MessageUser <- S7::new_class(
   constructor = function(content = NULL) {
     S7::new_object(
       Message(USER, content)
+    )
+  }
+)
+
+#' @rdname Message
+#' @export
+MessageTool <- S7::new_class(
+  "MessageTool",
+  package = "bond",
+  parent = Message,
+  properties = list(
+    tool_call_id = S7::class_character
+  ),
+  constructor = function(content = NULL, tool_call_id = NULL) {
+    S7::new_object(
+      Message(TOOL, content),
+      tool_call_id = tool_call_id
     )
   }
 )
@@ -65,6 +84,14 @@ S7::method(serialise, Message) <- function(x) {
   list(
     role = x@role,
     content = serialise(x@content)
+  )
+}
+
+S7::method(serialise, MessageTool) <- function(x) {
+  list(
+    role = x@role,
+    content = serialise(x@content),
+    tool_call_id = x@tool_call_id
   )
 }
 

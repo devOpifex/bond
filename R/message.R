@@ -1,5 +1,7 @@
 USER <- "user"
 ASSISSTANT <- "assistant"
+DEVELOPER <- "developer"
+SYSTEM <- "system"
 
 #' Message
 #'
@@ -42,6 +44,19 @@ MessageAssisstant <- S7::new_class(
   constructor = function(content = NULL) {
     S7::new_object(
       Message(ASSISSTANT, content)
+    )
+  }
+)
+
+#' @rdname Message
+#' @export
+MessageDeveloper <- S7::new_class(
+  "MessageDeveloper",
+  package = "bond",
+  parent = Message,
+  constructor = function(content = NULL) {
+    S7::new_object(
+      Message(DEVELOPER, content)
     )
   }
 )

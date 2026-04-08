@@ -4,6 +4,7 @@
 \alias{Message}
 \alias{MessageUser}
 \alias{MessageAssisstant}
+\alias{MessageDeveloper}
 \title{Message}
 \usage{
 Message(role = character(0), content = NULL)
@@ -11,6 +12,8 @@ Message(role = character(0), content = NULL)
 MessageUser(content = NULL)
 
 MessageAssisstant(content = NULL)
+
+MessageDeveloper(content = NULL)
 }
 \arguments{
 \item{role}{The role of the message.}

@@ -24,8 +24,6 @@ t <- Tool(
   }
 )
 
-a <- Anthropic()
-
 a <- Anthropic() |>
   add(MessageUser(
     "What's the temperature in New York (in celsius)?"

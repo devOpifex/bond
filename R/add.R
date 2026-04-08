@@ -21,6 +21,11 @@ S7::method(add, list(Client, Tool)) <- function(x, object, ...) {
   invisible(x)
 }
 
+S7::method(add, list(Client, S7::class_list)) <- function(x, object, ...) {
+  x@.env$messages <- append(x@.env$messages, object)
+  invisible(x)
+}
+
 S7::method(add, list(Client, Client)) <- function(x, object, ...) {
   t <- Tool(
     name = object@name,

@@ -6,8 +6,9 @@
 \usage{
 Orchestrator(
   entry_point = Client(),
-  orchestrator = function() NULL,
-  buffer = NULL
+  orchestrator = function(...) NULL,
+  buffer = character(),
+  .env = new.env(parent = emptyenv())
 )
 }
 \arguments{
@@ -15,7 +16,9 @@ Orchestrator(
 
 \item{orchestrator}{function}
 
-\item{buffer}{Message}
+\item{buffer}{Last result of the previous step}
+
+\item{.env}{Environment to store the steps}
 }
 \value{
 Orchestrator

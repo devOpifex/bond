@@ -4,10 +4,12 @@
 \alias{Function}
 \title{Function}
 \usage{
-Function(fn = NULL)
+Function(fn = NULL, name = character())
 }
 \arguments{
 \item{fn}{function}
+
+\item{name}{Name of the function, used to track the step}
 }
 \value{
 Function

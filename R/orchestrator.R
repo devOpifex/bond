@@ -3,6 +3,7 @@
 #' A Function class to use with the Orchestrator class.
 #'
 #' @param fn function
+#' @param name Name of the function, used to track the step
 #'
 #' @return Function
 #'
@@ -33,7 +34,8 @@ Function <- S7::new_class(
 #'
 #' @param entry_point Client | Function
 #' @param orchestrator function
-#' @param buffer Message
+#' @param buffer Last result of the previous step
+#' @param .env Environment to store the steps
 #'
 #' @return Orchestrator
 #'
@@ -47,6 +49,9 @@ Orchestrator <- S7::new_class(
     .env = S7::class_environment
   ),
   constructor = function(
+    entry_point = Client(),
+    orchestrator = \(...) NULL,
+    buffer = character(),
     .env = new.env(parent = emptyenv())
   ) {
     S7::new_object(

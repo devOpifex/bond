@@ -151,3 +151,38 @@ ensure_empty_last_assisstant <- function(x) {
   add(x, MessageAssisstant(list()))
   invisible(x)
 }
+
+S7::method(add, list(Anthropic, Anthropic)) <- function(x, object, ...) {
+  t <- Tool(
+    name = object@name,
+    description = object@description,
+    schema = Schema(
+      type = "object",
+      properties = list(
+        Property(
+          name = "message",
+          type = "string",
+          description = "The message to send to the agent."
+        )
+      ),
+      required = list("message")
+    ),
+    handler = \(message) {
+      add(object, MessageUser(message))
+
+      resp <- tryCatch(send(object), error = \(e) e)
+
+      if (inherits(resp, "error")) {
+        return(ResponseItemText(resp$message))
+      }
+
+      resp@content |>
+        serialise() |>
+        yyjsonr::write_json_str() |>
+        ResponseItemText()
+    }
+  )
+
+  x@tools <- append(x@tools, t)
+  invisible(x)
+}

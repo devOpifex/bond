@@ -8,8 +8,6 @@
 #' @param input The input of the tool call.
 #'
 #' @name AnthropicResponseToolCall
-#'
-#' @export
 AnthropicResponseToolCall <- S7::new_class(
   "AnthropicResponseToolCall",
   parent = StreamResponse,
@@ -48,8 +46,6 @@ AnthropicResponseToolCalled <- S7::new_class(
 #' @param text The text of the response.
 #'
 #' @name AnthropicResponseText
-#'
-#' @export
 AnthropicResponseText <- S7::new_class(
   "AnthropicResponseText",
   parent = StreamResponse,
@@ -67,8 +63,6 @@ AnthropicResponseText <- S7::new_class(
 #' @param text The text of the chunk.
 #'
 #' @name AnthropicResponseTextChunk
-#'
-#' @export
 AnthropicResponseTextChunk <- S7::new_class(
   "AnthropicResponseTextChunk",
   parent = StreamResponse,
@@ -89,8 +83,6 @@ AnthropicResponseTextChunk <- S7::new_class(
 #' @name AnthropicResponseThinking
 #'
 #' @seealso [set_thinking]
-#'
-#' @export
 AnthropicResponseThinking <- S7::new_class(
   "AnthropicResponseThinking",
   parent = StreamResponse,
@@ -109,8 +101,6 @@ AnthropicResponseThinking <- S7::new_class(
 #' @param thinking The thinking of the chunk.
 #'
 #' @name AnthropicResponseThinkingChunk
-#'
-#' @export
 AnthropicResponseThinkingChunk <- S7::new_class(
   "AnthropicResponseThinkingChunk",
   parent = StreamResponse,
@@ -129,8 +119,6 @@ AnthropicResponseThinkingChunk <- S7::new_class(
 #' @param stop_reason The stop reason of the response.
 #'
 #' @name AnthropicResponseDone
-#'
-#' @export
 AnthropicResponseDone <- S7::new_class(
   "AnthropicResponseDone",
   parent = StreamResponse,
@@ -141,6 +129,15 @@ AnthropicResponseDone <- S7::new_class(
   )
 )
 
+#' Anthropic Response Error
+#'
+#' An S7 class representing an error response from the Anthropic API,
+#' inheriting from [StreamResponse].
+#'
+#' @param type The type of the error.
+#' @param message The message of the error.
+#'
+#' @name AnthropicResponseError
 AnthropicResponseError <- S7::new_class(
   "AnthropicResponseDone",
   parent = StreamResponse,

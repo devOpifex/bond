@@ -43,7 +43,29 @@ p <- coro::async(function(stream) {
       break
     }
 
-    print(msg)
+    if (is_openai_response_text_chunk(msg)) {
+      cat(msg@text)
+      next
+    }
+
+    if (is_openai_response_tool_call(msg)) {
+      cat("\n\nTool call:", msg@name, "\n")
+      print(msg@arguments)
+      res <- tool_call(chat, msg)
+      cat("Tool result:\n")
+      print(res)
+      next
+    }
+
+    if (is_openai_response_text(msg)) {
+      cat("\n\n--- Complete text ---\n")
+      cat(msg@content, "\n")
+      next
+    }
+
+    if (is_openai_response_done(msg)) {
+      cat("\n--- Done (", msg@stop_reason, ") ---\n")
+    }
   }
 })
 

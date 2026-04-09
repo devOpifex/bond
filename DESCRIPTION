@@ -37,7 +37,6 @@ Collate:
   'stream-openai.R'
   'response-anthropic.R'
   'response-openai.R'
-  'response-streaming-openai.R'
   'add-anthropic.R'
   'add-openai.R'
   'system.R'

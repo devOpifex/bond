@@ -64,6 +64,41 @@ OpenAIResponseToolCalled <- S7::new_class(
   )
 )
 
+OpenAIResponseTextChunk <- S7::new_class(
+  "OpenAIResponseTextChunk",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    text = S7::class_character
+  )
+)
+
+OpenAIResponseDone <- S7::new_class(
+  "OpenAIResponseDone",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    message = Message,
+    stop_reason = S7::class_character
+  )
+)
+
+is_openai_response_text <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseText)
+}
+
+is_openai_response_text_chunk <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseTextChunk)
+}
+
+is_openai_response_tool_call <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseToolCall)
+}
+
+is_openai_response_done <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseDone)
+}
+
 S7::method(tool_call, list(OpenAI, OpenAIResponseToolCall)) <- function(
   x,
   tool

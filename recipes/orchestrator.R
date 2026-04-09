@@ -8,6 +8,7 @@ add_one <- function(msgs) {
 }
 
 add_one_f <- Function(
+  name = "add_one",
   fn = add_one
 )
 
@@ -17,10 +18,11 @@ add_ten <- function(msgs) {
 }
 
 add_ten_f <- Function(
+  name = "add_ten",
   fn = add_ten
 )
 
-orchestrator <- function(msg) {
+orchestrator <- function(msg, steps) {
   target <- 100L
 
   diff <- target - msg@content
@@ -46,3 +48,5 @@ add(o, MessageUser(1L))
 r <- send(o)
 
 print(r)
+
+print(o@.env$steps)

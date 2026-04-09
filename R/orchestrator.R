@@ -10,17 +10,19 @@
 Function <- S7::new_class(
   "Function",
   properties = list(
+    name = S7::class_character,
     fn = S7::class_function,
     .env = S7::class_environment
   ),
-  constructor = function(fn = NULL) {
+  constructor = function(fn = NULL, name = character()) {
     e <- new.env(parent = emptyenv())
     e$messages <- list()
 
     S7::new_object(
       S7::S7_object(),
       .env = e,
-      fn = fn
+      fn = fn,
+      name = name
     )
   }
 )
@@ -41,9 +43,34 @@ Orchestrator <- S7::new_class(
   properties = list(
     entry_point = Client | Function,
     orchestrator = S7::class_function,
-    buffer = S7::class_any
+    buffer = S7::class_any,
+    .env = S7::class_environment
+  ),
+  constructor = function(
+    .env = new.env(parent = emptyenv())
+  ) {
+    S7::new_object(
+      S7::S7_object(),
+      entry_point = Client(),
+      orchestrator = \(...) NULL,
+      buffer = character(),
+      .env = new.env(parent = emptyenv())
+    )
+  }
+)
+
+Step <- S7::new_class(
+  "Step",
+  properties = list(
+    name = S7::class_character,
+    cls = S7::class_any
   )
 )
+
+S7::method(add, list(Orchestrator, Step)) <- function(x, object) {
+  x@.env$steps <- append(x@.env$steps, object)
+  invisible(x)
+}
 
 #' Set the orchestrator function
 #'
@@ -106,15 +133,24 @@ S7::method(add, list(Function, Message)) <- function(x, object) {
 
 S7::method(send, Orchestrator) <- function(x) {
   x@buffer <- send(x@entry_point)
-  orchestrator_response <- x@orchestrator(x@buffer)
+  add(x, Step(name = "Entry Point", cls = S7::S7_class(x@entry_point)))
+  orchestrator_response <- x@orchestrator(x@buffer, x@.env$steps)
 
   while (
     S7::S7_inherits(orchestrator_response, Function) ||
       S7::S7_inherits(orchestrator_response, Client)
   ) {
+    x <- add(
+      x,
+      Step(
+        name = orchestrator_response@name,
+        cls = S7::S7_class(orchestrator_response)
+      )
+    )
+
     add(orchestrator_response, x@buffer)
     x@buffer <- send(orchestrator_response)
-    orchestrator_response <- x@orchestrator(x@buffer)
+    orchestrator_response <- x@orchestrator(x@buffer, x@.env$steps)
   }
 
   x@buffer

@@ -12,6 +12,7 @@ Authors@R:
            email = "john@opifex.org")
   )
 Description: Build agents.
+Depends: R (>= 4.1.0)
 Imports:
   S7
 Suggests:

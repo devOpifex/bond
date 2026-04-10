@@ -18,7 +18,6 @@ Property <- S7::new_class(
     description = S7::class_character
   )
 )
-
 #' Schema
 #'
 #' An S7 class representing a schema.
@@ -39,7 +38,6 @@ Schema <- S7::new_class(
     required = S7::class_list
   )
 )
-
 #' Tool
 #'
 #' An S7 class representing a tool.
@@ -67,7 +65,6 @@ Tool <- S7::new_class(
     }
   }
 )
-
 #' Tool Choice
 #'
 #' A S7 generic for setting the tool choice.
@@ -77,7 +74,6 @@ Tool <- S7::new_class(
 #'
 #' @export
 tool_choice <- S7::new_generic("tool_choice", "x")
-
 S7::method(serialise, Tool) <- function(x) {
   properties <- x@schema@properties |>
     lapply(\(p) {
@@ -86,7 +82,6 @@ S7::method(serialise, Tool) <- function(x) {
         description = p@description
       )
     })
-
   tool <- list(
     name = x@name,
     description = x@description,
@@ -96,14 +91,11 @@ S7::method(serialise, Tool) <- function(x) {
       required = x@schema@required
     )
   )
-
   names(tool$input_schema$properties) <- sapply(x@schema@properties, \(p) {
     p@name
   })
-
   invisible(tool)
 }
-
 #' Tool Get
 #'
 #' A S7 generic for getting a tool.
@@ -114,7 +106,6 @@ S7::method(serialise, Tool) <- function(x) {
 #'
 #' @export
 tool_get <- S7::new_generic("tool_get", c("x", "tool"))
-
 S7::method(tool_get, list(Client, S7::class_character)) <- function(
   x,
   tool
@@ -126,7 +117,6 @@ S7::method(tool_get, list(Client, S7::class_character)) <- function(
     return(t)
   }
 }
-
 #' Tool Call
 #'
 #' A S7 generic for calling a tool.
@@ -141,7 +131,6 @@ S7::method(tool_get, list(Client, S7::class_character)) <- function(
 #'
 #' @export
 tool_call <- S7::new_generic("tool_call", c("x", "tool"))
-
 S7::method(tool_call, list(Client, S7::class_character)) <- function(
   x,
   tool,
@@ -154,7 +143,6 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
     return(.tool_call(x, t@handler, arguments))
   }
 }
-
 .tool_call <- function(handler, arguments = list()) {
   result <- tryCatch(do.call(handler, arguments), error = \(e) e)
   response_force(result)

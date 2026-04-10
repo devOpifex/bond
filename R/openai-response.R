@@ -1,0 +1,115 @@
+#' OpenAI Response Text
+#'
+#' An S7 class representing a text response from the OpenAI API,
+#' inheriting from [StreamResponse].
+#'
+#' @param content The content of the response.
+#' @param reasoning_content The reasoning content of the response.
+#'
+#' @name OpenAIResponseText
+#'
+#' @export
+OpenAIResponseText <- S7::new_class(
+  "OpenAIResponseText",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    content = S7::class_character,
+    reasoning_content = S7::new_union(S7::class_character, NULL)
+  )
+)
+#' OpenAI Response Tool Call
+#'
+#' An S7 class representing a tool call response from the Anthropic API,
+#' inheriting from [StreamResponse].
+#'
+#' @param id The ID of the tool call.
+#' @param name The name of the tool call.
+#' @param arguments The arguments of the tool call.
+#' @param call The `OpenAIResponseToolCall` object.
+#' @param result The result of the tool call.
+#' @param calls List of `OpenAIResponseToolCall` objects.
+#'
+#' @name OpenAIResponseToolCall
+OpenAIResponseToolCall <- S7::new_class(
+  "OpenAIResponseToolCall",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    id = S7::class_character,
+    name = S7::class_character,
+    arguments = S7::class_any
+  )
+)
+#' @rdname OpenAIResponseToolCall
+OpenAIResponseToolCalls <- S7::new_class(
+  "OpenAIResponseToolCalls",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    calls = S7::class_list
+  )
+)
+#' @rdname OpenAIResponseToolCall
+OpenAIResponseToolCalled <- S7::new_class(
+  "OpenAIResponseToolCalled",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    call = OpenAIResponseToolCall,
+    result = S7::class_any
+  )
+)
+OpenAIResponseTextChunk <- S7::new_class(
+  "OpenAIResponseTextChunk",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    text = S7::class_character
+  )
+)
+OpenAIResponseDone <- S7::new_class(
+  "OpenAIResponseDone",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    message = Message,
+    stop_reason = S7::class_character
+  )
+)
+is_openai_response_text <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseText)
+}
+is_openai_response_text_chunk <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseTextChunk)
+}
+is_openai_response_tool_call <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseToolCall)
+}
+is_openai_response_done <- function(x) {
+  S7::S7_inherits(x, OpenAIResponseDone)
+}
+S7::method(tool_call, list(OpenAI, OpenAIResponseToolCall)) <- function(
+  x,
+  tool
+) {
+  t <- tool_get(x, tool)
+  called <- .tool_call(t@handler, tool@arguments)
+  res <- OpenAIResponseToolCalled(tool, called)
+  add(x, res)
+  return(res)
+}
+S7::method(tool_call, list(OpenAI, OpenAIResponseToolCalls)) <- function(
+  x,
+  tool
+) {
+  lapply(tool@calls, \(t) {
+    tool_call(x, t)
+  })
+}
+S7::method(tool_get, list(OpenAI, OpenAIResponseToolCall)) <- function(
+  x,
+  tool
+) {
+  tool_get(x, tool@name)
+}

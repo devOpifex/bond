@@ -15,7 +15,6 @@ ResponseItem <- S7::new_class(
     type = S7::class_character
   )
 )
-
 #' Response Item Text
 #'
 #' A S7 class representing a text response item.
@@ -40,7 +39,6 @@ ResponseItemText <- S7::new_class(
     text = S7::class_character
   )
 )
-
 #' Tool Response
 #'
 #' A S7 class representing a tool response.
@@ -72,32 +70,25 @@ ToolResponse <- S7::new_class(
     }
   }
 )
-
 response_force <- S7::new_generic("response_force", "x")
-
 S7::method(response_force, S7::class_any) <- function(x) {
   ToolResponse(list(ResponseItemText(as.character(x))))
 }
-
 S7::method(response_force, ToolResponse) <- function(x) {
   x
 }
-
 S7::method(response_force, ResponseItem) <- function(x) {
   ToolResponse(list(x))
 }
-
 S7::method(response_force, S7::new_S3_class("error")) <- function(x) {
   ToolResponse(list(ResponseItemText(x$message)), is_error = TRUE)
 }
-
 S7::method(serialise, ResponseItemText) <- function(x) {
   list(
     type = x@type,
     text = x@text
   )
 }
-
 S7::method(serialise, ToolResponse) <- function(x) {
   list(
     content = serialise(x@content),

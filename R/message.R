@@ -3,7 +3,6 @@ ASSISSTANT <- "assistant"
 DEVELOPER <- "developer"
 SYSTEM <- "system"
 TOOL <- "tool"
-
 #' Message
 #'
 #' An S7 class representing a message.
@@ -23,7 +22,6 @@ Message <- S7::new_class(
     content = S7::class_any
   )
 )
-
 #' @rdname Message
 #' @export
 MessageUser <- S7::new_class(
@@ -36,7 +34,6 @@ MessageUser <- S7::new_class(
     )
   }
 )
-
 #' @rdname Message
 #' @export
 MessageTool <- S7::new_class(
@@ -53,7 +50,6 @@ MessageTool <- S7::new_class(
     )
   }
 )
-
 #' @rdname Message
 #' @export
 MessageAssisstant <- S7::new_class(
@@ -66,7 +62,6 @@ MessageAssisstant <- S7::new_class(
     )
   }
 )
-
 #' @rdname Message
 #' @export
 MessageDeveloper <- S7::new_class(
@@ -79,14 +74,12 @@ MessageDeveloper <- S7::new_class(
     )
   }
 )
-
 S7::method(serialise, Message) <- function(x) {
   list(
     role = x@role,
     content = serialise(x@content)
   )
 }
-
 S7::method(serialise, MessageTool) <- function(x) {
   list(
     role = x@role,
@@ -94,7 +87,6 @@ S7::method(serialise, MessageTool) <- function(x) {
     tool_call_id = x@tool_call_id
   )
 }
-
 #' Clear Messages
 #'
 #' A S7 generic for clearing the messages.
@@ -104,12 +96,10 @@ S7::method(serialise, MessageTool) <- function(x) {
 #'
 #' @export
 clear_messages <- S7::new_generic("clear_messages", "x")
-
 S7::method(clear_messages, Client) <- function(x, ...) {
   x@.env$messages <- list()
   invisible(x)
 }
-
 #' Get Messages
 #'
 #' A S7 generic for getting the messages.
@@ -119,11 +109,9 @@ S7::method(clear_messages, Client) <- function(x, ...) {
 #'
 #' @export
 get_messages <- S7::new_generic("get_messages", "x")
-
 S7::method(get_messages, Client) <- function(x, ...) {
   x@.env$messages
 }
-
 #' Set Messages
 #'
 #' A S7 generic for setting the messages.
@@ -135,7 +123,6 @@ S7::method(get_messages, Client) <- function(x, ...) {
 #'
 #' @export
 set_messages <- S7::new_generic("set_messages", "x")
-
 S7::method(set_messages, Client) <- function(x, messages) {
   x@.env$messages <- messages
   invisible(x)

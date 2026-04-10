@@ -2,6 +2,5 @@
   if (!length(lhs)) {
     return(rhs)
   }
-
   lhs
 }

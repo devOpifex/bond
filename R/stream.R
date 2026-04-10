@@ -7,14 +7,12 @@
 #'
 #' @export
 stream <- S7::new_generic("stream", "x")
-
 #' Stream Response
 #'
 #' A S7 class for streaming responses.
 #'
 #' @export
 StreamResponse <- S7::new_class("StreamResponse", package = "bond")
-
 S7::method(serialise, StreamResponse) <- function(x) {
   S7::props(x)
 }

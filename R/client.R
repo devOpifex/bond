@@ -44,7 +44,6 @@ Client <- S7::new_class(
   ) {
     e <- new.env(parent = emptyenv())
     e$messages <- list()
-
     S7::new_object(
       S7::S7_object(),
       name = name,
@@ -61,7 +60,6 @@ Client <- S7::new_class(
     )
   }
 )
-
 S7::method(serialise, Client) <- function(x, ...) {
   obj <- list(
     model = x@model,
@@ -69,10 +67,8 @@ S7::method(serialise, Client) <- function(x, ...) {
     messages = serialise(x@.env$messages),
     max_tokens = x@max_tokens
   )
-
   if (length(x@options)) {
     obj <- append(obj, x@options)
   }
-
   obj
 }

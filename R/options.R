@@ -7,7 +7,6 @@
 #'
 #' @export
 options <- S7::new_generic("options", "x")
-
 S7::method(options, Client) <- function(x, options) {
   if (!is.list(options)) {
     stop("options must be a list")
@@ -15,7 +14,6 @@ S7::method(options, Client) <- function(x, options) {
   x@options <- options
   invisible(x)
 }
-
 #' Set Name
 #'
 #' Set the name for a client.
@@ -26,12 +24,10 @@ S7::method(options, Client) <- function(x, options) {
 #'
 #' @export
 set_name <- S7::new_generic("set_name", "x")
-
 S7::method(set_name, Client) <- function(x, name) {
   x@name <- name
   invisible(x)
 }
-
 #' Set Description
 #'
 #' Set the description for a client.
@@ -42,7 +38,6 @@ S7::method(set_name, Client) <- function(x, name) {
 #'
 #' @export
 set_description <- S7::new_generic("set_description", "x")
-
 S7::method(set_description, Client) <- function(x, description) {
   x@description <- description
   invisible(x)

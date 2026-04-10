@@ -10,3 +10,11 @@ Create (secret) agents.
 ``` r
 pak::pak("devOpifex/bond")
 ```
+
+## Build
+
+Source code in `srcr/`, see [builder](https://github.com/devOpifex/builder).
+
+```
+builder -profile prod
+```

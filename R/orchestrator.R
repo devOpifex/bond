@@ -18,7 +18,6 @@ Function <- S7::new_class(
   constructor = function(fn = NULL, name = character()) {
     e <- new.env(parent = emptyenv())
     e$messages <- list()
-
     S7::new_object(
       S7::S7_object(),
       .env = e,
@@ -27,7 +26,6 @@ Function <- S7::new_class(
     )
   }
 )
-
 #' Orchestrator
 #'
 #' A Orchestrator class to build DAG-like workflows.
@@ -63,7 +61,6 @@ Orchestrator <- S7::new_class(
     )
   }
 )
-
 Step <- S7::new_class(
   "Step",
   properties = list(
@@ -71,12 +68,10 @@ Step <- S7::new_class(
     cls = S7::class_any
   )
 )
-
 S7::method(add, list(Orchestrator, Step)) <- function(x, object) {
   x@.env$steps <- append(x@.env$steps, object)
   invisible(x)
 }
-
 #' Set the orchestrator function
 #'
 #' @param x Orchestrator
@@ -87,7 +82,6 @@ S7::method(add, list(Orchestrator, Step)) <- function(x, object) {
 #'
 #' @export
 set_orchestrator <- S7::new_generic("set_orchestrator", c("x", "object"))
-
 S7::method(
   set_orchestrator,
   list(Orchestrator, S7::class_function)
@@ -98,7 +92,6 @@ S7::method(
   x@orchestrator <- object
   invisible(x)
 }
-
 #' Set the orchestrator entry point
 #'
 #' @param x Orchestrator
@@ -109,7 +102,6 @@ S7::method(
 #'
 #' @export
 set_entry_point <- S7::new_generic("set_entry_point", c("x", "object"))
-
 S7::method(set_entry_point, list(Orchestrator, Client)) <- function(
   x,
   object
@@ -117,7 +109,6 @@ S7::method(set_entry_point, list(Orchestrator, Client)) <- function(
   x@entry_point <- object
   invisible(x)
 }
-
 S7::method(set_entry_point, list(Orchestrator, Function)) <- function(
   x,
   object
@@ -125,22 +116,18 @@ S7::method(set_entry_point, list(Orchestrator, Function)) <- function(
   x@entry_point <- object
   invisible(x)
 }
-
 S7::method(add, list(Orchestrator, Message)) <- function(x, object) {
   add(x@entry_point, object)
   invisible(x)
 }
-
 S7::method(add, list(Function, Message)) <- function(x, object) {
   x@.env$messages <- append(x@.env$messages, object)
   invisible(x)
 }
-
 S7::method(send, Orchestrator) <- function(x) {
   x@buffer <- send(x@entry_point)
   add(x, Step(name = "Entry Point", cls = S7::S7_class(x@entry_point)))
   orchestrator_response <- x@orchestrator(x@buffer, x@.env$steps)
-
   while (
     S7::S7_inherits(orchestrator_response, Function) ||
       S7::S7_inherits(orchestrator_response, Client)
@@ -152,15 +139,12 @@ S7::method(send, Orchestrator) <- function(x) {
         cls = S7::S7_class(orchestrator_response)
       )
     )
-
     add(orchestrator_response, x@buffer)
     x@buffer <- send(orchestrator_response)
     orchestrator_response <- x@orchestrator(x@buffer, x@.env$steps)
   }
-
   x@buffer
 }
-
 S7::method(send, Function) <- function(x) {
   x@fn(x@.env$messages)
 }

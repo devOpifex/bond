@@ -2,3 +2,5 @@
 ^test-app\.R$
 ^recipes$
 ^docs$
+^builder\.ini$
+^srcr$

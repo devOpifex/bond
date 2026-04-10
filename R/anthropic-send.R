@@ -41,7 +41,7 @@ S7::method(send, Anthropic) <- function(x, message, ...) {
       }
       r
     })
-  m <- MessageAssisstant(content)
+  m <- MessageAssistant(content)
   add(x, m)
   m
 }

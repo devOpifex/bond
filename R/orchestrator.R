@@ -54,9 +54,9 @@ Orchestrator <- S7::new_class(
   ) {
     S7::new_object(
       S7::S7_object(),
-      entry_point = Client(),
-      orchestrator = \(...) NULL,
-      buffer = character(),
+      entry_point = entry_point,
+      orchestrator = orchestrator,
+      buffer = buffer,
       .env = new.env(parent = emptyenv())
     )
   }

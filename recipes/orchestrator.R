@@ -4,7 +4,7 @@ o <- Orchestrator()
 
 add_one <- function(msgs) {
   x <- msgs[[length(msgs)]]@content
-  MessageAssisstant(x + 1L)
+  MessageAssistant(x + 1L)
 }
 
 add_one_f <- Function(
@@ -14,7 +14,7 @@ add_one_f <- Function(
 
 add_ten <- function(msgs) {
   x <- msgs[[length(msgs)]]@content
-  MessageAssisstant(x + 10L)
+  MessageAssistant(x + 10L)
 }
 
 add_ten_f <- Function(

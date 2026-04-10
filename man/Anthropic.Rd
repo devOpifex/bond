@@ -9,7 +9,7 @@ Anthropic(
   model = "claude-opus-4-6",
   base_url = "https://api.anthropic.com",
   api_key = Sys.getenv("ANTHROPIC_API_KEY", ""),
-  max_tokens = 2056L,
+  max_tokens = 2048L,
   id = character(),
   thinking = list(),
   system = character(),

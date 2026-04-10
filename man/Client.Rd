@@ -13,7 +13,7 @@ Client(
   model = character(),
   tools = list(),
   tool_choice = character(),
-  max_tokens = 2056L,
+  max_tokens = 2048L,
   ...
 )
 }

@@ -6,7 +6,7 @@ S7::method(stream, Anthropic) <- function(x) {
     on.exit(close(con))
     current_block <- NULL
     stop_reason <- ""
-    message <- MessageAssisstant(content = list())
+    message <- MessageAssistant(content = list())
     while (!httr2::resp_stream_is_complete(con)) {
       event <- httr2::resp_stream_sse(con)
       if (!length(event$data) || !length(event$type)) {

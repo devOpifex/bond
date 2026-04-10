@@ -52,8 +52,8 @@ MessageTool <- S7::new_class(
 )
 #' @rdname Message
 #' @export
-MessageAssisstant <- S7::new_class(
-  "MessageAssisstant",
+MessageAssistant <- S7::new_class(
+  "MessageAssistant",
   package = "bond",
   parent = Message,
   constructor = function(content = NULL) {

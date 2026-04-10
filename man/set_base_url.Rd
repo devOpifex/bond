@@ -2,7 +2,7 @@
 % Please edit documentation in R/base-url.R
 \name{set_base_url}
 \alias{set_base_url}
-\title{Set the API Key}
+\title{Set the base URL}
 \usage{
 set_base_url(x, ...)
 }
@@ -12,5 +12,5 @@ set_base_url(x, ...)
 \item{...}{Passed to methods.}
 }
 \description{
-Set the API key for the client.
+Set the bnase URL of a \link{Client}.
 }

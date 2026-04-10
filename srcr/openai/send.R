@@ -10,7 +10,6 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
     )
   ) |>
     httr2::req_headers(
-      "anthropic-version" = x@version,
       "content-type" = "application/json",
       "Authorization" = paste("Bearer", x@api_key)
     ) |>
@@ -29,10 +28,10 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
   choice <- parsed$choices[[1]]$message
 
   # this is super painful:
-  # the OpenAI is as insuferable as Sam Altman
+  # the OpenAI API is as insuferable as Sam Altman
   # why does the history need to be massaged like this?
   if (is.character(choice$content)) {
-    m <- MessageAssisstant(choice$content)
+    m <- MessageAssistant(choice$content)
     add(x, m)
 
     r <- OpenAIResponseText(

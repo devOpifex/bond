@@ -4,7 +4,7 @@
 \alias{Message}
 \alias{MessageUser}
 \alias{MessageTool}
-\alias{MessageAssisstant}
+\alias{MessageAssistant}
 \alias{MessageDeveloper}
 \title{Message}
 \usage{
@@ -14,7 +14,7 @@ MessageUser(content = NULL)
 
 MessageTool(content = NULL, tool_call_id = NULL)
 
-MessageAssisstant(content = NULL)
+MessageAssistant(content = NULL)
 
 MessageDeveloper(content = NULL)
 }

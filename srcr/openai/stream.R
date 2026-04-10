@@ -9,7 +9,7 @@ S7::method(stream, OpenAI) <- function(x) {
     current_block <- NULL
     tool_calls <- list()
     stop_reason <- ""
-    message <- MessageAssisstant(content = list())
+    message <- MessageAssistant(content = list())
 
     while (!httr2::resp_stream_is_complete(con)) {
       event <- httr2::resp_stream_sse(con)
@@ -51,7 +51,9 @@ S7::method(stream, OpenAI) <- function(x) {
       }
 
       # Reasoning content delta (e.g., o1-like models)
-      if (!is.null(delta$reasoning_content) && nzchar(delta$reasoning_content)) {
+      if (
+        !is.null(delta$reasoning_content) && nzchar(delta$reasoning_content)
+      ) {
         if (is.null(current_block)) {
           current_block <- OpenAIResponseText(
             content = "",
@@ -102,7 +104,7 @@ S7::method(stream, OpenAI) <- function(x) {
 
     # Emit completed text block
     if (is_openai_response_text(current_block)) {
-      m <- MessageAssisstant(current_block@content)
+      m <- MessageAssistant(current_block@content)
       add(x, m)
       coro::yield(current_block)
     }

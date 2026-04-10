@@ -77,15 +77,30 @@ OpenAIResponseDone <- S7::new_class(
     stop_reason = S7::class_character
   )
 )
+#' Check Response Type
+#'
+#' Check if an object is an [OpenAIResponseText] object.
+#'
+#' @param x An object.
+#'
+#' @name is_openai_response
+#'
+#' @export
 is_openai_response_text <- function(x) {
   S7::S7_inherits(x, OpenAIResponseText)
 }
+#' @rdname is_openai_response
+#' @export
 is_openai_response_text_chunk <- function(x) {
   S7::S7_inherits(x, OpenAIResponseTextChunk)
 }
+#' @rdname is_openai_response
+#' @export
 is_openai_response_tool_call <- function(x) {
   S7::S7_inherits(x, OpenAIResponseToolCall)
 }
+#' @rdname is_openai_response
+#' @export
 is_openai_response_done <- function(x) {
   S7::S7_inherits(x, OpenAIResponseDone)
 }

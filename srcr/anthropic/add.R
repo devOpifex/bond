@@ -1,9 +1,9 @@
-S7::method(add, list(MessageAssisstant, AnthropicResponseText)) <- function(
+S7::method(add, list(MessageAssistant, AnthropicResponseText)) <- function(
   x,
   object,
   ...
 ) {
-  m <- MessageAssisstant(
+  m <- MessageAssistant(
     list(
       type = "text",
       text = object@text
@@ -36,13 +36,13 @@ S7::method(add, list(Anthropic, AnthropicResponseText)) <- function(
 
 S7::method(
   add,
-  list(MessageAssisstant, AnthropicResponseThinking)
+  list(MessageAssistant, AnthropicResponseThinking)
 ) <- function(
   x,
   object,
   ...
 ) {
-  m <- MessageAssisstant(
+  m <- MessageAssistant(
     list(
       type = "thinking",
       thinking = object@thinking,
@@ -77,13 +77,13 @@ S7::method(add, list(Anthropic, AnthropicResponseThinking)) <- function(
 
 S7::method(
   add,
-  list(MessageAssisstant, AnthropicResponseToolCall)
+  list(MessageAssistant, AnthropicResponseToolCall)
 ) <- function(
   x,
   object,
   ...
 ) {
-  m <- MessageAssisstant(
+  m <- MessageAssistant(
     list(
       type = "tool_use",
       id = object@id,
@@ -148,7 +148,7 @@ ensure_empty_last_assisstant <- function(x) {
     return(invisible(x))
   }
 
-  add(x, MessageAssisstant(list()))
+  add(x, MessageAssistant(list()))
   invisible(x)
 }
 

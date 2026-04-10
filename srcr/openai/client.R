@@ -28,7 +28,7 @@ OpenAI <- S7::new_class(
     model = "gpt-5.4",
     base_url = "https://api.openai.com",
     api_key = Sys.getenv("OPENAI_API_KEY", ""),
-    max_tokens = 2056L,
+    max_tokens = 2048L,
     id = character(),
     thinking = list(),
     system = character(),

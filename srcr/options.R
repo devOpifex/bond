@@ -3,15 +3,13 @@
 #' Set extra options for a client.
 #'
 #' @param x A [Client] object or an object that inherits from [Client].
+#' @param options A list of options.
 #' @param ... Passed to methods.
 #'
 #' @export
-options <- S7::new_generic("options", "x")
+set_options <- S7::new_generic("set_options", c("x", "options"))
 
-S7::method(options, Client) <- function(x, options) {
-  if (!is.list(options)) {
-    stop("options must be a list")
-  }
+S7::method(set_options, list(Client, S7::class_list)) <- function(x, options) {
   x@options <- options
   invisible(x)
 }

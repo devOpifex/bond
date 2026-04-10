@@ -139,7 +139,7 @@ AnthropicResponseDone <- S7::new_class(
 #'
 #' @name AnthropicResponseError
 AnthropicResponseError <- S7::new_class(
-  "AnthropicResponseDone",
+  "AnthropicResponseError",
   parent = StreamResponse,
   package = "bond",
   properties = list(

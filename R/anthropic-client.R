@@ -30,7 +30,7 @@ Anthropic <- S7::new_class(
     model = "claude-opus-4-6",
     base_url = "https://api.anthropic.com",
     api_key = Sys.getenv("ANTHROPIC_API_KEY", ""),
-    max_tokens = 2056L,
+    max_tokens = 2048L,
     id = character(),
     thinking = list(),
     system = character(),
@@ -70,6 +70,9 @@ S7::method(serialise, Anthropic) <- function(x, ...) {
   }
   if (length(x@options)) {
     obj <- append(obj, x@options)
+  }
+  if (length(x@tool_choice)) {
+    obj$tool_choice <- x@tool_choice
   }
   obj
 }

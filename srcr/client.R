@@ -39,7 +39,7 @@ Client <- S7::new_class(
     model = character(),
     tools = list(),
     tool_choice = character(),
-    max_tokens = 2056L,
+    max_tokens = 2048L,
     ...
   ) {
     e <- new.env(parent = emptyenv())

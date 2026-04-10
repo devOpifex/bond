@@ -151,7 +151,7 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
     if (t@name != tool) {
       next
     }
-    return(.tool_call(x, t@handler, arguments))
+    return(.tool_call(t@handler, arguments))
   }
 }
 

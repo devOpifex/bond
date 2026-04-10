@@ -34,9 +34,10 @@ r <- send(a)
 
 print(r)
 
-if (is_anthropic_response_tool_call(r)) {
-  res <- tool_call(chat, msg)
-  cat("RESULTS:\n")
-  print(res)
-  next
+for (content in r@content) {
+  if (is_anthropic_response_tool_call(content)) {
+    res <- tool_call(a, content)
+    cat("RESULTS:\n")
+    print(res)
+  }
 }

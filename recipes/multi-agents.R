@@ -21,7 +21,7 @@ planner <- set_system(
   "You are a holiday planner: you give great holiday recommendations"
 )
 
-planner <- set_name(computer, "Planner")
+planner <- set_name(planner, "Planner")
 planner <- set_description(
   planner,
   "You are a holiday planner: you give great holiday recommendations"

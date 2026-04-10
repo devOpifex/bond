@@ -10,7 +10,7 @@ req2 <- Anthropic() |>
   add(MessageUser("What is the capital of Germany?"))
 
 # Submit batch
-response <- batch(req1, req2)
+response <- batch_send(req1, req2)
 
 cat("Response:\n")
 print(response)

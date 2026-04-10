@@ -44,6 +44,7 @@ Collate:
   'structured.R'
   'anthropic-structured.R'
   'anthropic-run.R'
+  'openai-run.R'
   'batch.R'
   'anthropic-batch.R'
   'send.R'

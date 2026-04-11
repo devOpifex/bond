@@ -11,6 +11,8 @@
 #' @param tools A list of [Tool] to use for the API.
 #' @param tool_choice The tool to use for the API.
 #' @param max_tokens The maximum number of tokens to use for the API.
+#' @param retry_backoff The number of seconds to wait before retrying the API.
+#' @param retry_max The maximum number of times to retry the API.
 #' @param ... Additional arguments to pass to `options` (internal list).
 #'
 #' @export
@@ -28,7 +30,9 @@ Client <- S7::new_class(
     max_tokens = S7::class_integer,
     tool_choice = S7::class_character,
     .env = S7::class_environment,
-    options = S7::class_list
+    options = S7::class_list,
+    retry_backoff = S7::class_integer,
+    retry_max = S7::class_integer
   ),
   constructor = function(
     name = character(),
@@ -40,6 +44,8 @@ Client <- S7::new_class(
     tools = list(),
     tool_choice = character(),
     max_tokens = 2048L,
+    retry_backoff = 25L,
+    retry_max = 10L,
     ...
   ) {
     e <- new.env(parent = emptyenv())
@@ -58,6 +64,8 @@ Client <- S7::new_class(
       max_tokens = max_tokens,
       tool_choice = tool_choice,
       .env = e,
+      retry_backoff = retry_backoff,
+      retry_max = retry_max,
       options = list(...)
     )
   }

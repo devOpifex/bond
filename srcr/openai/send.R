@@ -14,6 +14,12 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
       "Authorization" = paste("Bearer", x@api_key)
     ) |>
     httr2::req_method("POST") |>
+    httr2::req_retry(
+      max_tries = x@retry_max,
+      backoff = \(resp) {
+        x@retry_backoff
+      }
+    ) |>
     httr2::req_body_json(payload)
 
   resp <- httr2::req_perform(req)

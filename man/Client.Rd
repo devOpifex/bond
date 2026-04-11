@@ -14,6 +14,8 @@ Client(
   tools = list(),
   tool_choice = character(),
   max_tokens = 2048L,
+  retry_backoff = 25L,
+  retry_max = 10L,
   ...
 )
 }
@@ -35,6 +37,10 @@ Client(
 \item{tool_choice}{The tool to use for the API.}
 
 \item{max_tokens}{The maximum number of tokens to use for the API.}
+
+\item{retry_backoff}{The number of seconds to wait before retrying the API.}
+
+\item{retry_max}{The maximum number of times to retry the API.}
 
 \item{...}{Additional arguments to pass to \code{options} (internal list).}
 }

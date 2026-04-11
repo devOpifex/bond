@@ -20,6 +20,7 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
   }
   parsed <- resp |>
     httr2::resp_body_json()
+  x@.env$usage <- append(x@.env$usage, parsed$usage)
   choice <- parsed$choices[[1]]$message
   # this is super painful:
   # the OpenAI API is as insuferable as Sam Altman

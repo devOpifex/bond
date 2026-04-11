@@ -44,6 +44,7 @@ Client <- S7::new_class(
   ) {
     e <- new.env(parent = emptyenv())
     e$messages <- list()
+    e$usage <- list()
 
     S7::new_object(
       S7::S7_object(),

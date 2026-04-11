@@ -23,7 +23,8 @@ Anthropic <- S7::new_class(
     custom_id = S7::class_character,
     thinking = S7::class_list,
     output_config = S7::class_any,
-    system = S7::class_character
+    system = S7::class_character,
+    cache_control = S7::class_list
   ),
   constructor = function(
     version = "2023-06-01",
@@ -34,6 +35,7 @@ Anthropic <- S7::new_class(
     id = character(),
     thinking = list(),
     system = character(),
+    cache_control = list(),
     ...
   ) {
     S7::new_object(
@@ -46,6 +48,7 @@ Anthropic <- S7::new_class(
       custom_id = id,
       thinking = thinking,
       system = system,
+      cache_control = cache_control,
       ...
     )
   }

@@ -13,6 +13,7 @@ Anthropic(
   id = character(),
   thinking = list(),
   system = character(),
+  cache_control = list(),
   ...
 )
 }

@@ -40,3 +40,12 @@ S7::method(set_description, Client) <- function(x, description) {
   x@description <- description
   invisible(x)
 }
+#' Set Cache Control
+#'
+#' Set the cache control for a client.
+#'
+#' @param x A [Client] object or an object that inherits from [Client].
+#' @param ... Passed to methods.
+#'
+#' @export
+set_cache_control <- S7::new_generic("set_cache_control", "x")

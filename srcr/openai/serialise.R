@@ -1,0 +1,35 @@
+S7::method(serialise, OpenAI) <- function(x, ...) {
+  obj <- list(
+    model = x@model,
+    messages = serialise(x@.env$messages),
+    max_completion_tokens = x@max_tokens
+  )
+
+  # this is fucking annoying but I'm not sure how else to do without
+  # having to rewrite `serialise` to also accept Client #pain
+  if (length(x@tools)) {
+    obj$tools <- serialise(x@tools) |>
+      lapply(\(tool) {
+        tool$parameters <- tool$input_schema
+        tool$input_schema <- NULL
+
+        list(
+          type = "function",
+          "function" = tool
+        )
+      })
+  }
+
+  if (length(x@system)) {
+    obj$messages <- append(
+      list(list(role = "system", content = x@system)),
+      obj$messages
+    )
+  }
+
+  if (length(x@options)) {
+    obj <- append(obj, x@options)
+  }
+
+  obj
+}

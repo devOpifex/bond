@@ -33,6 +33,9 @@ The orchestrator function is called with the current buffer of messages and the 
 The orchestrator function should return a `Function`, or `Client` object, or `NULL`
 if there is no more work to do.
 
+You can always build static "edges" by simply looking up the last step (`steps[[length(steps)]]`)
+and dispatching accordingly.
+
 ## Example
 
 Below is an example that adds one or ten to a number depending on the difference between the number and 

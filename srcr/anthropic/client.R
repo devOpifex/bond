@@ -10,6 +10,7 @@
 #' @param id The custom ID of the client.
 #' @param thinking The thinking messages.
 #' @param system The system prompt.
+#' @param cache_control The cache control settings.
 #' @param ... Additional arguments.
 #'
 #' @name Anthropic

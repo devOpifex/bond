@@ -34,6 +34,8 @@ Anthropic(
 
 \item{system}{The system prompt.}
 
+\item{cache_control}{The cache control settings.}
+
 \item{...}{Additional arguments.}
 }
 \description{

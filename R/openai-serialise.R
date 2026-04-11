@@ -17,6 +17,9 @@ S7::method(serialise, OpenAI) <- function(x, ...) {
         )
       })
   }
+  if (length(x@output_config)) {
+    obj$response_format <- x@output_config
+  }
   if (length(x@system)) {
     obj$messages <- append(
       list(list(role = "system", content = x@system)),

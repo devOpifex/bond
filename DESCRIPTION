@@ -51,6 +51,7 @@ Collate:
   'openai-run.R'
   'openai-send.R'
   'openai-serialise.R'
+  'openai-structured.R'
   'anthropic-client.R'
   'anthropic-tools.R'
   'anthropic-stream.R'

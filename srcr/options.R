@@ -55,3 +55,13 @@ S7::method(set_description, Client) <- function(x, description) {
 #'
 #' @export
 set_cache_control <- S7::new_generic("set_cache_control", "x")
+
+#' Set Output Config
+#'
+#' Set the output config options for a client to obtain structured output.
+#'
+#' @param x A [Client] object or an object that inherits from [Client].
+#' @param ... Additional arguments to pass to `options` (internal list).
+#'
+#' @export
+set_output_config <- S7::new_generic("set_output_config", "x")

@@ -26,7 +26,7 @@ builder -profile prod
 - [x] OpenAI API
 - [x] Workflows & orchestration
 - [x] Streaming
-- [ ] Observability
+- [x] Observability
 - [ ] MCP
 - [ ] RAG
 - [ ] Vision/Image input

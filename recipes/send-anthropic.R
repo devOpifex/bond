@@ -41,3 +41,5 @@ for (content in r@content) {
     print(res)
   }
 }
+
+print(get_usage_total(a))

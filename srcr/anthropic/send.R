@@ -56,7 +56,7 @@ S7::method(send, Anthropic) <- function(x, message, ...) {
       r
     })
 
-  x@.env$usage <- append(x@.env$usage, parsed$usage)
+  x@.env$usage <- append(x@.env$usage, list(parsed$usage))
 
   m <- MessageAssistant(content)
   add(x, m)

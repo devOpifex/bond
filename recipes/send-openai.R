@@ -41,3 +41,5 @@ print(res)
 rr <- send(o)
 
 print(rr)
+
+print(get_usage_total(o))

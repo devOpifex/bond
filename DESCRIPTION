@@ -69,5 +69,5 @@ Collate:
   'anthropic-options.R'
   'anthropic-usage.R'
   'infix.R'
-  'zzz.R'
   'id.R'
+  'zzz.R'

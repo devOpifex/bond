@@ -3,6 +3,7 @@
 #' Serialise an object to a list.
 #'
 #' @param x An object.
+#' @param ... Passed to methods.
 #'
 #' @name serialise
 #'

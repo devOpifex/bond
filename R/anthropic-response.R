@@ -8,6 +8,8 @@
 #' @param input The input of the tool call.
 #'
 #' @name AnthropicResponseToolCall
+#'
+#' @export
 AnthropicResponseToolCall <- S7::new_class(
   "AnthropicResponseToolCall",
   parent = StreamResponse,
@@ -27,6 +29,8 @@ AnthropicResponseToolCall <- S7::new_class(
 #' @param result The result of the tool call.
 #'
 #' @name AnthropicResponseToolCalled
+#'
+#' @export
 AnthropicResponseToolCalled <- S7::new_class(
   "AnthropicResponseToolCalled",
   parent = StreamResponse,
@@ -44,6 +48,8 @@ AnthropicResponseToolCalled <- S7::new_class(
 #' @param text The text of the response.
 #'
 #' @name AnthropicResponseText
+#'
+#' @export
 AnthropicResponseText <- S7::new_class(
   "AnthropicResponseText",
   parent = StreamResponse,
@@ -60,6 +66,8 @@ AnthropicResponseText <- S7::new_class(
 #' @param text The text of the chunk.
 #'
 #' @name AnthropicResponseTextChunk
+#'
+#' @export
 AnthropicResponseTextChunk <- S7::new_class(
   "AnthropicResponseTextChunk",
   parent = StreamResponse,
@@ -77,6 +85,8 @@ AnthropicResponseTextChunk <- S7::new_class(
 #' @param signature The signature of the response.
 #'
 #' @name AnthropicResponseThinking
+#'
+#' @export
 #'
 #' @seealso [set_thinking]
 AnthropicResponseThinking <- S7::new_class(
@@ -96,6 +106,8 @@ AnthropicResponseThinking <- S7::new_class(
 #' @param thinking The thinking of the chunk.
 #'
 #' @name AnthropicResponseThinkingChunk
+#'
+#' @export
 AnthropicResponseThinkingChunk <- S7::new_class(
   "AnthropicResponseThinkingChunk",
   parent = StreamResponse,
@@ -113,6 +125,8 @@ AnthropicResponseThinkingChunk <- S7::new_class(
 #' @param stop_reason The stop reason of the response.
 #'
 #' @name AnthropicResponseDone
+#'
+#' @export
 AnthropicResponseDone <- S7::new_class(
   "AnthropicResponseDone",
   parent = StreamResponse,
@@ -131,6 +145,8 @@ AnthropicResponseDone <- S7::new_class(
 #' @param message The message of the error.
 #'
 #' @name AnthropicResponseError
+#'
+#' @export
 AnthropicResponseError <- S7::new_class(
   "AnthropicResponseError",
   parent = StreamResponse,
@@ -202,6 +218,14 @@ S7::method(serialise, AnthropicResponseText) <- function(x) {
 }
 S7::method(serialise, AnthropicResponseToolCall) <- function(x) {
   list(type = "tool_use", id = x@id, name = x@name, input = x@input)
+}
+S7::method(serialise, AnthropicResponseToolCalled) <- function(x) {
+  list(
+    type = "tool_used",
+    id = x@call@id,
+    call = serialise(x@call),
+    input = serialise(x@result)
+  )
 }
 S7::method(serialise, AnthropicResponseThinking) <- function(x) {
   list(type = "thinking", thinking = x@thinking, signature = x@signature)

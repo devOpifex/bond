@@ -42,6 +42,34 @@ AnthropicResponseToolCalled <- S7::new_class(
   )
 )
 
+#' Anthropic Response Tool Call Rejected
+#'
+#' An S7 class representing a tool called rejection response,
+#' inheriting from [StreamResponse].
+#'
+#' @param call The tool call, an [AnthropicResponseToolCall] object.
+#' @param content Content of the rejection.
+#'
+#' @name AnthropicResponseToolRejected
+#'
+#' @export
+AnthropicResponseToolRejected <- S7::new_class(
+  "AnthropicResponseToolRejected",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    call = AnthropicResponseToolCall,
+    content = S7::class_character
+  ),
+  constructor = function(call, content = "User rejected the tool call") {
+    S7::new_object(
+      StreamResponse,
+      call = call,
+      content = content
+    )
+  }
+)
+
 #' Anthropic Response Text
 #'
 #' An S7 class representing a text response from the Anthropic API,
@@ -253,22 +281,4 @@ S7::method(serialise, AnthropicResponseToolCalled) <- function(x) {
 
 S7::method(serialise, AnthropicResponseThinking) <- function(x) {
   list(type = "thinking", thinking = x@thinking, signature = x@signature)
-}
-
-S7::method(tool_call, list(Anthropic, AnthropicResponseToolCall)) <- function(
-  x,
-  tool
-) {
-  t <- tool_get(x, tool)
-  called <- .tool_call(t@handler, tool@input)
-  res <- AnthropicResponseToolCalled(tool, called)
-  add(x, res)
-  return(res)
-}
-
-S7::method(tool_get, list(Anthropic, AnthropicResponseToolCall)) <- function(
-  x,
-  tool
-) {
-  tool_get(x, tool@name)
 }

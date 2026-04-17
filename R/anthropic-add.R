@@ -119,6 +119,24 @@ S7::method(add, list(Anthropic, AnthropicResponseToolCalled)) <- function(
   x <- add(x, m)
   invisible(x)
 }
+S7::method(add, list(Anthropic, AnthropicResponseToolRejected)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- MessageUser(
+    list(
+      list(
+        type = "tool_result",
+        tool_use_id = object@call@id,
+        content = serialise(object@content),
+        is_error = TRUE
+      )
+    )
+  )
+  x <- add(x, m)
+  invisible(x)
+}
 ensure_empty_last_assisstant <- function(x) {
   lm <- x@.env$messages[[length(x@.env$messages)]]
   if (lm@role == ASSISSTANT) {

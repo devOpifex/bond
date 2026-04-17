@@ -147,3 +147,13 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
   result <- tryCatch(do.call(handler, arguments), error = \(e) e)
   response_force(result)
 }
+#' Reject a tool call
+#'
+#' A S7 generic for rejecting a tool call.
+#'
+#' @param x A [Client] object or an object that inherits from [Client].
+#' @param tool The name of the tool to call.
+#' @param ... Additional arguments.
+#'
+#' @export
+tool_call_reject <- S7::new_generic("tool_call_reject", c("x", "tool"))

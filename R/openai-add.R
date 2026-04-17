@@ -11,3 +11,15 @@ S7::method(add, list(OpenAI, OpenAIResponseToolCalled)) <- function(
   x <- add(x, m)
   invisible(x)
 }
+S7::method(add, list(OpenAI, OpenAIResponseToolRejected)) <- function(
+  x,
+  object,
+  ...
+) {
+  m <- MessageTool(
+    tool_call_id = object@call@id,
+    content = serialise(object@content)
+  )
+  x <- add(x, m)
+  invisible(x)
+}

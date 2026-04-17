@@ -60,6 +60,33 @@ OpenAIResponseToolCalled <- S7::new_class(
     result = S7::class_any
   )
 )
+#' OpenAI Response Tool Call Rejected
+#'
+#' An S7 class representing a tool call rejection response,
+#' inheriting from [StreamResponse].
+#'
+#' @param call The tool call, an [OpenAIResponseToolCall] object.
+#' @param content Content of the rejection.
+#'
+#' @name OpenAIResponseToolRejected
+#'
+#' @export
+OpenAIResponseToolRejected <- S7::new_class(
+  "OpenAIResponseToolRejected",
+  parent = StreamResponse,
+  package = "bond",
+  properties = list(
+    call = OpenAIResponseToolCall,
+    content = S7::class_character
+  ),
+  constructor = function(call, content = "User rejected the tool call") {
+    S7::new_object(
+      StreamResponse,
+      call = call,
+      content = content
+    )
+  }
+)
 OpenAIResponseTextChunk <- S7::new_class(
   "OpenAIResponseTextChunk",
   parent = StreamResponse,
@@ -103,28 +130,4 @@ is_openai_response_tool_call <- function(x) {
 #' @export
 is_openai_response_done <- function(x) {
   S7::S7_inherits(x, OpenAIResponseDone)
-}
-S7::method(tool_call, list(OpenAI, OpenAIResponseToolCall)) <- function(
-  x,
-  tool
-) {
-  t <- tool_get(x, tool)
-  called <- .tool_call(t@handler, tool@arguments)
-  res <- OpenAIResponseToolCalled(tool, called)
-  add(x, res)
-  return(res)
-}
-S7::method(tool_call, list(OpenAI, OpenAIResponseToolCalls)) <- function(
-  x,
-  tool
-) {
-  lapply(tool@calls, \(t) {
-    tool_call(x, t)
-  })
-}
-S7::method(tool_get, list(OpenAI, OpenAIResponseToolCall)) <- function(
-  x,
-  tool
-) {
-  tool_get(x, tool@name)
 }

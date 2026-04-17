@@ -48,6 +48,7 @@ Collate:
   'openai-client.R'
   'openai-stream.R'
   'openai-response.R'
+  'openai-tools.R'
   'openai-add.R'
   'openai-run.R'
   'openai-send.R'

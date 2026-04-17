@@ -42,6 +42,8 @@ Below is an example that adds one or ten to a number depending on the difference
 target of 100.
 
 ```r
+library(bond)
+
 o <- Orchestrator()
 
 add_one <- function(msgs) {

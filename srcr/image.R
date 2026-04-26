@@ -10,12 +10,43 @@ ensure_installed <- function(pkg) {
   stop(paste0(pkg, " is not installed"), call. = FALSE)
 }
 
+#' Get mime type
+#'
+#' @param x The file path or the file extension.
+#'
+#' @return The mime type of the file.
+#'
+#' @export
+get_mime_type <- function(x) {
+  if (missing(x)) {
+    stop("x is missing")
+  }
+
+  extensions <- tolower(tools::file_ext(x))
+  if (extensions == "") {
+    extensions <- x
+  }
+
+  mime <- c(
+    "png" = "image/png",
+    "jpg" = "image/jpeg",
+    "jpeg" = "image/jpeg",
+    "gif" = "image/gif",
+    "bmp" = "image/bmp",
+    "webp" = "image/webp",
+    "svg" = "image/svg+xml"
+  )
+
+  mime[tolower(extensions)]
+}
+
 #' Image
 #'
 #' @description
 #' An image.
 #'
 #' @param data The base64 encoded image data, see [as_base64()].
+#' @param type The mime type of the image, see [get_mime_type()].
 #'
 #' @return An object of class [Image].
 #'
@@ -24,6 +55,7 @@ Image <- S7::new_class(
   "Image",
   package = "bond",
   properties = list(
+    type = S7::class_character,
     data = S7::class_character
   )
 )
@@ -41,5 +73,5 @@ as_base64 <- S7::new_generic("as_base64", "x")
 S7::method(as_base64, S7::class_character) <- function(x) {
   ensure_installed("base64enc")
   data <- base64enc::base64encode(x)
-  Image(data = data)
+  Image(data = data, type = get_mime_type(x))
 }

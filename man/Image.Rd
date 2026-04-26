@@ -4,9 +4,11 @@
 \alias{Image}
 \title{Image}
 \usage{
-Image(data = character(0))
+Image(type = character(0), data = character(0))
 }
 \arguments{
+\item{type}{The mime type of the image, see \code{\link[=get_mime_type]{get_mime_type()}}.}
+
 \item{data}{The base64 encoded image data, see \code{\link[=as_base64]{as_base64()}}.}
 }
 \value{

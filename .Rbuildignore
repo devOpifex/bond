@@ -5,3 +5,5 @@
 ^builder\.ini$
 ^srcr$
 ^Makefile$
+^\.rignore$
+^\.ignore$

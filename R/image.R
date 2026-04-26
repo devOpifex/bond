@@ -31,7 +31,7 @@ get_mime_type <- function(x) {
     "webp" = "image/webp",
     "svg" = "image/svg+xml"
   )
-  mime[tolower(extensions)]
+  mime[tolower(extensions)] |> unname()
 }
 #' Image
 #'

@@ -1,14 +1,14 @@
-S7::method(serialise, OpenAI) <- function(x, ...) {
+S7::method(serialise, list(OpenAI, OpenAI)) <- function(client, x, ...) {
   obj <- list(
     model = x@model,
-    messages = serialise(x@.env$messages),
+    messages = serialise(client, x@.env$messages),
     max_completion_tokens = x@max_tokens
   )
 
   # this is fucking annoying but I'm not sure how else to do without
   # having to rewrite `serialise` to also accept Client #pain
   if (length(x@tools)) {
-    obj$tools <- serialise(x@tools) |>
+    obj$tools <- serialise(client, x@tools) |>
       lapply(\(tool) {
         tool$parameters <- tool$input_schema
         tool$input_schema <- NULL

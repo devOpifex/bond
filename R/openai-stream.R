@@ -1,5 +1,5 @@
 S7::method(stream, OpenAI) <- function(x) {
-  payload <- serialise(x)
+  payload <- serialise(x, x)
   payload$stream <- TRUE
   async_req <- coro::async_generator(\(req) {
     con <- httr2::req_perform_connection(req)

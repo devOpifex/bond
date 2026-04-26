@@ -1,20 +1,20 @@
-S7::method(serialise, Anthropic) <- function(x, ...) {
+S7::method(serialise, list(Anthropic, Anthropic)) <- function(client, x, ...) {
   obj <- list(
     model = x@model,
-    messages = serialise(x@.env$messages),
+    messages = serialise(client, x@.env$messages),
     max_tokens = x@max_tokens
   )
 
   if (length(x@thinking)) {
-    obj$thinking <- serialise(x@thinking)
+    obj$thinking <- serialise(client, x@thinking)
   }
 
   if (length(x@output_config)) {
-    obj$output_config <- serialise(x@output_config)
+    obj$output_config <- serialise(client, x@output_config)
   }
 
   if (length(x@tools)) {
-    obj$tools <- serialise(x@tools)
+    obj$tools <- serialise(client, x@tools)
   }
 
   if (length(x@system)) {

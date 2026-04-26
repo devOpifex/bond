@@ -50,8 +50,7 @@ S7::method(add, list(Client, Client)) <- function(x, object, ...) {
         return(ResponseItemText(resp$message))
       }
 
-      resp@content |>
-        serialise() |>
+      serialise(x, resp@content) |>
         yyjsonr::write_json_str() |>
         ResponseItemText()
     }

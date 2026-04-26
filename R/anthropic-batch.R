@@ -94,7 +94,7 @@ S7::method(batch_send, Anthropic) <- function(x, ...) {
   requests <- lapply(list(x, ...), \(client) {
     list(
       custom_id = client@custom_id,
-      params = serialise(client)
+      params = serialise(client, client)
     )
   })
   payload <- list(requests = requests)

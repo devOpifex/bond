@@ -4,9 +4,11 @@
 \alias{serialise}
 \title{Serialise}
 \usage{
-serialise(x, ...)
+serialise(client, x, ...)
 }
 \arguments{
+\item{client}{A \link{Client} object.}
+
 \item{x}{An object.}
 
 \item{...}{Passed to methods.}

@@ -91,16 +91,16 @@ S7::method(response_force, S7::new_S3_class("error")) <- function(x) {
   ToolResponse(list(ResponseItemText(x$message)), is_error = TRUE)
 }
 
-S7::method(serialise, ResponseItemText) <- function(x) {
+S7::method(serialise, list(Client, ResponseItemText)) <- function(client, x) {
   list(
     type = x@type,
     text = x@text
   )
 }
 
-S7::method(serialise, ToolResponse) <- function(x) {
+S7::method(serialise, list(Client, ToolResponse)) <- function(client, x) {
   list(
-    content = serialise(x@content),
+    content = serialise(client, x@content),
     is_error = x@is_error
   )
 }

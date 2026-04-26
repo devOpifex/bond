@@ -74,7 +74,7 @@ Tool <- S7::new_class(
 #'
 #' @export
 tool_choice <- S7::new_generic("tool_choice", "x")
-S7::method(serialise, Tool) <- function(x) {
+S7::method(serialise, list(Client, Tool)) <- function(client, x) {
   properties <- x@schema@properties |>
     lapply(\(p) {
       list(

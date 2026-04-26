@@ -43,8 +43,7 @@ S7::method(add, list(Client, Client)) <- function(x, object, ...) {
       if (inherits(resp, "error")) {
         return(ResponseItemText(resp$message))
       }
-      resp@content |>
-        serialise() |>
+      serialise(x, resp@content) |>
         yyjsonr::write_json_str() |>
         ResponseItemText()
     }

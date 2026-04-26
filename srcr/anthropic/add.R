@@ -130,7 +130,7 @@ S7::method(add, list(Anthropic, AnthropicResponseToolCalled)) <- function(
       list(
         type = "tool_result",
         tool_use_id = object@call@id,
-        content = serialise(resp@content),
+        content = serialise(x, resp@content),
         is_error = resp@is_error
       )
     )
@@ -151,7 +151,7 @@ S7::method(add, list(Anthropic, AnthropicResponseToolRejected)) <- function(
       list(
         type = "tool_result",
         tool_use_id = object@call@id,
-        content = serialise(object@content),
+        content = serialise(x, object@content),
         is_error = TRUE
       )
     )
@@ -197,8 +197,7 @@ S7::method(add, list(Anthropic, Anthropic)) <- function(x, object, ...) {
         return(ResponseItemText(resp$message))
       }
 
-      resp@content |>
-        serialise() |>
+      serialise(x, resp@content) |>
         yyjsonr::write_json_str() |>
         ResponseItemText()
     }

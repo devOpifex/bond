@@ -69,11 +69,11 @@ Client <- S7::new_class(
     )
   }
 )
-S7::method(serialise, Client) <- function(x, ...) {
+S7::method(serialise, list(Client, Client)) <- function(client, x, ...) {
   obj <- list(
     model = x@model,
-    tools = serialise(x@tools),
-    messages = serialise(x@.env$messages),
+    tools = serialise(client, x@tools),
+    messages = serialise(client, x@.env$messages),
     max_tokens = x@max_tokens
   )
   if (length(x@options)) {

@@ -262,23 +262,35 @@ S7::method(add_thinking, AnthropicResponseThinking) <- function(x, thinking) {
   invisible(x)
 }
 
-S7::method(serialise, AnthropicResponseText) <- function(x) {
+S7::method(serialise, list(Anthropic, AnthropicResponseText)) <- function(
+  client,
+  x
+) {
   list(type = "text", text = x@text)
 }
 
-S7::method(serialise, AnthropicResponseToolCall) <- function(x) {
+S7::method(serialise, list(Anthropic, AnthropicResponseToolCall)) <- function(
+  client,
+  x
+) {
   list(type = "tool_use", id = x@id, name = x@name, input = x@input)
 }
 
-S7::method(serialise, AnthropicResponseToolCalled) <- function(x) {
+S7::method(serialise, list(Anthropic, AnthropicResponseToolCalled)) <- function(
+  client,
+  x
+) {
   list(
     type = "tool_used",
     id = x@call@id,
-    call = serialise(x@call),
-    input = serialise(x@result)
+    call = serialise(client, x@call),
+    input = serialise(client, x@result)
   )
 }
 
-S7::method(serialise, AnthropicResponseThinking) <- function(x) {
+S7::method(serialise, list(Anthropic, AnthropicResponseThinking)) <- function(
+  client,
+  x
+) {
   list(type = "thinking", thinking = x@thinking, signature = x@signature)
 }

@@ -7,7 +7,7 @@ S7::method(add, list(OpenAI, OpenAIResponseToolCalled)) <- function(
 
   m <- MessageTool(
     tool_call_id = object@call@id,
-    content = serialise(resp@content)
+    content = serialise(x, resp@content)
   )
 
   x <- add(x, m)
@@ -22,7 +22,7 @@ S7::method(add, list(OpenAI, OpenAIResponseToolRejected)) <- function(
 ) {
   m <- MessageTool(
     tool_call_id = object@call@id,
-    content = serialise(object@content)
+    content = serialise(x, object@content)
   )
 
   x <- add(x, m)

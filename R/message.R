@@ -74,16 +74,16 @@ MessageDeveloper <- S7::new_class(
     )
   }
 )
-S7::method(serialise, Message) <- function(x) {
+S7::method(serialise, list(Client, Message)) <- function(client, x) {
   list(
     role = x@role,
-    content = serialise(x@content)
+    content = serialise(client, x@content)
   )
 }
-S7::method(serialise, MessageTool) <- function(x) {
+S7::method(serialise, list(Client, MessageTool)) <- function(client, x) {
   list(
     role = x@role,
-    content = serialise(x@content),
+    content = serialise(client, x@content),
     tool_call_id = x@tool_call_id
   )
 }

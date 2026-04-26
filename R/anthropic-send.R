@@ -1,5 +1,5 @@
 S7::method(send, Anthropic) <- function(x, message, ...) {
-  payload <- serialise(x)
+  payload <- serialise(x, x)
   req <- httr2::request(
     file.path(
       x@base_url,

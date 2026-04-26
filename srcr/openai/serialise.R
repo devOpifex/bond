@@ -37,3 +37,10 @@ S7::method(serialise, list(OpenAI, OpenAI)) <- function(client, x, ...) {
 
   obj
 }
+
+S7::method(serialise, list(OpenAI, Image)) <- function(client, x) {
+  list(
+    type = "input_image",
+    image_url = sprintf("data:%s;base64,%s", x@mime, x@data)
+  )
+}

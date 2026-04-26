@@ -35,3 +35,14 @@ S7::method(serialise, list(Anthropic, Anthropic)) <- function(client, x, ...) {
 
   obj
 }
+
+S7::method(serialise, list(Anthropic, Image)) <- function(client, x) {
+  list(
+    type = "image",
+    `source` = list(
+      type = "base64",
+      media_type = x@mime,
+      data = x@data
+    )
+  )
+}

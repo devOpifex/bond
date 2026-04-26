@@ -4,3 +4,4 @@
 ^docs$
 ^builder\.ini$
 ^srcr$
+^Makefile$

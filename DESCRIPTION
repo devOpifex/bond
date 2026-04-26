@@ -16,9 +16,10 @@ Depends: R (>= 4.1.0)
 Imports:
   S7
 Suggests:
-  httr2,
   coro,
-  yyjsonr
+  httr2,
+  yyjsonr,
+  base64enc
 License: file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -26,6 +27,7 @@ RoxygenNote: 7.3.3
 Collate: 
   'serialise.R'
   'client.R'
+  'image.R'
   'message.R'
   'stream.R'
   'tools.R'

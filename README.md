@@ -29,7 +29,7 @@ builder -profile prod
 - [x] Observability
 - [ ] MCP
 - [ ] RAG
-- [ ] Vision/Image input
+- [x] Vision/Image input
 - [ ] Rate limiting
 - [ ] Gemini provider
 - [ ] Parallel queries

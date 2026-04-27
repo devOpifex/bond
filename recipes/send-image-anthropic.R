@@ -4,7 +4,7 @@ a <- Anthropic() |>
   add(
     MessageUser(
       list(
-        as_base64(
+        read_image(
           system.file("rlogo.png", package = "bond")
         ),
         list(

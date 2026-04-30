@@ -4,12 +4,14 @@
 \alias{Image}
 \title{Image}
 \usage{
-Image(mime = character(0), data = character(0))
+Image(mime = character(0), data = character(0), path = character(0))
 }
 \arguments{
 \item{mime}{The mime type of the image, see \code{\link[=get_mime_type]{get_mime_type()}}.}
 
 \item{data}{The base64 encoded image data, see \code{\link[=as_base64]{as_base64()}}.}
+
+\item{path}{The path to the image file.}
 }
 \value{
 An object of class \link{Image}.

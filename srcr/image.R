@@ -47,6 +47,7 @@ get_mime_type <- function(x) {
 #'
 #' @param data The base64 encoded image data, see [as_base64()].
 #' @param mime The mime type of the image, see [get_mime_type()].
+#' @param path The path to the image file.
 #'
 #' @return An object of class [Image].
 #'

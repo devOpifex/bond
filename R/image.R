@@ -40,6 +40,7 @@ get_mime_type <- function(x) {
 #'
 #' @param data The base64 encoded image data, see [as_base64()].
 #' @param mime The mime type of the image, see [get_mime_type()].
+#' @param path The path to the image file.
 #'
 #' @return An object of class [Image].
 #'
@@ -49,9 +50,25 @@ Image <- S7::new_class(
   package = "bond",
   properties = list(
     mime = S7::class_character,
-    data = S7::class_character
+    data = S7::class_character,
+    path = S7::class_character
   )
 )
+#' Read Image
+#'
+#' A wrapper around [as_base64()] that reads the image from disk.
+#'
+#' @param img Image path.
+#'
+#' @return An object of class [Image].
+#'
+#' @export
+read_image <- function(img) {
+  if (missing(img)) {
+    stop("img is missing")
+  }
+  as_base64(img)
+}
 #' Convert to base64
 #'
 #' @param x object to convert
@@ -64,5 +81,5 @@ as_base64 <- S7::new_generic("as_base64", "x")
 S7::method(as_base64, S7::class_character) <- function(x) {
   ensure_installed("base64enc")
   data <- base64enc::base64encode(x)
-  Image(data = data, mime = get_mime_type(x))
+  Image(data = data, mime = get_mime_type(x), path = x)
 }

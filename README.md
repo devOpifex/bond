@@ -27,9 +27,9 @@ builder -profile prod
 - [x] Workflows & orchestration
 - [x] Streaming
 - [x] Observability
+- [x] Parallel queries
+- [x] Vision/Image input
 - [ ] MCP
 - [ ] RAG
-- [x] Vision/Image input
 - [ ] Rate limiting
 - [ ] Gemini provider
-- [ ] Parallel queries

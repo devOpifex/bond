@@ -9,13 +9,13 @@ Create (secret) agents.
 
 <details>
 <summary>Rationale</summary>
-I'm increasingly being asked to integrate LLMs into my work: applications, pipelines, etc.
-must now all feature some form of LLM interaction.
+<p>I'm increasingly being asked to integrate LLMs into my work: applications, pipelines, etc.
+must now all feature some form of LLM interaction.</p>
 
-I mainly created this package to further my understanding of LLMs and develop some improvements over {ellmer} (imo).
+<p>I mainly created this package to further my understanding of LLMs and develop some improvements over {ellmer} (imo).
 The code required to integrate {bond} into your own application is lengthier and more complex
 than the code required to integrate {ellmer} into your own application
-but it's a tool I understand better and allows more control over my interactions with LLMs.
+but it's a tool I understand better and allows more control over my interactions with LLMs.</p>
 </details>
 
 ## Installation

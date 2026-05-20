@@ -5,6 +5,8 @@
 
 Create (secret) agents.
 
+:warning: You're probably looking for [ellmer](https://github.com/tidyverse/ellmer).
+
 ## Installation
 
 ``` r

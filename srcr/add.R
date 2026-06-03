@@ -31,7 +31,12 @@ S7::method(add, list(Client, S7::class_list)) <- function(x, object, ...) {
   invisible(x)
 }
 
-S7::method(add, list(Client, Client)) <- function(x, object, ...) {
+S7::method(add, list(Client, Client)) <- function(
+  x,
+  object,
+  ...,
+  clear = TRUE
+) {
   t <- Tool(
     name = object@name,
     description = object@description,
@@ -50,6 +55,10 @@ S7::method(add, list(Client, Client)) <- function(x, object, ...) {
       add(object, MessageUser(message))
 
       resp <- tryCatch(send(object), error = \(e) e)
+
+      if (clear) {
+        clear_messages(object)
+      }
 
       if (inherits(resp, "error")) {
         return(ResponseItemText(resp$message))

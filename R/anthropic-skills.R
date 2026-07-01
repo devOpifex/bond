@@ -6,6 +6,20 @@ AnthropicSkillCreate <- S7::new_class(
     title = S7::class_character
   )
 )
+AnthropicSkill <- S7::new_class(
+  "AnthropicSkill",
+  parent = Skill,
+  package = "bond",
+  properties = list(
+    id = S7::class_character,
+    created_at = S7::class_character,
+    display_title = S7::class_character,
+    latest_version = S7::class_character,
+    source = S7::class_character,
+    type = S7::class_character,
+    updated_at = S7::class_character
+  )
+)
 S7::method(send, Anthropic) <- function(
   x,
   message,
@@ -42,5 +56,13 @@ S7::method(send, Anthropic) <- function(
   }
   parsed <- resp |>
     httr2::resp_body_json()
-  parsed
+  AnthropicSkill(
+    id = parsed$id,
+    created_at = parsed$created_at,
+    display_title = parsed$display_title,
+    latest_version = parsed$latest_version,
+    source = parsed$source,
+    type = parsed$type,
+    updated_at = parsed$updated_at
+  )
 }

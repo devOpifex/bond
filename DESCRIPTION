@@ -71,6 +71,7 @@ Collate:
   'anthropic-system.R'
   'anthropic-options.R'
   'anthropic-usage.R'
+  'anthropic-beta.R'
   'infix.R'
   'id.R'
   'zzz.R'

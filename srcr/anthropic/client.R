@@ -11,6 +11,7 @@
 #' @param thinking The thinking messages.
 #' @param system The system prompt.
 #' @param cache_control The cache control settings.
+#' @param beta The beta headers.
 #' @param ... Additional arguments.
 #'
 #' @name Anthropic
@@ -25,7 +26,8 @@ Anthropic <- S7::new_class(
     thinking = S7::class_list,
     output_config = S7::class_any,
     system = S7::class_character,
-    cache_control = S7::class_list
+    cache_control = S7::class_list,
+    beta = S7::class_character
   ),
   constructor = function(
     version = "2023-06-01",
@@ -37,6 +39,7 @@ Anthropic <- S7::new_class(
     thinking = list(),
     system = character(),
     cache_control = list(),
+    beta = character(),
     ...
   ) {
     S7::new_object(
@@ -50,6 +53,7 @@ Anthropic <- S7::new_class(
       thinking = thinking,
       system = system,
       cache_control = cache_control,
+      beta = beta,
       ...
     )
   }

@@ -14,6 +14,7 @@ Anthropic(
   thinking = list(),
   system = character(),
   cache_control = list(),
+  beta = character(),
   ...
 )
 }
@@ -35,6 +36,8 @@ Anthropic(
 \item{system}{The system prompt.}
 
 \item{cache_control}{The cache control settings.}
+
+\item{beta}{The beta headers.}
 
 \item{...}{Additional arguments.}
 }

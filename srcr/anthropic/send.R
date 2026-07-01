@@ -22,8 +22,9 @@ S7::method(send, Anthropic) <- function(x, message, ...) {
     ) |>
     httr2::req_body_json(payload)
 
-  if (length(x@beta)) {
-    req <- httr2::req_headers(req, `anthropic-beta` = get_beta(x))
+  beta <- get_beta(x)
+  if (length(beta)) {
+    req <- httr2::req_headers(req, "anthropic-beta" = beta)
   }
 
   resp <- httr2::req_perform(req)

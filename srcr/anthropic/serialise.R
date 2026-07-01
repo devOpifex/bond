@@ -46,3 +46,13 @@ S7::method(serialise, list(Anthropic, Image)) <- function(client, x) {
     )
   )
 }
+
+S7::method(serialise, list(Anthropic, AnthropicSkillCreate)) <- function(
+  client,
+  x
+) {
+  list(
+    display_title = x@title,
+    file = as.list(x@files)
+  )
+}

@@ -11,15 +11,23 @@ Skill <- S7::new_class(
   package = "bond"
 )
 
-#' Create
+#' Create Skill
 #'
-#' Create a new object.
+#' Create a new skill.
 #'
 #' @param x A [Client].
-#' @param object An object to create.
+#' @param object A `SkillCreate` object.
 #' @param ... Passed to methods.
 #'
 #' @export
-create_skill <- S7::new_generic("create_skill", c("x", "object"))
+skill_create <- S7::new_generic("create_skill", c("x", "object"))
 
-skills_list <- S7::new_generic("skills_list", "x")
+#' List Skills
+#'
+#' List skills.
+#'
+#' @param x A [Client].
+#' @param ... Passed to methods.
+#'
+#' @export
+skill_list <- S7::new_generic("skills_list", "x")

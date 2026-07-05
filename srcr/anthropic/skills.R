@@ -22,7 +22,7 @@ AnthropicSkill <- S7::new_class(
   )
 )
 
-S7::method(create_skill, list(Anthropic, AnthropicSkill)) <- function(
+S7::method(skill_create, list(Anthropic, AnthropicSkillCreate)) <- function(
   x,
   object,
   ...
@@ -75,7 +75,7 @@ S7::method(create_skill, list(Anthropic, AnthropicSkill)) <- function(
   )
 }
 
-S7::method(skills_list, list(Anthropic)) <- function(x, ...) {
+S7::method(skill_list, Anthropic) <- function(x, ...) {
   req <- httr2::request(
     file.path(
       x@base_url,

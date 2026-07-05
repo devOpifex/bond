@@ -20,12 +20,12 @@ AnthropicSkill <- S7::new_class(
     updated_at = S7::class_character
   )
 )
-S7::method(send, Anthropic) <- function(
+S7::method(skill_create, list(Anthropic, AnthropicSkillCreate)) <- function(
   x,
-  message,
+  object,
   ...
 ) {
-  payload <- serialise(x, message)
+  payload <- serialise(x, object)
   req <- httr2::request(
     file.path(
       x@base_url,
@@ -65,4 +65,25 @@ S7::method(send, Anthropic) <- function(
     type = parsed$type,
     updated_at = parsed$updated_at
   )
+}
+S7::method(skill_list, Anthropic) <- function(x, ...) {
+  req <- httr2::request(
+    file.path(
+      x@base_url,
+      "v1",
+      "skills"
+    )
+  ) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "X-api-key" = x@api_key
+    ) |>
+    httr2::req_method("GET") |>
+    httr2::req_retry(
+      max_tries = x@retry_max,
+      backoff = \(resp) {
+        x@retry_backoff
+      }
+    )
 }

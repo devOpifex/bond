@@ -57,13 +57,13 @@ S7::method(skill_create, list(Anthropic, AnthropicSkillCreate)) <- function(
   parsed <- resp |>
     httr2::resp_body_json()
   AnthropicSkill(
-    id = parsed$id,
-    created_at = parsed$created_at,
-    display_title = parsed$display_title,
-    latest_version = parsed$latest_version,
-    source = parsed$source,
-    type = parsed$type,
-    updated_at = parsed$updated_at
+    id = parsed$id %||% NA_character_,
+    created_at = parsed$created_at %||% NA_character_,
+    display_title = parsed$display_title %||% NA_character_,
+    latest_version = parsed$latest_version %||% NA_character_,
+    source = parsed$source %||% NA_character_,
+    type = parsed$type %||% NA_character_,
+    updated_at = parsed$updated_at %||% NA_character_
   )
 }
 S7::method(skill_list, Anthropic) <- function(x, ...) {

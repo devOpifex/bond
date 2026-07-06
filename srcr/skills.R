@@ -20,7 +20,7 @@ Skill <- S7::new_class(
 #' @param ... Passed to methods.
 #'
 #' @export
-skill_create <- S7::new_generic("create_skill", c("x", "object"))
+skill_create <- S7::new_generic("skill_create", c("x", "object"))
 
 #' List Skills
 #'
@@ -30,4 +30,4 @@ skill_create <- S7::new_generic("create_skill", c("x", "object"))
 #' @param ... Passed to methods.
 #'
 #' @export
-skill_list <- S7::new_generic("skills_list", "x")
+skill_list <- S7::new_generic("skill_list", "x")

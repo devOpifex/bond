@@ -141,3 +141,31 @@ S7::method(skill_get, Anthropic) <- function(x, id, ...) {
     updated_at = parsed$updated_at %||% NA_character_
   )
 }
+S7::method(skill_delete, Anthropic) <- function(x, id, ...) {
+  req <- httr2::request(
+    file.path(
+      x@base_url,
+      "v1",
+      "skills",
+      id
+    )
+  ) |>
+    httr2::req_headers(
+      "anthropic-version" = x@version,
+      "content-type" = "application/json",
+      "X-api-key" = x@api_key
+    ) |>
+    httr2::req_method("DELETE") |>
+    httr2::req_retry(
+      max_tries = x@retry_max,
+      backoff = \(resp) {
+        x@retry_backoff
+      }
+    )
+  resp <- httr2::req_perform(req)
+  if (httr2::resp_is_error(resp)) {
+    stop(httr2::resp_status(resp))
+  }
+  resp |>
+    httr2::resp_body_json()
+}

@@ -37,3 +37,12 @@ skill_list <- S7::new_generic("skill_list", "x")
 #'
 #' @export
 skill_get <- S7::new_generic("skill_get", "x")
+#' Delete a Skill
+#'
+#' Delete a skill.
+#'
+#' @param x A [Client].
+#' @param ... Passed to methods.
+#'
+#' @export
+skill_delete <- S7::new_generic("skill_delete", "x")

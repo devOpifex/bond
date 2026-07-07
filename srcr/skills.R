@@ -31,3 +31,13 @@ skill_create <- S7::new_generic("skill_create", c("x", "object"))
 #'
 #' @export
 skill_list <- S7::new_generic("skill_list", "x")
+
+#' Get a Skill
+#'
+#' Get a skill.
+#'
+#' @param x A [Client].
+#' @param ... Passed to methods.
+#'
+#' @export
+skill_get <- S7::new_generic("skill_get", "x")

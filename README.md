@@ -42,7 +42,7 @@ builder -profile prod
 - [x] Observability
 - [x] Parallel queries
 - [x] Vision/Image input
-- [ ] Betas (skills, etc.)
+- [x] Skills
 - [ ] MCP
 - [ ] RAG
 - [ ] Rate limiting

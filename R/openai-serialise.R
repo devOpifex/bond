@@ -17,6 +17,9 @@ S7::method(serialise, list(OpenAI, OpenAI)) <- function(client, x, ...) {
         )
       })
   }
+  if (length(x@tool_choice)) {
+    obj$tool_choice <- x@tool_choice
+  }
   if (length(x@output_config)) {
     obj$response_format <- x@output_config
   }

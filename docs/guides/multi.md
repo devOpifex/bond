@@ -93,11 +93,12 @@ bin <- r@content |>
 After each routed call, sending again on the orchestrator returns its final
 synthesised answer using the sub-agent's response as context.
 
-?> The original version of this example also called
-`tool_choice(orchestrator, "auto")`. Bond passes that value through as a bare
-string, and the Anthropic API expects an object, so the call may be rejected.
-`auto` is the default, so leaving it out changes nothing. See
-[Tools](/guides/tools.md).
+?> The [recipe](/recipes/multi-agents.md) also calls
+`tool_choice(orchestrator, "auto")`. That is the default, so it changes nothing
+here - but forcing a tool instead (`"any"`, or `"tool"` with a name) is a
+reasonable way to stop an orchestrator answering questions itself rather than
+dispatching them. Do not combine a forced choice with `run()`: it never
+terminates, and bond errors rather than let it. See [Tools](/guides/tools.md).
 
 ## OpenAI
 

@@ -1,4 +1,8 @@
 S7::method(run, OpenAI) <- function(x) {
+  if (.tool_choice_forced(x)) {
+    .abort_forced_tool_choice()
+  }
+
   r <- send(x)
 
   if (!S7::S7_inherits(r, OpenAIResponseToolCalls)) {

@@ -70,13 +70,45 @@ Tool <- S7::new_class(
 
 #' Tool Choice
 #'
-#' A S7 generic for setting the tool choice.
+#' Control whether, and which, tools the model may call. The accepted values of
+#' `method` follow each provider's own API.
 #'
 #' @param x A [Client] object or an object that inherits from [Client].
-#' @param ... Additional arguments.
+#' @param ... Passed to methods. All methods take `method`, the way the model
+#'   should choose a tool: on [Anthropic] one of `"auto"` (the default),
+#'   `"any"`, `"tool"` or `"none"`; on [OpenAI] one of `"auto"` (the default),
+#'   `"none"`, `"required"` or `"function"`. Both take `name`, the tool to
+#'   force, required when `method` is `"tool"` ([Anthropic]) or `"function"`
+#'   ([OpenAI]) and an error otherwise. [Anthropic] also takes
+#'   `disable_parallel_tool_use`, which caps the model at one tool call per
+#'   turn and is not valid when `method` is `"none"`.
+#'
+#' @details
+#' Forcing a tool - `"any"` or `"tool"` on Anthropic, `"required"` or
+#' `"function"` on OpenAI - makes the model call a tool on every turn. [run()]
+#' would therefore never terminate, and errors if a forced choice is set. Drive
+#' the loop yourself with [send()] and [tool_call()] instead.
+#'
+#' @return The client, invisibly.
 #'
 #' @export
 tool_choice <- S7::new_generic("tool_choice", "x")
+
+# Is a forced tool choice set? Consulted by run(), which cannot terminate under
+# one. Provider methods live beside their tool_choice() method.
+.tool_choice_forced <- S7::new_generic(".tool_choice_forced", "x")
+
+S7::method(.tool_choice_forced, Client) <- function(x) FALSE
+
+.abort_forced_tool_choice <- function() {
+  stop(
+    "`run()` cannot be used with a forced `tool_choice`: the model calls a ",
+    "tool on every turn, so `run()` never terminates.\n",
+    "Set `tool_choice(x, \"auto\")`, or drive the loop yourself with `send()` ",
+    "and `tool_call()`.",
+    call. = FALSE
+  )
+}
 
 S7::method(serialise, list(Client, Tool)) <- function(client, x) {
   properties <- x@schema@properties |>

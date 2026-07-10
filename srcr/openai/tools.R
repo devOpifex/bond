@@ -1,3 +1,33 @@
+S7::method(tool_choice, OpenAI) <- function(
+  x,
+  method = c("auto", "none", "required", "function"),
+  name = NULL,
+  ...
+) {
+  method <- match.arg(method)
+
+  if (identical(method, "function") && !length(name)) {
+    stop("`name` is required when `method` is \"function\"", call. = FALSE)
+  }
+
+  if (!identical(method, "function") && length(name)) {
+    stop("`name` is only valid when `method` is \"function\"", call. = FALSE)
+  }
+
+  if (identical(method, "function")) {
+    x@tool_choice <- list(type = "function", "function" = list(name = name))
+    return(invisible(x))
+  }
+
+  x@tool_choice <- method
+  invisible(x)
+}
+
+S7::method(.tool_choice_forced, OpenAI) <- function(x) {
+  identical(x@tool_choice, "required") ||
+    (is.list(x@tool_choice) && identical(x@tool_choice$type, "function"))
+}
+
 S7::method(tool_call, list(OpenAI, OpenAIResponseToolCall)) <- function(
   x,
   tool

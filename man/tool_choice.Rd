@@ -9,8 +9,25 @@ tool_choice(x, ...)
 \arguments{
 \item{x}{A \link{Client} object or an object that inherits from \link{Client}.}
 
-\item{...}{Additional arguments.}
+\item{...}{Passed to methods. All methods take \code{method}, the way the model
+should choose a tool: on \link{Anthropic} one of \code{"auto"} (the default),
+\code{"any"}, \code{"tool"} or \code{"none"}; on \link{OpenAI} one of \code{"auto"} (the default),
+\code{"none"}, \code{"required"} or \code{"function"}. Both take \code{name}, the tool to
+force, required when \code{method} is \code{"tool"} (\link{Anthropic}) or \code{"function"}
+(\link{OpenAI}) and an error otherwise. \link{Anthropic} also takes
+\code{disable_parallel_tool_use}, which caps the model at one tool call per
+turn and is not valid when \code{method} is \code{"none"}.}
+}
+\value{
+The client, invisibly.
 }
 \description{
-A S7 generic for setting the tool choice.
+Control whether, and which, tools the model may call. The accepted values of
+\code{method} follow each provider's own API.
+}
+\details{
+Forcing a tool - \code{"any"} or \code{"tool"} on Anthropic, \code{"required"} or
+\code{"function"} on OpenAI - makes the model call a tool on every turn. \code{\link[=run]{run()}}
+would therefore never terminate, and errors if a forced choice is set. Drive
+the loop yourself with \code{\link[=send]{send()}} and \code{\link[=tool_call]{tool_call()}} instead.
 }

@@ -155,16 +155,48 @@ The second argument to `tool_call_reject()` defaults to
 
 ## Forcing or forbidding tool use
 
-`tool_choice()` tells the provider how eager to be.
+`tool_choice()` tells the provider how eager to be. The accepted values follow
+each provider's own API, so they differ between the two.
+
+On `Anthropic()`:
+
+| Call | Meaning |
+| --- | --- |
+| `tool_choice(chat, "auto")` | the model decides (the default) |
+| `tool_choice(chat, "any")` | the model must call some tool |
+| `tool_choice(chat, "tool", name = "get_temperature")` | the model must call that tool |
+| `tool_choice(chat, "none")` | the model may not call tools |
+
+On `OpenAI()`:
+
+| Call | Meaning |
+| --- | --- |
+| `tool_choice(chat, "auto")` | the model decides (the default) |
+| `tool_choice(chat, "required")` | the model must call some tool |
+| `tool_choice(chat, "function", name = "get_temperature")` | the model must call that tool |
+| `tool_choice(chat, "none")` | the model may not call tools |
+
+`name` is required when forcing a specific tool, and an error otherwise. Passing
+one provider's vocabulary to the other is an error rather than a silent
+misconfiguration, so `tool_choice(OpenAI(), "any")` stops rather than reaching
+the API.
+
+Anthropic also accepts `disable_parallel_tool_use`, which caps the model at one
+tool call per turn:
 
 ```r
-chat <- tool_choice(chat, "auto")
+chat <- tool_choice(chat, "any", disable_parallel_tool_use = TRUE)
 ```
 
-?> Bond passes this value through unchanged. The Anthropic API expects an
-object here rather than a bare string, so `tool_choice(chat, "auto")` may be
-rejected by that provider. If you hit an error mentioning `tool_choice`, drop
-the call: `auto` is the default behaviour anyway.
+Like every `set_*()`, `tool_choice()` is copy-on-modify: reassign, or the choice
+is lost.
+
+!> A forced choice - `"any"` or `"tool"` on Anthropic, `"required"` or
+`"function"` on OpenAI - makes the model call a tool on **every** turn.
+[`run()`](/guides/send.md) loops until the model stops calling tools, so it
+would never terminate. It errors instead. Drive the loop yourself with `send()`
+and `tool_call()`, or force the tool for one turn and then set `"auto"` before
+handing over to `run()`.
 
 ## Looking a tool up
 

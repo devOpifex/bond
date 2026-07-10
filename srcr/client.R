@@ -9,7 +9,8 @@
 #' @param api_key The API key for the API.
 #' @param model The model to use for the API.
 #' @param tools A list of [Tool] to use for the API.
-#' @param tool_choice The tool to use for the API.
+#' @param tool_choice How the model should choose a tool, as the provider
+#'   expects it on the wire. Set it with [tool_choice()] rather than by hand.
 #' @param max_tokens The maximum number of tokens to use for the API.
 #' @param retry_backoff The number of seconds to wait before retrying the API.
 #' @param retry_max The maximum number of times to retry the API.
@@ -28,7 +29,7 @@ Client <- S7::new_class(
     model = S7::class_character,
     tools = S7::class_list,
     max_tokens = S7::class_integer,
-    tool_choice = S7::class_character,
+    tool_choice = S7::class_any,
     .env = S7::class_environment,
     options = S7::class_list,
     retry_backoff = S7::class_integer,
@@ -42,7 +43,7 @@ Client <- S7::new_class(
     api_key = character(),
     model = character(),
     tools = list(),
-    tool_choice = character(),
+    tool_choice = list(),
     max_tokens = 2048L,
     retry_backoff = 25L,
     retry_max = 10L,

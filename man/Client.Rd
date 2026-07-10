@@ -12,7 +12,7 @@ Client(
   api_key = character(),
   model = character(),
   tools = list(),
-  tool_choice = character(),
+  tool_choice = list(),
   max_tokens = 2048L,
   retry_backoff = 25L,
   retry_max = 10L,
@@ -34,7 +34,8 @@ Client(
 
 \item{tools}{A list of \link{Tool} to use for the API.}
 
-\item{tool_choice}{The tool to use for the API.}
+\item{tool_choice}{How the model should choose a tool, as the provider
+expects it on the wire. Set it with \code{\link[=tool_choice]{tool_choice()}} rather than by hand.}
 
 \item{max_tokens}{The maximum number of tokens to use for the API.}
 

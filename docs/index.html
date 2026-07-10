@@ -7,9 +7,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
   <style>
-    :root { --theme-color: #2c3e50; }
+    :root {
+      --accent: #00b7ff;
+      --accent-hover: #87ceeb;
+      --bg: #121212;
+      --bg-sidebar: #0d0d0d;
+      --bg-code: #1e1e1e;
+      --text: #b9ccd6;
+      --text-dim: #7f939e;
+      --border: rgba(0, 183, 255, 0.25);
+      --theme-color: var(--accent);
+    }
+
+    html { background-color: #000; }
+    body { background-color: var(--bg); color: var(--text); }
+
     .markdown-section table { display: table; width: 100%; }
     .markdown-section code { white-space: pre-wrap; }
+
+    /* Sidebar */
+    .sidebar { background-color: var(--bg-sidebar); border-right: 1px solid var(--border); }
+    .sidebar ul li a { color: var(--text-dim); }
+    .sidebar ul li a:hover { color: var(--accent-hover); }
+    .sidebar ul li.active > a,
+    .sidebar ul li a.active { color: var(--accent); border-right: 2px solid var(--accent); }
+    .app-name-link { color: var(--accent) !important; }
+    .sidebar-toggle { background-color: transparent; }
+    .sidebar-toggle .sidebar-toggle-button span { background-color: var(--accent); }
+
+    /* Prose */
+    .markdown-section h1,
+    .markdown-section h2,
+    .markdown-section h3,
+    .markdown-section h4,
+    .markdown-section h5,
+    .markdown-section h6 { color: var(--accent); }
+    .markdown-section h2 { border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+    .markdown-section p,
+    .markdown-section li,
+    .markdown-section strong { color: var(--text); }
+    .markdown-section a { color: var(--accent); }
+    .markdown-section a:hover { color: var(--accent-hover); }
+    .markdown-section hr { border-bottom: 1px solid var(--border); }
+
+    /* Code */
+    .markdown-section code,
+    .markdown-section pre,
+    .markdown-section pre > code,
+    .markdown-section output {
+      background-color: var(--bg-code);
+      color: var(--text);
+    }
+    .markdown-section pre { border: 1px solid var(--border); }
+    .markdown-section p > code,
+    .markdown-section li > code { color: var(--accent-hover); }
+
+    /* Prism tokens on dark */
+    .token.comment, .token.prolog, .token.doctype, .token.cdata { color: #5f7480; }
+    .token.punctuation { color: var(--text-dim); }
+    .token.boolean, .token.number { color: #d19a66; }
+    .token.string, .token.char, .token.attr-value { color: #7fd6a0; }
+    .token.keyword, .token.control, .token.directive, .token.unit { color: #00b7ff; }
+    .token.function { color: #87ceeb; }
+    .token.operator, .token.entity, .token.url { color: var(--text-dim); }
+    .token.property, .token.tag, .token.attr-name, .token.symbol { color: #c792ea; }
+
+    /* Tables, quotes, callouts */
+    .markdown-section tr { border-top: 1px solid var(--border); background-color: transparent; }
+    .markdown-section tr:nth-child(2n) { background-color: rgba(0, 183, 255, 0.04); }
+    .markdown-section th,
+    .markdown-section td { border: 1px solid var(--border); }
+    .markdown-section blockquote { border-left: 4px solid var(--accent); color: var(--text-dim); }
+    .markdown-section .tip { background-color: var(--bg-code); border-color: var(--accent); }
+    .markdown-section .tip::before { background-color: var(--accent); }
+    .markdown-section .warn { background-color: var(--bg-code); border-color: var(--accent); }
+
+    /* Search plugin */
+    .sidebar .search { border-bottom: 1px solid var(--border); }
+    .sidebar .search input { background-color: var(--bg-code); color: var(--text); }
+    .sidebar .search .results-panel { color: var(--text); }
+    .sidebar .search p { color: var(--text-dim); }
+    .sidebar .search h2,
+    .sidebar .search .matching-post a { color: var(--accent); }
+    .sidebar .search .matching-post { border-bottom: 1px solid var(--border); }
+    .sidebar .search .clear-button { cursor: pointer; }
+
+    /* Copy-code plugin */
+    .docsify-copy-code-button {
+      background: var(--accent) !important;
+      color: #000 !important;
+    }
+    .docsify-copy-code-button span { background: var(--accent) !important; }
   </style>
 </head>
 <body>

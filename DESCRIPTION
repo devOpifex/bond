@@ -70,7 +70,6 @@ Collate:
   'anthropic-batch.R'
   'anthropic-send.R'
   'anthropic-cache.R'
-  'anthropic-system.R'
   'anthropic-options.R'
   'anthropic-usage.R'
   'anthropic-beta.R'

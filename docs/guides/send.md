@@ -1,7 +1,7 @@
 # Send
 
 `send()` is the synchronous request to a provider. The simplest case is a plain
-text exchange — build a client, add a `MessageUser`, and `send()`. This guide
+text exchange - build a client, add a `MessageUser`, and `send()`. This guide
 focuses on the more interesting case: tool use, where the model can ask you to
 run a function and feed the result back into the conversation.
 
@@ -72,7 +72,7 @@ client.
 ## Anthropic
 
 The Anthropic API uses `MessageUser` rather than `MessageDeveloper`, and its
-responses interleave content types — text, thinking, and tool calls all live
+responses interleave content types - text, thinking, and tool calls all live
 on `r@content`. Filter for tool calls with `is_anthropic_response_tool_call()`.
 
 ```r

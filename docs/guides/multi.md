@@ -13,7 +13,7 @@ the chosen sub-agent, calls `send()` on it, and serialises the response back
 as a tool result the orchestrator can read on its next turn.
 
 This works on both providers; the only difference is how you walk the
-response — `r@content` on Anthropic, `r@calls` on OpenAI.
+response - `r@content` on Anthropic, `r@calls` on OpenAI.
 
 ## Anthropic
 
@@ -77,7 +77,7 @@ synthesised answer using the sub-agent's response as context.
 ## OpenAI
 
 OpenAI exposes tool calls directly on `r@calls`, so the dispatch loop is a
-plain `lapply` over that list — no `is_*_tool_call()` filter is needed.
+plain `lapply` over that list - no `is_*_tool_call()` filter is needed.
 
 ```r
 library(bond)

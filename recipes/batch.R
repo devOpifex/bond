@@ -1,3 +1,9 @@
+#' Submit several requests in one call and stream the results back.
+#'
+#' Each request is a whole client tagged with `set_id()`, which is how you match
+#' results to requests afterwards. Anthropic only. See the
+#' [batch guide](/guides/batch.md).
+
 devtools::load_all()
 
 # Create requests

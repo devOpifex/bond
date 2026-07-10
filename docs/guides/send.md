@@ -1,127 +1,155 @@
-# Send
+# Send and run
 
-`send()` is the synchronous request to a provider. The simplest case is a plain
-text exchange - build a client, add a `MessageUser`, and `send()`. This guide
-focuses on the more interesting case: tool use, where the model can ask you to
-run a function and feed the result back into the conversation.
+Bond gives you three ways to get a reply out of a client.
 
-A `Tool` declares a name, a description, a JSON schema for its arguments, and an
-R handler. The handler returns a `ResponseItemText` (or compatible content) that
-is sent back to the model on the next `send()`.
+| Function | Round trips | Runs your tools | Returns |
+| --- | --- | --- | --- |
+| `send()` | exactly one | no | the raw response |
+| `run()` | as many as needed | yes, automatically | the last tool result |
+| `stream()` | one, incrementally | no | a generator of events |
 
-## OpenAI
+`send()` is the primitive. `run()` is the agent loop built on top of it.
+`stream()` is covered in [Streaming](/guides/stream.md).
 
-```r
-library(bond)
+## send()
 
-t <- Tool(
-  name = "get_temperature",
-  description = "Gets the temperature at a particular place",
-  schema = Schema(
-    type = "object",
-    properties = list(
-      Property(
-        name = "location",
-        type = "string",
-        description = "The location to retrieve the temperature for"
-      ),
-      Property(
-        name = "unit",
-        type = "string",
-        description = "The unit to use, e.g.: celsius"
-      )
-    ),
-    required = list("location")
-  ),
-  handler = function(location, unit = "celsius") {
-    ResponseItemText(sprintf("Wow so hot at %s: a bajilion %s", location, unit))
-  }
-)
-
-o <- OpenAI() |>
-  add(MessageDeveloper(
-    "What's the temperature in Geneva (in celsius)?"
-  )) |>
-  add(t)
-
-r <- send(o)
-
-print(r)
-```
-
-If the model decides to call a tool, the response carries the calls on
-`r@calls`. `tool_call()` runs the matching handler(s) and appends the result
-to the client. A second `send()` continues the conversation with the tool
-output already in context.
-
-```r
-res <- tool_call(o, r)
-
-print(res)
-
-rr <- send(o)
-
-print(rr)
-
-print(get_usage_total(o))
-```
-
-`get_usage_total()` aggregates token usage across every `send()` made on the
-client.
-
-## Anthropic
-
-The Anthropic API uses `MessageUser` rather than `MessageDeveloper`, and its
-responses interleave content types - text, thinking, and tool calls all live
-on `r@content`. Filter for tool calls with `is_anthropic_response_tool_call()`.
+One request, one response. Whatever the model asks for, `send()` does not act
+on it, it just hands it back.
 
 ```r
 library(bond)
 
-t <- Tool(
-  name = "get_temperature",
-  description = "Gets the temperature at a particular place",
-  schema = Schema(
-    type = "object",
-    properties = list(
-      Property(
-        name = "location",
-        type = "string",
-        description = "The location to retrieve the temperature for"
-      ),
-      Property(
-        name = "unit",
-        type = "string",
-        description = "The unit to use, e.g.: celsius"
-      )
-    ),
-    required = list("location")
-  ),
-  handler = function(location, unit = "celsius") {
-    ResponseItemText(sprintf("Wow so hot at %s: a bajilion %s", location, unit))
-  }
-)
+chat <- Anthropic() |>
+  add(MessageUser("What is the capital of France?"))
 
-a <- Anthropic() |>
-  add(MessageUser(
-    "What's the temperature in New York (in celsius)?"
-  )) |>
-  add(t)
-
-r <- send(a)
+r <- send(chat)
 
 print(r)
+```
+
+`send()` appends the reply to the client's history in place, so you can
+continue the conversation immediately:
+
+```r
+add(chat, MessageUser("And Germany?"))
+r <- send(chat)
+```
+
+### What send() returns depends on the provider
+
+This asymmetry matters, and it is the source of most confusion when porting
+code between the two.
+
+**Anthropic** always returns a `MessageAssistant`. Its `@content` is a list of
+blocks, interleaving text, thinking, and tool calls:
+
+```r
+r <- send(chat)
 
 for (content in r@content) {
-  if (is_anthropic_response_tool_call(content)) {
-    res <- tool_call(a, content)
-    cat("RESULTS:\n")
-    print(res)
+  if (is_anthropic_response_text(content)) {
+    cat(content@text, "\n")
   }
 }
-
-print(get_usage_total(a))
 ```
 
-After dispatching every tool call, a follow-up `send(a)` will return the
-model's final answer using the tool results already attached to the client.
+**OpenAI** returns one of two different classes:
+
+- `OpenAIResponseText` when the model replied with prose. Read `r@content`.
+- `OpenAIResponseToolCalls` when the model wants tools. Read `r@calls`.
+
+So `r@calls` exists only in the tool-calling case. Test before you reach for it:
+
+```r
+r <- send(chat)
+
+if (is_openai_response_text(r)) {
+  cat(r@content, "\n")
+} else {
+  # r@calls is a list of OpenAIResponseToolCall
+  tool_calls(chat, r@calls)
+}
+```
+
+## run()
+
+`run()` is `send()` in a loop. It sends, executes every tool the model asked
+for, sends the results back, and repeats until the model stops asking for
+tools.
+
+```r
+library(bond)
+
+t <- Tool(
+  name = "get_temperature",
+  description = "Gets the temperature at a particular place",
+  schema = Schema(
+    type = "object",
+    properties = list(
+      Property(
+        name = "location",
+        type = "string",
+        description = "The location to retrieve the temperature for"
+      ),
+      Property(
+        name = "unit",
+        type = "string",
+        description = "The unit to use, e.g.: celsius"
+      )
+    ),
+    required = list("location")
+  ),
+  handler = function(location, unit = "celsius") {
+    ResponseItemText(sprintf("Wow so hot at %s: a bajilion %s", location, unit))
+  }
+)
+
+chat <- Anthropic() |>
+  add(MessageUser("What's the temperature in New York (in celsius)?")) |>
+  add(t)
+
+r <- run(chat)
+```
+
+**`run()` returns the last tool result, not the model's final answer.** The
+final prose is the last message in the history:
+
+```r
+print(r)                  # the tool result
+print(get_messages(chat)) # the whole exchange, final answer last
+```
+
+That surprises people. If you want the answer, read the history. `run()`'s
+return value is there so you can see what the last tool produced.
+
+Use `run()` when you trust the tools to run unattended. Use `send()` plus
+`tool_call()` when a human should approve each call, or when you want to do
+something between turns. That is covered in [Tools](/guides/tools.md).
+
+## Errors and retries
+
+Every request retries on failure: up to `retry_max = 10L` attempts, waiting
+`retry_backoff = 25L` seconds. Both are properties of the client:
+
+```r
+chat <- Anthropic(retry_max = 3L, retry_backoff = 5L)
+```
+
+A non-retryable failure raises an R error, so wrap `send()` in `tryCatch()` if
+a failed call should not take down the caller.
+
+## Token usage
+
+`send()` records the provider's usage numbers on the client. `stream()` does
+not.
+
+```r
+get_usage_total(chat)
+#> $input_tokens
+#> [1] 412
+#>
+#> $output_tokens
+#> [1] 87
+```
+
+See [Observability](/guides/observability.md).

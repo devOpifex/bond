@@ -1,3 +1,8 @@
+#' Constrain the model to the shape of a `data.frame`, on OpenAI.
+#'
+#' Bond reads the column types and writes the JSON schema for you. See
+#' [structured output](/guides/structured.md).
+
 devtools::load_all()
 
 # Define the expected output structure as a data.frame

@@ -1,3 +1,9 @@
+#' Ask a question about an image.
+#'
+#' `read_image()` base64 encodes the file and infers its MIME type. The image is
+#' content *inside* a user message, alongside a text block. See
+#' [messages and images](/guides/messages.md).
+
 devtools::load_all()
 
 a <- Anthropic() |>

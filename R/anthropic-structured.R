@@ -33,8 +33,8 @@ S7::method(set_structured_output, list(Anthropic, S7::class_list)) <- function(
   required = NULL,
   additionalProperties = FALSE
 ) {
-  cols <- colnames(x)
-  types <- lapply(x, \(c) {
+  cols <- names(schema)
+  types <- lapply(schema, \(c) {
     t <- get_json_schema_type(c)
     list(type = t)
   })
@@ -45,10 +45,6 @@ S7::method(set_structured_output, list(Anthropic, S7::class_list)) <- function(
     required = required %||% cols,
     additionalProperties = additionalProperties
   )
-  dots <- list(...)
-  if (!length(required)) {
-    schema$required <- cols
-  }
   x@output_config$format <- list(
     type = "json_schema",
     schema = schema

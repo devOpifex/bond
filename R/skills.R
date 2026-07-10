@@ -1,3 +1,12 @@
+#' Skill Create
+#'
+#' Base class for a skill to upload to a provider.
+#'
+#' @param files A list of files that make up the skill.
+#'
+#' @name SkillCreate
+#'
+#' @export
 SkillCreate <- S7::new_class(
   "SkillCreate",
   package = "bond",
@@ -5,6 +14,13 @@ SkillCreate <- S7::new_class(
     files = S7::class_list
   )
 )
+#' Skill
+#'
+#' Base class for a skill retrieved from a provider.
+#'
+#' @name Skill
+#'
+#' @export
 Skill <- S7::new_class(
   "Skill",
   package = "bond"

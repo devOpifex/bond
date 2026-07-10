@@ -67,7 +67,7 @@ S7::method(print, Anthropic) <- function(x, ...) {
   cat("  Base URL: ", x@base_url, "\n", sep = "")
   cat(
     "  API Key: ",
-    ifelse(length(x@api_key), "********", "None"),
+    if (length(x@api_key) && nzchar(x@api_key)) "********" else "None",
     "\n",
     sep = ""
   )

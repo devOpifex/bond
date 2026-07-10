@@ -1,3 +1,10 @@
+#' Route a question to one of several specialised sub-agents, on Anthropic.
+#'
+#' The same idea as the OpenAI version, but Anthropic interleaves tool calls with
+#' text on `r@content`, so the dispatch loop filters with
+#' `is_anthropic_response_tool_call()`. See the
+#' [multi-agent guide](/guides/multi.md).
+
 devtools::load_all()
 
 orchestrator <- Anthropic()

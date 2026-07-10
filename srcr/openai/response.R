@@ -32,6 +32,8 @@ OpenAIResponseText <- S7::new_class(
 #' @param calls List of `OpenAIResponseToolCall` objects.
 #'
 #' @name OpenAIResponseToolCall
+#'
+#' @export
 OpenAIResponseToolCall <- S7::new_class(
   "OpenAIResponseToolCall",
   parent = StreamResponse,
@@ -44,6 +46,7 @@ OpenAIResponseToolCall <- S7::new_class(
 )
 
 #' @rdname OpenAIResponseToolCall
+#' @export
 OpenAIResponseToolCalls <- S7::new_class(
   "OpenAIResponseToolCalls",
   parent = StreamResponse,

@@ -225,6 +225,11 @@ is_anthropic_response_thinking <- function(x) {
 is_anthropic_response_thinking_chunk <- function(x) {
   S7::S7_inherits(x, AnthropicResponseThinkingChunk)
 }
+#' @rdname is_anthropic_response_check
+#' @export
+is_anthropic_response_error <- function(x) {
+  S7::S7_inherits(x, AnthropicResponseError)
+}
 add_input <- S7::new_generic("add_input", "x")
 S7::method(add_input, AnthropicResponseToolCall) <- function(x, input) {
   x@input <- paste0(x@input, input)

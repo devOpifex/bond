@@ -1,3 +1,9 @@
+#' Stream tokens as they arrive, on Anthropic, including thinking and tool calls.
+#'
+#' Chunks (`*TextChunk`, `*ThinkingChunk`) carry fragments; completed blocks
+#' (`*Text`, `*Thinking`, `*ToolCall`) carry the whole thing and are what bond
+#' appends to history. See [streaming](/guides/stream.md).
+
 devtools::load_all()
 
 t <- Tool(

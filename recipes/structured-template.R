@@ -1,3 +1,9 @@
+#' Constrain the model to the shape of a `data.frame`, on Anthropic.
+#'
+#' The friendliest way to ask for structured output: describe the result as a
+#' one-row `data.frame` and bond derives the schema. See
+#' [structured output](/guides/structured.md).
+
 devtools::load_all()
 
 # Define the expected output structure as a data.frame

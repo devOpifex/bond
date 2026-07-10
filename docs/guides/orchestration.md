@@ -6,6 +6,9 @@ In most other frameworks you will be provided with an API to build graphs or wor
 Bond somewhat simplifies this by providing an `Orchestrator` which consists of an 
 entry point and a callback which manages the dispatch of messages to the graph.
 
+Use this when *you* want to decide the route in R. When you want the model to
+decide, use [multi-agent](/guides/multi.md) sub-agents instead.
+
 ## Components
 
 ### Function
@@ -14,9 +17,23 @@ You can use the `Function` component to create a function which can be called by
 This is useful where you want the output of an llm to be processed by a traditional function,
 maybe before being sent to another llm.
 
+```r
+add_one_f <- Function(
+  name = "add_one",
+  fn = function(msgs) {
+    x <- msgs[[length(msgs)]]@content
+    MessageAssistant(x + 1L)
+  }
+)
+```
+
+The `fn` receives the node's accumulated list of messages and must return a
+`Message`. The `name` is what shows up in the step trace.
+
 ### Client
 
 The `Client` component is used to create a client which can be used to call the orchestrator.
+Any `Anthropic()` or `OpenAI()` client is a valid node.
 
 ## Orchestrator
 
@@ -36,6 +53,21 @@ if there is no more work to do.
 You can always build static "edges" by simply looking up the last step (`steps[[length(steps)]]`)
 and dispatching accordingly.
 
+### The loop
+
+`send(orchestrator)` runs this, and nothing more:
+
+1. Send the entry point. Its result becomes the **buffer**.
+2. Record a step.
+3. Call `orchestrator(buffer, steps)`.
+4. If it returned a `Client` or a `Function`, feed the buffer into that node,
+   send it, record a step, and go back to 3.
+5. Otherwise stop and return the buffer.
+
+So the router's return value is the edge. Return a node to continue, `NULL` to
+halt. The `steps` argument is the accumulated trace, which is what lets you
+write conditional edges based on where you have already been.
+
 ## Example
 
 Below is an example that adds one or ten to a number depending on the difference between the number and 
@@ -48,7 +80,7 @@ o <- Orchestrator()
 
 add_one <- function(msgs) {
   x <- msgs[[length(msgs)]]@content
-  MessageAssisstant(x + 1L)
+  MessageAssistant(x + 1L)
 }
 
 add_one_f <- Function(
@@ -58,7 +90,7 @@ add_one_f <- Function(
 
 add_ten <- function(msgs) {
   x <- msgs[[length(msgs)]]@content
-  MessageAssisstant(x + 10L)
+  MessageAssistant(x + 10L)
 }
 
 add_ten_f <- Function(
@@ -95,4 +127,33 @@ add(o, MessageUser(1L))
 r <- send(o)
 
 print(r)
+```
+
+`set_entry_point()` and `set_orchestrator()` are copy-on-modify, hence the
+`o <-`. `add(o, MessageUser(1L))` forwards the message to the entry point's
+history and mutates in place, hence no assignment. See
+[Clients](/guides/clients.md).
+
+## Inspecting the trace
+
+The steps taken are recorded on the orchestrator's environment:
+
+```r
+print(o@.env$steps)
+```
+
+Each entry is a `Step` with the node's `name` and its class, in execution
+order. This is the same list handed to your router as `steps`, which is how you
+branch on history:
+
+```r
+orchestrator <- function(msg, steps) {
+  last <- steps[[length(steps)]]
+
+  if (last@name == "add_ten") {
+    return(add_one_f)
+  }
+
+  add_ten_f
+}
 ```

@@ -1,3 +1,10 @@
+#' Let bond drive the whole tool loop with `run()`.
+#'
+#' `run()` sends, executes every tool the model asks for, feeds the results back,
+#' and repeats until the model stops calling tools. Note that it returns the
+#' *last tool result*, not the final answer, which lives in `get_messages()`.
+#' See [send and run](/guides/send.md).
+
 devtools::load_all()
 
 t <- Tool(

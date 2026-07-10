@@ -1,3 +1,10 @@
+#' Build a dynamic workflow with the `Orchestrator`, no LLM required.
+#'
+#' Two `Function` nodes add one or ten to a number; the router picks between them
+#' based on the distance to the target of 100, and returns `NULL` to stop. This
+#' runs entirely offline and is the quickest way to get a feel for the
+#' [orchestration model](/guides/orchestration.md).
+
 devtools::load_all()
 
 o <- Orchestrator()

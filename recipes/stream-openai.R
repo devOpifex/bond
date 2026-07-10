@@ -1,3 +1,9 @@
+#' Stream tokens as they arrive, on OpenAI.
+#'
+#' `stream()` returns a coro generator; consume it in a `coro::async()` coroutine
+#' and pump `later::run_now()` until the loop drains. See
+#' [streaming](/guides/stream.md).
+
 devtools::load_all()
 
 t <- Tool(

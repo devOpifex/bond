@@ -1,3 +1,9 @@
+#' Constrain the model to a hand-written JSON schema, on Anthropic.
+#'
+#' `set_output_config()` sets the output configuration wholesale, so you can pass
+#' provider-specific keys such as `effort` alongside the schema. See
+#' [structured output](/guides/structured.md).
+
 devtools::load_all()
 
 manual_schema <- list(

@@ -1,3 +1,8 @@
+#' A single request with a tool, dispatching the tool call by hand, on OpenAI.
+#'
+#' OpenAI puts tool calls on their own response class, so they arrive on `r@calls`
+#' rather than mixed into the content. See [tools](/guides/tools.md).
+
 devtools::load_all()
 
 t <- Tool(

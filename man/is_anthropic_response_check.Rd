@@ -9,6 +9,7 @@
 \alias{is_anthropic_response_done}
 \alias{is_anthropic_response_thinking}
 \alias{is_anthropic_response_thinking_chunk}
+\alias{is_anthropic_response_error}
 \title{Anthropic Response Type Check}
 \usage{
 is_anthropic_response_tool_call(x)
@@ -24,6 +25,8 @@ is_anthropic_response_done(x)
 is_anthropic_response_thinking(x)
 
 is_anthropic_response_thinking_chunk(x)
+
+is_anthropic_response_error(x)
 }
 \arguments{
 \item{x}{An object.}

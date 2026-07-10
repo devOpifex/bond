@@ -1,3 +1,13 @@
+#' Anthropic Skill Create
+#'
+#' A skill to upload to the Anthropic API, passed to [skill_create].
+#'
+#' @param title The display title of the skill.
+#' @param files A list of files that make up the skill.
+#'
+#' @name AnthropicSkillCreate
+#'
+#' @export
 AnthropicSkillCreate <- S7::new_class(
   "AnthropicSkillCreate",
   parent = SkillCreate,
@@ -6,6 +16,21 @@ AnthropicSkillCreate <- S7::new_class(
     title = S7::class_character
   )
 )
+#' Anthropic Skill
+#'
+#' A skill as returned by the Anthropic API.
+#'
+#' @param id The ID of the skill.
+#' @param created_at When the skill was created.
+#' @param display_title The display title of the skill.
+#' @param latest_version The latest version of the skill.
+#' @param source The source of the skill.
+#' @param type The type of the skill.
+#' @param updated_at When the skill was last updated.
+#'
+#' @name AnthropicSkill
+#'
+#' @export
 AnthropicSkill <- S7::new_class(
   "AnthropicSkill",
   parent = Skill,

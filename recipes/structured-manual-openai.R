@@ -1,3 +1,8 @@
+#' Constrain the model to a hand-written JSON schema, on OpenAI.
+#'
+#' Anything that is not a `data.frame` or named list is passed through to the
+#' provider untouched. See [structured output](/guides/structured.md).
+
 devtools::load_all()
 
 manual_schema <- list(

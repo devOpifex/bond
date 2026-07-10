@@ -9,10 +9,16 @@ tool_calls(x, tools, ...)
 \arguments{
 \item{x}{A \link{Client} object or an object that inherits from \link{Client}.}
 
-\item{tools}{The names of the tools to call.}
+\item{tools}{A list of tool calls, as returned by the provider.}
 
 \item{...}{Passed to methods.}
 }
+\value{
+A list of tool results, one per element of \code{tools}.
+}
 \description{
-Call multiple tools in parallel.
+Call several tools, in order.
+}
+\seealso{
+\link{tool_call} to call a single tool.
 }

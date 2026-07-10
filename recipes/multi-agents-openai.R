@@ -1,3 +1,9 @@
+#' Route a question to one of several specialised sub-agents, on OpenAI.
+#'
+#' `add()`-ing a client into another client turns the inner one into a tool. The
+#' orchestrator picks which to call. On OpenAI the tool calls arrive on `r@calls`.
+#' See the [multi-agent guide](/guides/multi.md).
+
 devtools::load_all()
 
 orchestrator <- OpenAI()

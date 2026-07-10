@@ -1,3 +1,8 @@
+#' A single request with a tool, dispatching the tool call by hand, on Anthropic.
+#'
+#' `send()` never runs a tool: it hands you the request and you decide. Tool calls
+#' are interleaved with text on `r@content`. See [tools](/guides/tools.md).
+
 devtools::load_all()
 
 t <- Tool(

@@ -157,14 +157,22 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
 
 #' Call Multiple Tools
 #'
-#' Call multiple tools in parallel.
+#' Call several tools, in order.
 #'
 #' @param x A [Client] object or an object that inherits from [Client].
-#' @param tools The names of the tools to call.
+#' @param tools A list of tool calls, as returned by the provider.
 #' @param ... Passed to methods.
+#'
+#' @return A list of tool results, one per element of `tools`.
+#'
+#' @seealso [tool_call] to call a single tool.
 #'
 #' @export
 tool_calls <- S7::new_generic("tool_calls", c("x", "tools"))
+
+S7::method(tool_calls, list(Client, S7::class_list)) <- function(x, tools, ...) {
+  lapply(tools, \(tool) tool_call(x, tool))
+}
 
 .tool_call <- function(handler, arguments = list()) {
   result <- tryCatch(do.call(handler, arguments), error = \(e) e)

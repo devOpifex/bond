@@ -1,3 +1,12 @@
+#' A complete Shiny chat application: streaming tokens, visible thinking, and
+#' human-in-the-loop tool approval.
+#'
+#' The interesting part is `consume_stream()`, which wraps bond's coro generator
+#' in a promise so it can be driven by a `shiny::ExtendedTask`. Chunks are pushed
+#' to the browser as custom messages, and when a tool call arrives the stream
+#' resolves early so the UI can ask the user to approve it before
+#' `tool_call()` runs.
+
 devtools::load_all()
 library(shiny)
 library(bslib)
@@ -339,7 +348,7 @@ ui <- page_fluid(
 )
 
 server <- function(input, output, session) {
-  chat <- reactiveVal(Anthropic() |> add_tool(t) |> set_thinking())
+  chat <- reactiveVal(Anthropic() |> add(t) |> set_thinking())
   pending_tool <- reactiveVal(NULL)
 
   # ExtendedTask for streaming

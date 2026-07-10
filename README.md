@@ -18,6 +18,8 @@ than the code required to integrate {ellmer} into your own application
 but it's a tool I understand better and allows more control over my interactions with LLMs.</p>
 </details>
 
+The code is 100% written by a human, the documentation website is llm-generated.
+
 ## Installation
 
 ``` r

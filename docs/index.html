@@ -15,6 +15,8 @@
       --bg-code: #1e1e1e;
       --text: #b9ccd6;
       --text-dim: #7f939e;
+      --heading: #e6f1f8;
+      --warn: #ffb454;
       --border: rgba(0, 183, 255, 0.25);
       --theme-color: var(--accent);
     }
@@ -41,8 +43,18 @@
     .markdown-section h3,
     .markdown-section h4,
     .markdown-section h5,
-    .markdown-section h6 { color: var(--accent); }
+    .markdown-section h6 { color: var(--heading); font-weight: 600; }
     .markdown-section h2 { border-bottom: 1px solid var(--border); padding-bottom: .3em; }
+    .markdown-section h6 { color: var(--text-dim); }
+    /* Anchor links inherit the heading colour instead of the link accent */
+    .markdown-section h1 a, .markdown-section h2 a,
+    .markdown-section h3 a, .markdown-section h4 a,
+    .markdown-section h5 a, .markdown-section h6 a { color: inherit; }
+    .markdown-section .anchor span { color: inherit; }
+    .markdown-section h1 .anchor:hover span,
+    .markdown-section h2 .anchor:hover span,
+    .markdown-section h3 .anchor:hover span,
+    .markdown-section h4 .anchor:hover span { color: var(--accent); }
     .markdown-section p,
     .markdown-section li,
     .markdown-section strong { color: var(--text); }
@@ -72,15 +84,53 @@
     .token.operator, .token.entity, .token.url { color: var(--text-dim); }
     .token.property, .token.tag, .token.attr-name, .token.symbol { color: #c792ea; }
 
-    /* Tables, quotes, callouts */
+    /* Tables, quotes */
     .markdown-section tr { border-top: 1px solid var(--border); background-color: transparent; }
     .markdown-section tr:nth-child(2n) { background-color: rgba(0, 183, 255, 0.04); }
     .markdown-section th,
     .markdown-section td { border: 1px solid var(--border); }
     .markdown-section blockquote { border-left: 4px solid var(--accent); color: var(--text-dim); }
-    .markdown-section .tip { background-color: var(--bg-code); border-color: var(--accent); }
-    .markdown-section .tip::before { background-color: var(--accent); }
-    .markdown-section .warn { background-color: var(--bg-code); border-color: var(--accent); }
+
+    /* Admonitions: `!>` renders p.tip, `?>` renders p.warn */
+    .markdown-section p.tip,
+    .markdown-section p.warn {
+      color: var(--text);
+      margin: 2em 0;
+      padding: 12px 24px 12px 30px;
+      position: relative;
+      border-radius: 0 2px 2px 0;
+    }
+    .markdown-section p.tip::before,
+    .markdown-section p.warn::before {
+      position: absolute;
+      top: 14px;
+      left: -12px;
+      height: 20px;
+      width: 20px;
+      border-radius: 100%;
+      color: #000;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      text-align: center;
+    }
+    .markdown-section p.tip {
+      background-color: rgba(255, 180, 84, 0.08);
+      border-left: 4px solid var(--warn);
+    }
+    .markdown-section p.tip::before { content: "!"; background-color: var(--warn); }
+    .markdown-section p.warn {
+      background-color: rgba(0, 183, 255, 0.06);
+      border-left: 4px solid var(--accent);
+    }
+    .markdown-section p.warn::before { content: "?"; background-color: var(--accent); }
+    .markdown-section p.tip code,
+    .markdown-section p.warn code { background-color: var(--bg-code); color: var(--accent-hover); }
+    .markdown-section p.tip em,
+    .markdown-section p.warn em { color: var(--text-dim); }
+    .markdown-section p.tip strong,
+    .markdown-section p.warn strong { color: var(--text); }
+    .markdown-section p.tip a { color: var(--warn); }
 
     /* Search plugin */
     .sidebar .search { border-bottom: 1px solid var(--border); }

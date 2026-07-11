@@ -2,8 +2,9 @@
 
 Bond is a framework to do useful things with large language models.
 
-You likely want to use [ellmer](https://ellmer.tidyverse.org/) instead.
+The code is 100% written by a human, the documentation website is llm-generated.
 
+You likely want to use [ellmer](https://ellmer.tidyverse.org/) instead.
 Bond exists because integrating an LLM into an application, a pipeline, or a
 Shiny app tends to demand more control than a convenience wrapper gives you.
 The code you write against bond is longer and more explicit than the equivalent

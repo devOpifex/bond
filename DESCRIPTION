@@ -23,7 +23,6 @@ Suggests:
 License: file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.0.0
 Collate: 
   'serialise.R'
   'client.R'
@@ -76,3 +75,4 @@ Collate:
   'infix.R'
   'id.R'
   'zzz.R'
+Config/roxygen2/version: 8.1.0

@@ -1,6 +1,13 @@
 S7::method(send, OpenAI) <- function(x, message, ...) {
+  resp <- .openai_request(x) |>
+    httr2::req_perform()
+  .openai_parse(x, resp)
+}
+# Build the request for the current state of the client.
+# Shared by send() and send_async().
+.openai_request <- function(x) {
   payload <- serialise(x, x)
-  req <- httr2::request(
+  httr2::request(
     file.path(
       x@base_url,
       "v1",
@@ -20,7 +27,10 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
       }
     ) |>
     httr2::req_body_json(payload)
-  resp <- httr2::req_perform(req)
+}
+# Parse a response, add the assistant message to the history and return it.
+# Shared by send() and send_async().
+.openai_parse <- function(x, resp) {
   if (httr2::resp_is_error(resp)) {
     stop(httr2::resp_status(resp))
   }

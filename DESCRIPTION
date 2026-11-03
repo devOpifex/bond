@@ -18,6 +18,7 @@ Imports:
 Suggests:
   coro,
   httr2,
+  promises,
   yyjsonr,
   base64enc
 License: file LICENSE
@@ -32,10 +33,12 @@ Collate:
   'tools.R'
   'add.R'
   'run.R'
+  'run-async.R'
   'response.R'
   'batch.R'
   'system.R'
   'send.R'
+  'send-async.R'
   'options.R'
   'store.R'
   'api-key.R'
@@ -53,7 +56,9 @@ Collate:
   'openai-tools.R'
   'openai-add.R'
   'openai-run.R'
+  'openai-run-async.R'
   'openai-send.R'
+  'openai-send-async.R'
   'openai-serialise.R'
   'openai-structured.R'
   'openai-usage.R'
@@ -64,10 +69,12 @@ Collate:
   'anthropic-add.R'
   'anthropic-structured.R'
   'anthropic-run.R'
+  'anthropic-run-async.R'
   'anthropic-skills.R'
   'anthropic-serialise.R'
   'anthropic-batch.R'
   'anthropic-send.R'
+  'anthropic-send-async.R'
   'anthropic-cache.R'
   'anthropic-options.R'
   'anthropic-usage.R'

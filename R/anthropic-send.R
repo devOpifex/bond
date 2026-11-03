@@ -1,4 +1,11 @@
 S7::method(send, Anthropic) <- function(x, message, ...) {
+  resp <- .anthropic_request(x) |>
+    httr2::req_perform()
+  .anthropic_parse(x, resp)
+}
+# Build the request for the current state of the client.
+# Shared by send() and send_async().
+.anthropic_request <- function(x) {
   payload <- serialise(x, x)
   req <- httr2::request(
     file.path(
@@ -24,7 +31,11 @@ S7::method(send, Anthropic) <- function(x, message, ...) {
   if (length(beta)) {
     req <- httr2::req_headers(req, "anthropic-beta" = beta)
   }
-  resp <- httr2::req_perform(req)
+  req
+}
+# Parse a response, add the assistant message to the history and return it.
+# Shared by send() and send_async().
+.anthropic_parse <- function(x, resp) {
   if (httr2::resp_is_error(resp)) {
     stop(httr2::resp_status(resp))
   }

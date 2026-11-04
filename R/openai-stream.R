@@ -114,10 +114,7 @@ S7::method(stream, OpenAI) <- function(x) {
     coro::yield(OpenAIResponseDone(message, stop_reason))
   })
   req <- httr2::request(file.path(x@base_url, "v1", "chat", "completions")) |>
-    httr2::req_headers(
-      "content-type" = "application/json",
-      "Authorization" = paste("Bearer", x@api_key)
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_body_json(payload)
   async_req(req)

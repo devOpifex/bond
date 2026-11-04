@@ -63,6 +63,7 @@ Collate:
   'openai-serialise.R'
   'openai-structured.R'
   'openai-usage.R'
+  'openai-headers.R'
   'anthropic-client.R'
   'anthropic-stream.R'
   'anthropic-response.R'

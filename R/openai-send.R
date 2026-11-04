@@ -15,10 +15,7 @@ S7::method(send, OpenAI) <- function(x, message, ...) {
       "completions"
     )
   ) |>
-    httr2::req_headers(
-      "content-type" = "application/json",
-      "Authorization" = paste("Bearer", x@api_key)
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_retry(
       max_tries = x@retry_max,

@@ -118,11 +118,7 @@ S7::method(stream, Anthropic) <- function(x) {
   })
 
   req <- httr2::request(file.path(x@base_url, "v1", "messages")) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_body_json(payload)
 

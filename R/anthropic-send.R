@@ -7,18 +7,14 @@ S7::method(send, Anthropic) <- function(x, message, ...) {
 # Shared by send() and send_async().
 .anthropic_request <- function(x) {
   payload <- serialise(x, x)
-  req <- httr2::request(
+  httr2::request(
     file.path(
       x@base_url,
       "v1",
       "messages"
     )
   ) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_retry(
       max_tries = x@retry_max,
@@ -27,11 +23,6 @@ S7::method(send, Anthropic) <- function(x, message, ...) {
       }
     ) |>
     httr2::req_body_json(payload)
-  beta <- get_beta(x)
-  if (length(beta)) {
-    req <- httr2::req_headers(req, "anthropic-beta" = beta)
-  }
-  req
 }
 # Parse a response, add the assistant message to the history and return it.
 # Shared by send() and send_async().

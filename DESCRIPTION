@@ -27,6 +27,7 @@ Roxygen: list(markdown = TRUE)
 Collate: 
   'serialise.R'
   'client.R'
+  'headers.R'
   'image.R'
   'message.R'
   'stream.R'
@@ -79,6 +80,7 @@ Collate:
   'anthropic-options.R'
   'anthropic-usage.R'
   'anthropic-beta.R'
+  'anthropic-headers.R'
   'infix.R'
   'id.R'
   'zzz.R'

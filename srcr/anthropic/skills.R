@@ -61,11 +61,7 @@ S7::method(skill_create, list(Anthropic, AnthropicSkillCreate)) <- function(
       "skills"
     )
   ) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_retry(
       max_tries = x@retry_max,
@@ -74,11 +70,6 @@ S7::method(skill_create, list(Anthropic, AnthropicSkillCreate)) <- function(
       }
     ) |>
     httr2::req_body_json(payload)
-
-  beta <- get_beta(x)
-  if (length(beta)) {
-    req <- httr2::req_headers(req, "anthropic-beta" = beta)
-  }
 
   resp <- httr2::req_perform(req)
 
@@ -108,11 +99,7 @@ S7::method(skill_list, Anthropic) <- function(x, ...) {
       "skills"
     )
   ) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("GET") |>
     httr2::req_retry(
       max_tries = x@retry_max,
@@ -151,11 +138,7 @@ S7::method(skill_get, Anthropic) <- function(x, id, ...) {
       id
     )
   ) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("GET") |>
     httr2::req_retry(
       max_tries = x@retry_max,
@@ -193,11 +176,7 @@ S7::method(skill_delete, Anthropic) <- function(x, id, ...) {
       id
     )
   ) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("DELETE") |>
     httr2::req_retry(
       max_tries = x@retry_max,

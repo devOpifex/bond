@@ -14,6 +14,7 @@
 #' @param max_tokens The maximum number of tokens to use for the API.
 #' @param retry_backoff The number of seconds to wait before retrying the API.
 #' @param retry_max The maximum number of times to retry the API.
+#' @param headers Optional headers to add to queries.
 #' @param ... Additional arguments to pass to `options` (internal list).
 #'
 #' @export
@@ -33,7 +34,8 @@ Client <- S7::new_class(
     .env = S7::class_environment,
     options = S7::class_list,
     retry_backoff = S7::class_integer,
-    retry_max = S7::class_integer
+    retry_max = S7::class_integer,
+    headers = S7::class_list
   ),
   constructor = function(
     name = character(),
@@ -47,6 +49,7 @@ Client <- S7::new_class(
     max_tokens = 2048L,
     retry_backoff = 25L,
     retry_max = 10L,
+    headers = list(),
     ...
   ) {
     e <- new.env(parent = emptyenv())
@@ -66,6 +69,7 @@ Client <- S7::new_class(
       .env = e,
       retry_backoff = retry_backoff,
       retry_max = retry_max,
+      headers = headers,
       options = list(...)
     )
   }

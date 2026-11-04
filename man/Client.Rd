@@ -16,6 +16,7 @@ Client(
   max_tokens = 2048L,
   retry_backoff = 25L,
   retry_max = 10L,
+  headers = list(),
   ...
 )
 }
@@ -42,6 +43,8 @@ expects it on the wire. Set it with \code{\link[=tool_choice]{tool_choice()}} ra
 \item{retry_backoff}{The number of seconds to wait before retrying the API.}
 
 \item{retry_max}{The maximum number of times to retry the API.}
+
+\item{headers}{Optional headers to add to queries.}
 
 \item{...}{Additional arguments to pass to \code{options} (internal list).}
 }

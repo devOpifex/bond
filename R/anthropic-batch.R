@@ -99,11 +99,7 @@ S7::method(batch_send, Anthropic) <- function(x, ...) {
   })
   payload <- list(requests = requests)
   resp <- httr2::request(file.path(x@base_url, "v1", "messages", "batches")) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "x-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_body_json(payload) |>
     httr2::req_perform()
@@ -136,11 +132,7 @@ S7::method(batch_get, list(Anthropic, S7::class_character)) <- function(
     "batches",
     batch
   )) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "x-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("GET") |>
     httr2::req_perform()
   if (httr2::resp_is_error(resp)) {
@@ -172,11 +164,7 @@ S7::method(batch_get, list(Anthropic, AnthropicBatchResponse)) <- function(
     "batches",
     batch@id
   )) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "x-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("GET") |>
     httr2::req_perform()
   if (httr2::resp_is_error(resp)) {
@@ -203,11 +191,7 @@ S7::method(batch_list, Anthropic) <- function(x) {
     "messages",
     "batches"
   )) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "x-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("GET") |>
     httr2::req_perform()
   if (httr2::resp_is_error(resp)) {
@@ -243,11 +227,7 @@ S7::method(batch_cancel, list(Anthropic, AnthropicBatchResponse)) <- function(
     batch@id,
     "cancel"
   )) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "x-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_perform()
   if (httr2::resp_is_error(resp)) {
@@ -280,11 +260,7 @@ S7::method(batch_cancel, list(Anthropic, S7::class_character)) <- function(
     batch,
     "cancel"
   )) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "content-type" = "application/json",
-      "x-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("POST") |>
     httr2::req_perform()
   if (httr2::resp_is_error(resp)) {
@@ -318,10 +294,7 @@ S7::method(batch_delete, list(Anthropic, AnthropicBatchResponse)) <- function(
       batch@id
     )
   ) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("DELETE") |>
     httr2::req_perform()
   if (httr2::resp_is_error(resp)) {
@@ -345,10 +318,7 @@ S7::method(batch_delete, list(Anthropic, S7::class_character)) <- function(
     "batches",
     batch
   )) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("DELETE") |>
     httr2::req_perform()
   if (httr2::resp_is_error(resp)) {
@@ -411,10 +381,7 @@ S7::method(
     batch@id,
     "results"
   )) |>
-    httr2::req_headers(
-      "anthropic-version" = x@version,
-      "X-api-key" = x@api_key
-    ) |>
+    headers(x = x) |>
     httr2::req_method("GET")
   async_req(req)
 }

@@ -5,6 +5,11 @@
 #' @param name The name of the property.
 #' @param type The type of the property.
 #' @param description The description of the property.
+#' @param enum Allowed values of the property.
+#' @param items A [Property] describing the elements, when `type` is `"array"`.
+#' @param properties A list of [Property] objects, when `type` is `"object"`.
+#' @param required Names of required nested properties, when `type` is
+#'   `"object"`.
 #'
 #' @name Property
 #'
@@ -15,8 +20,21 @@ Property <- S7::new_class(
   properties = list(
     name = S7::class_character,
     type = S7::class_character,
-    description = S7::class_character
-  )
+    description = S7::class_character,
+    enum = S7::class_atomic,
+    items = S7::class_any,
+    properties = S7::class_list,
+    required = S7::class_character
+  ),
+  validator = function(self) {
+    if (length(self@items) && !S7::S7_inherits(self@items, Property)) {
+      return("@items must be a Property")
+    }
+    is_prop <- vapply(self@properties, S7::S7_inherits, logical(1), Property)
+    if (!all(is_prop)) {
+      return("@properties must be a list of Property objects")
+    }
+  }
 )
 #' Schema
 #'
@@ -103,26 +121,40 @@ S7::method(.tool_choice_forced, Client) <- function(x) FALSE
     call. = FALSE
   )
 }
+S7::method(serialise, list(Client, Property)) <- function(client, x) {
+  out <- list(type = x@type)
+  if (length(x@description)) {
+    out$description <- x@description
+  }
+  if (length(x@enum)) {
+    out$enum <- as.list(x@enum)
+  }
+  if (length(x@items)) {
+    out$items <- serialise(client, x@items)
+  }
+  if (length(x@properties)) {
+    out$properties <- .serialise_properties(client, x@properties)
+  }
+  if (length(x@required)) {
+    out$required <- as.list(x@required)
+  }
+  out
+}
+.serialise_properties <- function(client, properties) {
+  out <- lapply(properties, \(p) serialise(client, p))
+  names(out) <- vapply(properties, \(p) p@name, character(1))
+  out
+}
 S7::method(serialise, list(Client, Tool)) <- function(client, x) {
-  properties <- x@schema@properties |>
-    lapply(\(p) {
-      list(
-        type = p@type,
-        description = p@description
-      )
-    })
   tool <- list(
     name = x@name,
     description = x@description,
     input_schema = list(
       type = x@schema@type,
-      properties = properties,
+      properties = .serialise_properties(client, x@schema@properties),
       required = x@schema@required
     )
   )
-  names(tool$input_schema$properties) <- sapply(x@schema@properties, \(p) {
-    p@name
-  })
   invisible(tool)
 }
 #' Tool Get

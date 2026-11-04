@@ -4,7 +4,15 @@
 \alias{Property}
 \title{Property}
 \usage{
-Property(name = character(0), type = character(0), description = character(0))
+Property(
+  name = character(0),
+  type = character(0),
+  description = character(0),
+  enum = logical(0),
+  items = NULL,
+  properties = list(),
+  required = character(0)
+)
 }
 \arguments{
 \item{name}{The name of the property.}
@@ -12,6 +20,15 @@ Property(name = character(0), type = character(0), description = character(0))
 \item{type}{The type of the property.}
 
 \item{description}{The description of the property.}
+
+\item{enum}{Allowed values of the property.}
+
+\item{items}{A \link{Property} describing the elements, when \code{type} is \code{"array"}.}
+
+\item{properties}{A list of \link{Property} objects, when \code{type} is \code{"object"}.}
+
+\item{required}{Names of required nested properties, when \code{type} is
+\code{"object"}.}
 }
 \description{
 An S7 class representing a property of a schema.

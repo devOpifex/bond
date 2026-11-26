@@ -52,8 +52,7 @@ get_mime_type <- function(x) {
 #' @return An object of class [Image].
 #'
 #' @export
-Image <- S7::new_class(
-  "Image",
+Image := S7::new_class(
   package = "bond",
   properties = list(
     mime = S7::class_character,
@@ -87,7 +86,7 @@ read_image <- function(img) {
 #' @return An object of class [Image].
 #'
 #' @export
-as_base64 <- S7::new_generic("as_base64", "x")
+as_base64 := S7::new_generic("x")
 
 S7::method(as_base64, S7::class_character) <- function(x) {
   ensure_installed("base64enc")

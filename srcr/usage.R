@@ -17,7 +17,7 @@
 #' @name usage
 #'
 #' @export
-get_usage_raw <- S7::new_generic("get_usage_raw", "x")
+get_usage_raw := S7::new_generic("x")
 
 S7::method(get_usage_raw, Client) <- function(x) {
   x@.env$usage
@@ -25,4 +25,4 @@ S7::method(get_usage_raw, Client) <- function(x) {
 
 #' @rdname usage
 #' @export
-get_usage_total <- S7::new_generic("get_usage_total", "x")
+get_usage_total := S7::new_generic("x")

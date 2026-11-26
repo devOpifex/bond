@@ -8,7 +8,7 @@
 #' @return A character vector of the beta headers.
 #'
 #' @export
-get_beta <- S7::new_generic("get_beta", "x")
+get_beta := S7::new_generic("x")
 
 S7::method(get_beta, Anthropic) <- function(x) {
   x@beta[x@beta != ""]

@@ -18,8 +18,7 @@
 #' @param ... Additional arguments to pass to `options` (internal list).
 #'
 #' @export
-Client <- S7::new_class(
-  "Client",
+Client := S7::new_class(
   package = "bond",
   properties = list(
     name = S7::class_character,

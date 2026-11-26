@@ -7,7 +7,7 @@
 #' @param ... Passed to methods.
 #'
 #' @export
-set_options <- S7::new_generic("set_options", c("x", "options"))
+set_options := S7::new_generic(c("x", "options"))
 
 S7::method(set_options, list(Client, S7::class_list)) <- function(x, options) {
   x@options <- options
@@ -23,7 +23,7 @@ S7::method(set_options, list(Client, S7::class_list)) <- function(x, options) {
 #' @param ... Passed to methods.
 #'
 #' @export
-set_name <- S7::new_generic("set_name", "x")
+set_name := S7::new_generic("x")
 
 S7::method(set_name, Client) <- function(x, name) {
   x@name <- name
@@ -39,7 +39,7 @@ S7::method(set_name, Client) <- function(x, name) {
 #' @param ... Passed to methods.
 #'
 #' @export
-set_description <- S7::new_generic("set_description", "x")
+set_description := S7::new_generic("x")
 
 S7::method(set_description, Client) <- function(x, description) {
   x@description <- description
@@ -54,7 +54,7 @@ S7::method(set_description, Client) <- function(x, description) {
 #' @param ... Passed to methods.
 #'
 #' @export
-set_cache_control <- S7::new_generic("set_cache_control", "x")
+set_cache_control := S7::new_generic("x")
 
 #' Set Output Config
 #'
@@ -64,4 +64,4 @@ set_cache_control <- S7::new_generic("set_cache_control", "x")
 #' @param ... Additional arguments to pass to `options` (internal list).
 #'
 #' @export
-set_output_config <- S7::new_generic("set_output_config", "x")
+set_output_config := S7::new_generic("x")

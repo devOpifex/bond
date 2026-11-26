@@ -14,7 +14,7 @@ Authors@R:
 Description: Build agents.
 Depends: R (>= 4.1.0)
 Imports:
-  S7
+  S7 (>= 1.0.0)
 Suggests:
   coro,
   httr2,
@@ -85,4 +85,4 @@ Collate:
   'infix.R'
   'id.R'
   'zzz.R'
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

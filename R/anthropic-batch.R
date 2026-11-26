@@ -19,8 +19,7 @@
 #' @name AnthropicBatchResponse
 #'
 #' @export
-AnthropicBatchResponse <- S7::new_class(
-  "AnthropicBatchResponse",
+AnthropicBatchResponse := S7::new_class(
   package = "bond",
   parent = BatchResponse,
   properties = list(
@@ -38,8 +37,7 @@ AnthropicBatchResponse <- S7::new_class(
 )
 #' @rdname AnthropicBatchResponse
 #' @export
-AnthropicBatchStreamSucceeded <- S7::new_class(
-  "AnthropicBatchStreamSucceeded",
+AnthropicBatchStreamSucceeded := S7::new_class(
   package = "bond",
   parent = BatchStreamResponse,
   properties = list(
@@ -49,8 +47,7 @@ AnthropicBatchStreamSucceeded <- S7::new_class(
 )
 #' @rdname AnthropicBatchResponse
 #' @export
-AnthropicBatchStreamErrored <- S7::new_class(
-  "AnthropicBatchStreamErrored",
+AnthropicBatchStreamErrored := S7::new_class(
   package = "bond",
   parent = BatchStreamResponse,
   properties = list(
@@ -60,8 +57,7 @@ AnthropicBatchStreamErrored <- S7::new_class(
 )
 #' @rdname AnthropicBatchResponse
 #' @export
-AnthropicBatchStreamCancelled <- S7::new_class(
-  "AnthropicBatchStreamCancelled",
+AnthropicBatchStreamCancelled := S7::new_class(
   package = "bond",
   parent = BatchStreamResponse,
   properties = list(
@@ -70,8 +66,7 @@ AnthropicBatchStreamCancelled <- S7::new_class(
 )
 #' @rdname AnthropicBatchResponse
 #' @export
-AnthropicBatchStreamExpired <- S7::new_class(
-  "AnthropicBatchStreamExpired",
+AnthropicBatchStreamExpired := S7::new_class(
   package = "bond",
   parent = BatchStreamResponse,
   properties = list(

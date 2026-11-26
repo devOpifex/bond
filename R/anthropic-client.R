@@ -17,8 +17,7 @@
 #' @name Anthropic
 #'
 #' @export
-Anthropic <- S7::new_class(
-  "Anthropic",
+Anthropic := S7::new_class(
   package = "bond",
   parent = Client,
   properties = list(

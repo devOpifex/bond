@@ -22,7 +22,7 @@
 #' @return A promise that resolves to the same value [run()] returns.
 #'
 #' @export
-run_async <- S7::new_generic(name = "run_async", "x")
+run_async := S7::new_generic("x")
 # Call a tool handler, returning a promise of a ToolResponse. Handlers may
 # return a plain value or a promise; errors, sync or async, become an error
 # ToolResponse, as in .tool_call().

@@ -8,8 +8,7 @@
 #' @name ResponseItem
 #'
 #' @export
-ResponseItem <- S7::new_class(
-  "ResponseItem",
+ResponseItem := S7::new_class(
   package = "bond",
   properties = list(
     type = S7::class_character
@@ -25,8 +24,7 @@ ResponseItem <- S7::new_class(
 #' @name ResponseItemText
 #'
 #' @export
-ResponseItemText <- S7::new_class(
-  "ResponseItemText",
+ResponseItemText := S7::new_class(
   package = "bond",
   parent = ResponseItem,
   constructor = function(text) {
@@ -50,8 +48,7 @@ ResponseItemText <- S7::new_class(
 #' @name ToolResponse
 #'
 #' @export
-ToolResponse <- S7::new_class(
-  "ToolResponse",
+ToolResponse := S7::new_class(
   package = "bond",
   properties = list(
     content = S7::class_list,
@@ -70,7 +67,7 @@ ToolResponse <- S7::new_class(
     }
   }
 )
-response_force <- S7::new_generic("response_force", "x")
+response_force := S7::new_generic("x")
 S7::method(response_force, S7::class_any) <- function(x) {
   ToolResponse(list(ResponseItemText(as.character(x))))
 }

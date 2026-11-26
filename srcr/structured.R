@@ -7,8 +7,7 @@
 #' @param ... Additional arguments.
 #'
 #' @export
-set_structured_output <- S7::new_generic(
-  "set_structured_output",
+set_structured_output := S7::new_generic(
   c("x", "schema")
 )
 

@@ -6,4 +6,4 @@
 #' @param ... Passed to methods.
 #'
 #' @export
-send <- S7::new_generic("send", "x")
+send := S7::new_generic("x")

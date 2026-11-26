@@ -14,8 +14,7 @@
 #' @name OpenAI
 #'
 #' @export
-OpenAI <- S7::new_class(
-  "OpenAI",
+OpenAI := S7::new_class(
   package = "bond",
   parent = Client,
   properties = list(

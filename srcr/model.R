@@ -6,7 +6,7 @@
 #' @param ... Passed to methods.
 #'
 #' @export
-set_model <- S7::new_generic("set_model", "x")
+set_model := S7::new_generic("x")
 
 S7::method(set_model, Client) <- function(x, model, ...) {
   x@model <- model

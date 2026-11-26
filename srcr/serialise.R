@@ -9,7 +9,7 @@
 #' @name serialise
 #'
 #' @export
-serialise <- S7::new_generic("serialise", c("client", "x"))
+serialise := S7::new_generic(c("client", "x"))
 
 S7::method(serialise, list(S7::class_any, S7::class_list)) <- function(
   client,

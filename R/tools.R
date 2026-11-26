@@ -14,8 +14,7 @@
 #' @name Property
 #'
 #' @export
-Property <- S7::new_class(
-  "Property",
+Property := S7::new_class(
   package = "bond",
   properties = list(
     name = S7::class_character,
@@ -47,8 +46,7 @@ Property <- S7::new_class(
 #' @name Schema
 #'
 #' @export
-Schema <- S7::new_class(
-  "Schema",
+Schema := S7::new_class(
   package = "bond",
   properties = list(
     type = S7::class_character,
@@ -68,8 +66,7 @@ Schema <- S7::new_class(
 #' @name Tool
 #'
 #' @export
-Tool <- S7::new_class(
-  "Tool",
+Tool := S7::new_class(
   package = "bond",
   properties = list(
     name = S7::class_character,
@@ -107,10 +104,10 @@ Tool <- S7::new_class(
 #' @return The client, invisibly.
 #'
 #' @export
-tool_choice <- S7::new_generic("tool_choice", "x")
+tool_choice := S7::new_generic("x")
 # Is a forced tool choice set? Consulted by run(), which cannot terminate under
 # one. Provider methods live beside their tool_choice() method.
-.tool_choice_forced <- S7::new_generic(".tool_choice_forced", "x")
+.tool_choice_forced := S7::new_generic("x")
 S7::method(.tool_choice_forced, Client) <- function(x) FALSE
 .abort_forced_tool_choice <- function() {
   stop(
@@ -166,7 +163,7 @@ S7::method(serialise, list(Client, Tool)) <- function(client, x) {
 #' @param ... ignored
 #'
 #' @export
-tool_get <- S7::new_generic("tool_get", c("x", "tool"))
+tool_get := S7::new_generic(c("x", "tool"))
 S7::method(tool_get, list(Client, S7::class_character)) <- function(
   x,
   tool
@@ -191,7 +188,7 @@ S7::method(tool_get, list(Client, S7::class_character)) <- function(
 #'   the client. This is to allow human-in-the-loop interactions.
 #'
 #' @export
-tool_call <- S7::new_generic("tool_call", c("x", "tool"))
+tool_call := S7::new_generic(c("x", "tool"))
 S7::method(tool_call, list(Client, S7::class_character)) <- function(
   x,
   tool,
@@ -217,7 +214,7 @@ S7::method(tool_call, list(Client, S7::class_character)) <- function(
 #' @seealso [tool_call] to call a single tool.
 #'
 #' @export
-tool_calls <- S7::new_generic("tool_calls", c("x", "tools"))
+tool_calls := S7::new_generic(c("x", "tools"))
 S7::method(tool_calls, list(Client, S7::class_list)) <- function(x, tools, ...) {
   lapply(tools, \(tool) tool_call(x, tool))
 }
@@ -234,4 +231,4 @@ S7::method(tool_calls, list(Client, S7::class_list)) <- function(x, tools, ...) 
 #' @param ... Additional arguments.
 #'
 #' @export
-tool_call_reject <- S7::new_generic("tool_call_reject", c("x", "tool"))
+tool_call_reject := S7::new_generic(c("x", "tool"))

@@ -6,7 +6,7 @@
 #' @param ... Passed to methods.
 #'
 #' @export
-set_version <- S7::new_generic("set_version", "x")
+set_version := S7::new_generic("x")
 S7::method(set_version, Client) <- function(x, version) {
   x@version <- version
   invisible(x)

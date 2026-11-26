@@ -8,7 +8,7 @@
 #' @name store
 #'
 #' @export
-store <- S7::new_generic("store", "x")
+store := S7::new_generic("x")
 
 S7::method(store, Client) <- function(x, file) {
   saveRDS(x, file)
@@ -16,7 +16,7 @@ S7::method(store, Client) <- function(x, file) {
 
 #' @rdname store
 #' @export
-restore <- S7::new_generic("restore", "x")
+restore := S7::new_generic("x")
 
 S7::method(restore, Client) <- function(x, file) {
   x <- readRDS(file)

@@ -8,8 +8,7 @@
 #' @return Function
 #'
 #' @export
-Function <- S7::new_class(
-  "Function",
+Function := S7::new_class(
   properties = list(
     name = S7::class_character,
     fn = S7::class_function,
@@ -40,8 +39,7 @@ Function <- S7::new_class(
 #' @return Orchestrator
 #'
 #' @export
-Orchestrator <- S7::new_class(
-  "Orchestrator",
+Orchestrator := S7::new_class(
   properties = list(
     entry_point = Client | Function,
     orchestrator = S7::class_function,
@@ -64,8 +62,7 @@ Orchestrator <- S7::new_class(
   }
 )
 
-Step <- S7::new_class(
-  "Step",
+Step := S7::new_class(
   properties = list(
     name = S7::class_character,
     cls = S7::class_any
@@ -86,7 +83,7 @@ S7::method(add, list(Orchestrator, Step)) <- function(x, object) {
 #' @return Orchestrator
 #'
 #' @export
-set_orchestrator <- S7::new_generic("set_orchestrator", c("x", "object"))
+set_orchestrator := S7::new_generic(c("x", "object"))
 
 S7::method(
   set_orchestrator,
@@ -108,7 +105,7 @@ S7::method(
 #' @return Orchestrator
 #'
 #' @export
-set_entry_point <- S7::new_generic("set_entry_point", c("x", "object"))
+set_entry_point := S7::new_generic(c("x", "object"))
 
 S7::method(set_entry_point, list(Orchestrator, Client)) <- function(
   x,

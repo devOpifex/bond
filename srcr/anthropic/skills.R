@@ -8,8 +8,7 @@
 #' @name AnthropicSkillCreate
 #'
 #' @export
-AnthropicSkillCreate <- S7::new_class(
-  "AnthropicSkillCreate",
+AnthropicSkillCreate := S7::new_class(
   parent = SkillCreate,
   package = "bond",
   properties = list(
@@ -32,8 +31,7 @@ AnthropicSkillCreate <- S7::new_class(
 #' @name AnthropicSkill
 #'
 #' @export
-AnthropicSkill <- S7::new_class(
-  "AnthropicSkill",
+AnthropicSkill := S7::new_class(
   parent = Skill,
   package = "bond",
   properties = list(

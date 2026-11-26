@@ -9,7 +9,7 @@
 #' @name add
 #'
 #' @export
-add <- S7::new_generic("add", c("x", "object"))
+add := S7::new_generic(c("x", "object"))
 S7::method(add, list(Client, S7::class_character)) <- function(x, object, ...) {
   x@.env$messages <- append(x@.env$messages, MessageUser(object))
   invisible(x)

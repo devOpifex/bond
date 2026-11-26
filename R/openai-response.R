@@ -9,8 +9,7 @@
 #' @name OpenAIResponseText
 #'
 #' @export
-OpenAIResponseText <- S7::new_class(
-  "OpenAIResponseText",
+OpenAIResponseText := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -33,8 +32,7 @@ OpenAIResponseText <- S7::new_class(
 #' @name OpenAIResponseToolCall
 #'
 #' @export
-OpenAIResponseToolCall <- S7::new_class(
-  "OpenAIResponseToolCall",
+OpenAIResponseToolCall := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -45,8 +43,7 @@ OpenAIResponseToolCall <- S7::new_class(
 )
 #' @rdname OpenAIResponseToolCall
 #' @export
-OpenAIResponseToolCalls <- S7::new_class(
-  "OpenAIResponseToolCalls",
+OpenAIResponseToolCalls := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -54,8 +51,7 @@ OpenAIResponseToolCalls <- S7::new_class(
   )
 )
 #' @rdname OpenAIResponseToolCall
-OpenAIResponseToolCalled <- S7::new_class(
-  "OpenAIResponseToolCalled",
+OpenAIResponseToolCalled := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -74,8 +70,7 @@ OpenAIResponseToolCalled <- S7::new_class(
 #' @name OpenAIResponseToolRejected
 #'
 #' @export
-OpenAIResponseToolRejected <- S7::new_class(
-  "OpenAIResponseToolRejected",
+OpenAIResponseToolRejected := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -90,16 +85,14 @@ OpenAIResponseToolRejected <- S7::new_class(
     )
   }
 )
-OpenAIResponseTextChunk <- S7::new_class(
-  "OpenAIResponseTextChunk",
+OpenAIResponseTextChunk := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
     text = S7::class_character
   )
 )
-OpenAIResponseDone <- S7::new_class(
-  "OpenAIResponseDone",
+OpenAIResponseDone := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(

@@ -6,4 +6,4 @@
 #' @return The result of the tool.
 #'
 #' @export
-run <- S7::new_generic(name = "run", "x")
+run := S7::new_generic("x")

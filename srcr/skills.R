@@ -7,8 +7,7 @@
 #' @name SkillCreate
 #'
 #' @export
-SkillCreate <- S7::new_class(
-  "SkillCreate",
+SkillCreate := S7::new_class(
   package = "bond",
   properties = list(
     files = S7::class_list
@@ -22,8 +21,7 @@ SkillCreate <- S7::new_class(
 #' @name Skill
 #'
 #' @export
-Skill <- S7::new_class(
-  "Skill",
+Skill := S7::new_class(
   package = "bond"
 )
 
@@ -36,7 +34,7 @@ Skill <- S7::new_class(
 #' @param ... Passed to methods.
 #'
 #' @export
-skill_create <- S7::new_generic("skill_create", c("x", "object"))
+skill_create := S7::new_generic(c("x", "object"))
 
 #' List Skills
 #'
@@ -46,7 +44,7 @@ skill_create <- S7::new_generic("skill_create", c("x", "object"))
 #' @param ... Passed to methods.
 #'
 #' @export
-skill_list <- S7::new_generic("skill_list", "x")
+skill_list := S7::new_generic("x")
 
 #' Get a Skill
 #'
@@ -56,7 +54,7 @@ skill_list <- S7::new_generic("skill_list", "x")
 #' @param ... Passed to methods.
 #'
 #' @export
-skill_get <- S7::new_generic("skill_get", "x")
+skill_get := S7::new_generic("x")
 
 #' Delete a Skill
 #'
@@ -66,4 +64,4 @@ skill_get <- S7::new_generic("skill_get", "x")
 #' @param ... Passed to methods.
 #'
 #' @export
-skill_delete <- S7::new_generic("skill_delete", "x")
+skill_delete := S7::new_generic("x")

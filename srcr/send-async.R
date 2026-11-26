@@ -21,7 +21,7 @@
 #' @return A promise that resolves to the same value [send()] returns.
 #'
 #' @export
-send_async <- S7::new_generic("send_async", "x")
+send_async := S7::new_generic("x")
 
 # One in-flight async request per client: a second one would serialise the
 # same history and both would append to it.

@@ -20,9 +20,7 @@ S7::method(
     additionalProperties = additionalProperties
   )
 
-  if (!length(required)) {
-    schema$required <- cols
-  }
+  schema$required <- required %||% cols
 
   x@output_config$format <- list(
     type = "json_schema",

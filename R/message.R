@@ -14,8 +14,7 @@ TOOL <- "tool"
 #' @name Message
 #'
 #' @export
-Message <- S7::new_class(
-  "Message",
+Message := S7::new_class(
   package = "bond",
   properties = list(
     role = S7::class_character,
@@ -24,8 +23,7 @@ Message <- S7::new_class(
 )
 #' @rdname Message
 #' @export
-MessageUser <- S7::new_class(
-  "MessageUser",
+MessageUser := S7::new_class(
   package = "bond",
   parent = Message,
   constructor = function(content = NULL) {
@@ -36,8 +34,7 @@ MessageUser <- S7::new_class(
 )
 #' @rdname Message
 #' @export
-MessageTool <- S7::new_class(
-  "MessageTool",
+MessageTool := S7::new_class(
   package = "bond",
   parent = Message,
   properties = list(
@@ -52,8 +49,7 @@ MessageTool <- S7::new_class(
 )
 #' @rdname Message
 #' @export
-MessageAssistant <- S7::new_class(
-  "MessageAssistant",
+MessageAssistant := S7::new_class(
   package = "bond",
   parent = Message,
   constructor = function(content = NULL) {
@@ -64,8 +60,7 @@ MessageAssistant <- S7::new_class(
 )
 #' @rdname Message
 #' @export
-MessageDeveloper <- S7::new_class(
-  "MessageDeveloper",
+MessageDeveloper := S7::new_class(
   package = "bond",
   parent = Message,
   constructor = function(content = NULL) {
@@ -95,7 +90,7 @@ S7::method(serialise, list(Client, MessageTool)) <- function(client, x) {
 #' @param ... ignored
 #'
 #' @export
-clear_messages <- S7::new_generic("clear_messages", "x")
+clear_messages := S7::new_generic("x")
 S7::method(clear_messages, Client) <- function(x, ...) {
   x@.env$messages <- list()
   invisible(x)
@@ -108,7 +103,7 @@ S7::method(clear_messages, Client) <- function(x, ...) {
 #' @param ... ignored
 #'
 #' @export
-get_messages <- S7::new_generic("get_messages", "x")
+get_messages := S7::new_generic("x")
 S7::method(get_messages, Client) <- function(x, ...) {
   x@.env$messages
 }
@@ -122,7 +117,7 @@ S7::method(get_messages, Client) <- function(x, ...) {
 #' @param ... Passed to methods.
 #'
 #' @export
-set_messages <- S7::new_generic("set_messages", "x")
+set_messages := S7::new_generic("x")
 S7::method(set_messages, Client) <- function(x, messages) {
   x@.env$messages <- messages
   invisible(x)

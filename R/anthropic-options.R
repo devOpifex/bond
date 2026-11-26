@@ -6,7 +6,7 @@
 #' @param ... Additional arguments to pass to `options` (internal list).
 #'
 #' @export
-set_thinking <- S7::new_generic("set_thinking", "x")
+set_thinking := S7::new_generic("x")
 S7::method(set_thinking, Anthropic) <- function(
   x,
   type = c("adaptive", "enabled", "disabled"),

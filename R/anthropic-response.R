@@ -10,8 +10,7 @@
 #' @name AnthropicResponseToolCall
 #'
 #' @export
-AnthropicResponseToolCall <- S7::new_class(
-  "AnthropicResponseToolCall",
+AnthropicResponseToolCall := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -31,8 +30,7 @@ AnthropicResponseToolCall <- S7::new_class(
 #' @name AnthropicResponseToolCalled
 #'
 #' @export
-AnthropicResponseToolCalled <- S7::new_class(
-  "AnthropicResponseToolCalled",
+AnthropicResponseToolCalled := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -51,8 +49,7 @@ AnthropicResponseToolCalled <- S7::new_class(
 #' @name AnthropicResponseToolRejected
 #'
 #' @export
-AnthropicResponseToolRejected <- S7::new_class(
-  "AnthropicResponseToolRejected",
+AnthropicResponseToolRejected := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -77,8 +74,7 @@ AnthropicResponseToolRejected <- S7::new_class(
 #' @name AnthropicResponseText
 #'
 #' @export
-AnthropicResponseText <- S7::new_class(
-  "AnthropicResponseText",
+AnthropicResponseText := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -95,8 +91,7 @@ AnthropicResponseText <- S7::new_class(
 #' @name AnthropicResponseTextChunk
 #'
 #' @export
-AnthropicResponseTextChunk <- S7::new_class(
-  "AnthropicResponseTextChunk",
+AnthropicResponseTextChunk := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -116,8 +111,7 @@ AnthropicResponseTextChunk <- S7::new_class(
 #' @export
 #'
 #' @seealso [set_thinking]
-AnthropicResponseThinking <- S7::new_class(
-  "AnthropicResponseThinking",
+AnthropicResponseThinking := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -135,8 +129,7 @@ AnthropicResponseThinking <- S7::new_class(
 #' @name AnthropicResponseThinkingChunk
 #'
 #' @export
-AnthropicResponseThinkingChunk <- S7::new_class(
-  "AnthropicResponseThinkingChunk",
+AnthropicResponseThinkingChunk := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -154,8 +147,7 @@ AnthropicResponseThinkingChunk <- S7::new_class(
 #' @name AnthropicResponseDone
 #'
 #' @export
-AnthropicResponseDone <- S7::new_class(
-  "AnthropicResponseDone",
+AnthropicResponseDone := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -174,8 +166,7 @@ AnthropicResponseDone <- S7::new_class(
 #' @name AnthropicResponseError
 #'
 #' @export
-AnthropicResponseError <- S7::new_class(
-  "AnthropicResponseError",
+AnthropicResponseError := S7::new_class(
   parent = StreamResponse,
   package = "bond",
   properties = list(
@@ -230,17 +221,17 @@ is_anthropic_response_thinking_chunk <- function(x) {
 is_anthropic_response_error <- function(x) {
   S7::S7_inherits(x, AnthropicResponseError)
 }
-add_input <- S7::new_generic("add_input", "x")
+add_input := S7::new_generic("x")
 S7::method(add_input, AnthropicResponseToolCall) <- function(x, input) {
   x@input <- paste0(x@input, input)
   invisible(x)
 }
-add_text <- S7::new_generic("add_text", "x")
+add_text := S7::new_generic("x")
 S7::method(add_text, AnthropicResponseText) <- function(x, text) {
   x@text <- paste0(x@text, text)
   invisible(x)
 }
-add_thinking <- S7::new_generic("add_thinking", "x")
+add_thinking := S7::new_generic("x")
 S7::method(add_thinking, AnthropicResponseThinking) <- function(x, thinking) {
   x@thinking <- paste0(x@thinking, thinking)
   invisible(x)
